@@ -2,7 +2,7 @@ from flask import Flask, Response, render_template_string, request
 from workers import wsgi
 from pyodide.ffi import run_sync
 from js import fetch
-from src.calculations import calculate_payouts, validate_amount
+from src.calculations import calculate_payouts, validate_amount, validate_rate
 
 app = Flask(__name__)
 
@@ -79,7 +79,7 @@ def get_live_rate(currency):
         if not response.ok:
             raise ValueError("Rate service unavailable")
         payload = run_sync(response.json())
-        return float(payload["rates"]["INR"]), "Live reference rate from Frankfurter"
+        return validate_rate(payload["rates"]["INR"]), "Live reference rate from Frankfurter"
     except Exception:
         return FALLBACK_RATES[currency], "Fallback estimate; live rate unavailable"
 
