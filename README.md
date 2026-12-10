@@ -14,6 +14,8 @@ The project has two ways to publish the calculator:
 - Converts 30 supported currencies into an estimated INR value: AUD, BGN, BRL, CAD, CHF, CNY, CZK, DKK, EUR, GBP, HKD, HUF, IDR, ILS, ISK, JPY, KRW, MXN, MYR, NOK, NZD, PHP, PLN, RON, SEK, SGD, THB, TRY, USD and ZAR.
 - Retrieves reference exchange rates from the Frankfurter API when available.
 - Uses clearly labelled fallback estimates if the live rate service is unavailable, so the calculator can still produce an estimate.
+- Validates invoice amounts, reference rates and provider assumption structure before calculating.
+- Includes automated Python unit tests and technical architecture documentation.
 - Compares illustrative payout assumptions for Wise, Skydo, Payoneer, PayPal and an Indian bank SWIFT transfer.
 - Shows an estimated applied rate, GST amount, estimated cost and net INR payout.
 - Includes dark and light themes, quick amount presets, copyable comparisons and CSV export.
@@ -144,11 +146,21 @@ RealINR/
 └── README.md
 ```
 
+## Tests and architecture
+
+Run the automated calculation tests from the repository root:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+See [docs/TECHNICAL_ARCHITECTURE.md](docs/TECHNICAL_ARCHITECTURE.md) for the system diagram, API boundaries, error policy, test coverage and provider-assumption register.
+
 ## Important calculation notes
 
 - Frankfurter provides reference exchange rates. These are not guaranteed bank or payment-provider execution rates.
 - Fallback rates are illustrative estimates, not live quotes.
-- Provider markups and flat fees in this project are prototype assumptions. They are not verified current provider offers and may differ by account, country and transaction.
+- Provider markups and flat fees in this project are illustrative prototype assumptions. Automated checks validate their format and ranges, not their factual accuracy. They are not verified current provider offers and may differ by account, country and transaction. See the assumption register before relying on them.
 - The GST calculation is an indicative implementation of supplied assumptions, not a tax determination or tax advice. Confirm the applicable treatment with a qualified professional.
 - The estimated payout is for comparison and planning only. Actual receipts may differ because of provider pricing, intermediary-bank charges, timing and other transaction-specific factors.
 
