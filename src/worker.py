@@ -125,7 +125,7 @@ HTML = r"""<!doctype html>
       <label class="field amount-field"><span>INVOICE AMOUNT</span><div class="input-wrap"><input type="number" name="amount" min="0.01" max="100000000" step="0.01" value="{{ amount }}" required><span class="input-hint">{{ currency }}</span></div></label>
       <label class="field"><span>YOU'RE RECEIVING</span><select name="currency">{% for curr in currencies %}<option value="{{ curr }}" {% if currency == curr %}selected{% endif %}>{{ curr }} · {{ currency_names[curr] }}</option>{% endfor %}</select></label>
       <button class="calculate" type="submit">Calculate payout <span>↗</span></button>
-    </form>
+    </form><div class="quick-amounts"><span>QUICK AMOUNTS</span><button type="button" data-amount="500">500</button><button type="button" data-amount="1000">1,000</button><button type="button" data-amount="2500">2,500</button><button type="button" data-amount="5000">5,000</button></div>
   </section>
   <section class="rate-strip">
     <div><span class="kicker">REFERENCE EXCHANGE RATE</span><strong>1 {{ currency }} <b>→</b> ₹{{ "%.4f"|format(mid_rate) }}</strong><small>{{ rate_note }}</small></div>
