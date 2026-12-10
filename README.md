@@ -9,6 +9,42 @@ The project has two ways to publish the calculator:
 
 **Live site:** https://prasiddhij.github.io/RealINR/
 
+## Application preview and screenshots
+
+**[Open the live calculator](https://prasiddhij.github.io/RealINR/)** to inspect the currency input, payout comparison and estimated INR breakdown.
+
+> **Screenshot status:** The repository does not currently contain verified application screenshot files. No illustrative mockup is presented as a real product capture. Add genuine browser captures under `docs/screenshots/` when available. Suggested captures: amount and currency input, provider comparison results and the detailed fee/tax breakdown.
+
+## System architecture
+
+```mermaid
+flowchart TD
+    U[User enters invoice amount and currency] --> UI[Static HTML interface]
+    UI --> JS[docs/app.js]
+    JS --> API[Frankfurter reference-rate API]
+    API -->|Rate available| RATE[Validated reference rate]
+    API -->|Unavailable| FALLBACK[Labelled fallback estimate]
+    RATE --> CALC[Validate assumptions and calculate]
+    FALLBACK --> CALC
+    CALC --> OUT[Applied-rate estimate, fees, indicative GST and net INR]
+    OUT --> UI
+    WORKER[Cloudflare Python Worker: src/worker.py] -. Separate deployment path .-> WCFG[Worker runtime and configuration]
+    TESTS[Python unit tests] -. Validate calculation behaviour .-> CALC
+```
+
+## Implementation and design decisions
+
+- **Two deployment targets:** the `docs/` implementation is a static browser calculator for GitHub Pages; `src/worker.py` is the separate Python Flask application adapted for Cloudflare Workers.
+- **Reference rates versus provider pricing:** Frankfurter supplies reference exchange rates. Provider markups and fees remain explicitly illustrative assumptions, not verified live offers.
+- **Graceful degradation:** when the reference-rate request is unavailable, the calculator can use clearly labelled fallback estimates rather than silently presenting them as live rates.
+- **Input and assumption validation:** invoice amounts, rate values and provider-assumption structures are validated before calculation.
+- **Testable calculations:** Python unit tests check calculation behaviour and input handling. Automated tests validate implementation consistency, not the factual accuracy of third-party pricing or tax assumptions.
+- **Tax qualification:** the GST figure is indicative and depends on supplied assumptions; it is not a tax determination.
+
+## Engineering contribution
+
+The project demonstrates a multi-target application design, external reference-rate integration, validation and fallback handling, provider-cost modelling, an indicative tax calculation, automated tests and deployment automation. The detailed technical architecture and assumption register are maintained in `docs/TECHNICAL_ARCHITECTURE.md`.
+
 ## Features
 
 - Converts 30 supported currencies into an estimated INR value: AUD, BGN, BRL, CAD, CHF, CNY, CZK, DKK, EUR, GBP, HKD, HUF, IDR, ILS, ISK, JPY, KRW, MXN, MYR, NOK, NZD, PHP, PLN, RON, SEK, SGD, THB, TRY, USD and ZAR.
