@@ -13,3 +13,31 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans",sans-
 body.light{--bg:#f3f6f2;--panel:#fff;--line:#d9e3dc;--text:#17251e;--muted:#62746a;--green:#4d861e;--green2:#376d13;--red:#b7473e;background:var(--bg);color:var(--text)}
 body.light .panel{background:#fff;border-color:var(--line)}body.light .field input,body.light .field select{background:#fff;color:var(--text)}body.light thead{background:#e9f0e9}body.light tbody td{color:#33443a;border-color:#e0e8e1}body.light .best-row{background:#eef6e8}body.light .theme-toggle,body.light .utility-btn{background:#fff;color:var(--text)}body.light .disclaimer p,body.light .footnote{color:#62746a}
 @media(max-width:700px){.nav-actions{gap:7px}.nav-note{display:none}.theme-toggle{padding:8px;font-size:10px}.creator-credit{font-size:12px!important}.table-actions{justify-content:flex-start}}
+
+
+/* Crisp, accessible typography */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;font-synthesis:none}
+body{font-family:"DM Sans",Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+h1,.brand,.section h2,.rate strong,.payout{font-family:"Manrope","DM Sans",sans-serif}
+h1{font-size:clamp(42px,6.2vw,64px);line-height:1.12;letter-spacing:-2.4px;font-weight:800}
+.intro{font-size:16px;line-height:1.75;max-width:590px}
+nav small,small{font-size:11px;letter-spacing:.8px}
+.eyebrow{font-size:11px;letter-spacing:1.15px}
+.section h2{font-size:23px;line-height:1.3;letter-spacing:-.45px}
+.tag{font-size:10px;letter-spacing:.65px}
+label{font-size:11px;letter-spacing:.8px}
+.amount input,select{font-family:"DM Sans",sans-serif;font-size:16px;font-weight:600}
+button{font-family:"DM Sans",sans-serif;font-size:14px}
+.status{font-size:13px;line-height:1.5}
+.rate strong{font-size:23px;line-height:1.35}
+.rate p,.note{font-size:12px;line-height:1.6}
+th{font-size:10px;letter-spacing:.7px}
+td{font-size:14px;line-height:1.5}
+.best small{font-size:10px;letter-spacing:.45px}
+.disclaimer strong{font-size:13px}
+.disclaimer p{font-size:12px;line-height:1.75}
+footer{font-size:10px;letter-spacing:.55px}
+.creator-credit{font-size:15px!important;letter-spacing:.1px!important;font-weight:700!important}
+.quick-amounts span{font-size:10px;letter-spacing:.7px}
+.quick-amounts button,.theme-toggle,.utility-btn{font-size:12px}
+@media(max-width:700px){h1{font-size:clamp(39px,11vw,54px);letter-spacing:-1.7px}.intro{font-size:15px}.section h2{font-size:21px}td{font-size:13px}footer{font-size:9px}.creator-credit{font-size:14px!important}}
