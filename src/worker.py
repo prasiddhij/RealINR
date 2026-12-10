@@ -2,17 +2,10 @@ from flask import Flask, Response, render_template_string, request
 from workers import wsgi
 from pyodide.ffi import run_sync
 from js import fetch
+from src.calculations import calculate_payouts, validate_amount
 
 app = Flask(__name__)
 
-# Illustrative comparison assumptions only. Verify providers' current pricing.
-PLATFORMS = {
-    "wise": {"name": "Wise", "markup": 0.006, "flat_fee": 4.14, "fira_inr": 0},
-    "skydo": {"name": "Skydo", "markup": 0.000, "flat_fee": 19.00, "fira_inr": 0},
-    "payoneer": {"name": "Payoneer", "markup": 0.020, "flat_fee": 0.00, "fira_inr": 0},
-    "paypal": {"name": "PayPal", "markup": 0.040, "flat_fee": 0.30, "fira_inr": 0},
-    "swift": {"name": "Indian Bank (SWIFT)", "markup": 0.020, "flat_fee": 15.00, "fira_inr": 500},
-}
 CURRENCY_NAMES = {
     "AUD": "Australian Dollar",
     "BGN": "Bulgarian Lev",
@@ -90,16 +83,6 @@ def get_live_rate(currency):
     except Exception:
         return FALLBACK_RATES[currency], "Fallback estimate; live rate unavailable"
 
-def calculate_indian_forex_gst(gross_inr):
-    # Indicative estimate based on the assumptions supplied for this prototype.
-    if gross_inr <= 100_000:
-        taxable_value = max(250, 0.01 * gross_inr)
-    elif gross_inr <= 1_000_000:
-        taxable_value = 1_000 + 0.005 * (gross_inr - 100_000)
-    else:
-        taxable_value = min(60_000, 5_500 + 0.001 * (gross_inr - 1_000_000))
-    return round(taxable_value * 0.18, 2)
-
 HTML = r"""<!doctype html>
 <html lang="en">
 <head>
@@ -144,10 +127,8 @@ HTML = r"""<!doctype html>
 def index():
     error = None
     try:
-        amount = float(request.form.get("amount", "1000"))
+        amount = validate_amount(request.form.get("amount", "1000"))
         currency = request.form.get("currency", "USD").upper()
-        if not (0 < amount <= 100_000_000):
-            raise ValueError("Enter an amount greater than 0 and no more than 100,000,000.")
         if currency not in CURRENCIES:
             raise ValueError("Choose a supported currency.")
     except (TypeError, ValueError) as exc:
@@ -155,20 +136,7 @@ def index():
         error = str(exc) or "Please enter a valid amount."
 
     mid_rate, rate_note = get_live_rate(currency)
-    ideal_inr = round(amount * mid_rate, 2)
-    results = []
-    for platform in PLATFORMS.values():
-        net_foreign = max(0, amount - platform["flat_fee"])
-        effective_rate = mid_rate * (1 - platform["markup"])
-        gross_inr = net_foreign * effective_rate
-        gst_inr = calculate_indian_forex_gst(gross_inr)
-        final_inr = round(max(0, gross_inr - gst_inr - platform["fira_inr"]), 2)
-        results.append({
-            "name": platform["name"], "effective_rate": effective_rate,
-            "gst": gst_inr, "lost": round(max(0, ideal_inr - final_inr), 2),
-            "final_inr": final_inr
-        })
-    results.sort(key=lambda item: item["final_inr"], reverse=True)
+    ideal_inr, results = calculate_payouts(amount, mid_rate)
     return render_template_string(HTML, amount=amount, currency=currency,
         mid_rate=mid_rate, ideal_inr=ideal_inr, rate_note=rate_note,
         results=results, error=error, currencies=sorted(CURRENCIES), currency_names=CURRENCY_NAMES)
