@@ -49,23 +49,39 @@
     $("#rateNote").textContent = rateIsLive ? "Live Frankfurter reference rate" : "Illustrative fallback rate; live rate unavailable";
     $("#status").textContent = rateIsLive ? "Calculation updated using a live reference rate." : "Calculation ready using an indicative fallback rate.";
   }
+  // Rate transport is isolated from the deterministic calculation/rendering path.
+  let rateRequestId = 0;
   async function refreshRate() {
     const currency = $("#currency").value;
+    const requestId = ++rateRequestId;
     rateIsLive = false;
-    midRate = fallback[currency] || fallback.USD;
-    calculate(); // Never block the calculator while waiting for a rate service.
+    midRate = fallback[currency];
+    calculate(); // Render immediately; never block on a third-party service.
+    $("#status").textContent = "Loading reference rate; showing fallback estimate temporarily.";
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 8000);
     try {
-      const response = await fetch("https://api.frankfurter.dev/v1/latest?base="+encodeURIComponent(currency)+"&symbols=INR");
-      if (!response.ok) throw new Error("Rate endpoint unavailable");
+      const url = "https://api.frankfurter.dev/v1/latest?base="+encodeURIComponent(currency)+"&symbols=INR";
+      const response = await fetch(url, {headers:{Accept:"application/json"}, signal:controller.signal});
+      if (!response.ok) throw new Error("Rate service returned HTTP "+response.status);
       const data = await response.json();
-      const rate = Number(data && data.rates && data.rates.INR);
-      if (!Number.isFinite(rate) || rate <= 0) throw new Error("INR rate not supplied");
+      if (!data || data.base !== currency || !data.rates || !Object.prototype.hasOwnProperty.call(data.rates,"INR")) {
+        throw new Error("Rate response did not match the requested currency.");
+      }
+      const rate = Number(data.rates.INR);
+      if (!Number.isFinite(rate) || rate <= 0 || rate > 1000000) throw new Error("Rate response contained an invalid INR value.");
+      if (requestId !== rateRequestId) return; // Ignore stale responses after a currency change.
       midRate = rate;
       rateIsLive = true;
-    } catch (_) {
-      // Keep the clearly labelled fallback rate so estimates remain calculable offline.
+    } catch (error) {
+      if (requestId === rateRequestId) {
+        $("#status").textContent = "Live reference rate unavailable ("+(error.name==="AbortError"?"request timed out": "service/network error")+
+          "). Showing the labelled fallback estimate.";
+      }
+    } finally {
+      clearTimeout(timeout);
+      if (requestId === rateRequestId) calculate();
     }
-    calculate();
   }
   $("#calc").addEventListener("submit", event => { event.preventDefault(); calculate(); });
   $("#amount").addEventListener("input", calculate);
