@@ -33,3 +33,10 @@ footer{font-size:10px;letter-spacing:.55px}
 .quick-amounts span{font-size:10px;letter-spacing:.7px}
 .quick-amounts button,.theme-toggle,.utility-btn{font-size:12px}
 @media(max-width:700px){h1{font-size:clamp(39px,11vw,54px);letter-spacing:-1.7px}.intro{font-size:15px}.section h2{font-size:21px}td{font-size:13px}footer{font-size:9px}.creator-credit{font-size:14px!important}}
+
+
+/* RealINR signature mark: refined rupee-inspired R monogram */
+.mark,.brand-mark{font-size:0!important;line-height:0!important;color:transparent!important;background-color:transparent!important;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20fill%3D%22%2310263d%22%20d%3D%22M7%207h30c16%200%2024%208%2024%2021%200%2010-6%2017-16%2020l14%2015H42L23%2043h-5l14%2020H17L4%2044h29c8%200%2013-5%2013-15S41%2015%2033%2015H7z%22%2F%3E%3Cpath%20fill%3D%22%23c59a3c%22%20d%3D%22M7%2023h30l-2%206H7zm0%2010h27l-2%206H7z%22%2F%3E%3C%2Fsvg%3E")!important;background-repeat:no-repeat!important;background-position:center!important;background-size:contain!important;border-radius:0!important;width:36px!important;height:36px!important;flex:0 0 36px!important;box-shadow:none!important}
+.brand{font-size:0!important;gap:10px!important;letter-spacing:0!important}
+.brand::after{content:"RealINR";font:800 20px/1 Manrope,"DM Sans",sans-serif;color:var(--text);letter-spacing:-.8px}
+.brand-accent{color:inherit!important}
