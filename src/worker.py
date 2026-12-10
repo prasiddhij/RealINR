@@ -13,12 +13,75 @@ PLATFORMS = {
     "paypal": {"name": "PayPal", "markup": 0.040, "flat_fee": 0.30, "fira_inr": 0},
     "swift": {"name": "Indian Bank (SWIFT)", "markup": 0.020, "flat_fee": 15.00, "fira_inr": 500},
 }
-CURRENCIES = {"USD", "EUR", "GBP", "SGD"}
-FALLBACK_RATES = {"USD": 84.50, "EUR": 91.20, "GBP": 107.80, "SGD": 63.10}
+CURRENCY_NAMES = {
+    "AUD": "Australian Dollar",
+    "BGN": "Bulgarian Lev",
+    "BRL": "Brazilian Real",
+    "CAD": "Canadian Dollar",
+    "CHF": "Swiss Franc",
+    "CNY": "Chinese Yuan",
+    "CZK": "Czech Koruna",
+    "DKK": "Danish Krone",
+    "EUR": "Euro",
+    "GBP": "British Pound",
+    "HKD": "Hong Kong Dollar",
+    "HUF": "Hungarian Forint",
+    "IDR": "Indonesian Rupiah",
+    "ILS": "Israeli New Shekel",
+    "ISK": "Icelandic Króna",
+    "JPY": "Japanese Yen",
+    "KRW": "South Korean Won",
+    "MXN": "Mexican Peso",
+    "MYR": "Malaysian Ringgit",
+    "NOK": "Norwegian Krone",
+    "NZD": "New Zealand Dollar",
+    "PHP": "Philippine Peso",
+    "PLN": "Polish Złoty",
+    "RON": "Romanian Leu",
+    "SEK": "Swedish Krona",
+    "SGD": "Singapore Dollar",
+    "THB": "Thai Baht",
+    "TRY": "Turkish Lira",
+    "USD": "US Dollar",
+    "ZAR": "South African Rand"
+}
+CURRENCIES = set(CURRENCY_NAMES)
+FALLBACK_RATES = {
+    "AUD": 55,
+    "BGN": 50,
+    "BRL": 15,
+    "CAD": 62,
+    "CHF": 105,
+    "CNY": 12,
+    "CZK": 3.8,
+    "DKK": 12.2,
+    "EUR": 91.2,
+    "GBP": 107.8,
+    "HKD": 10.8,
+    "HUF": 0.23,
+    "IDR": 0.0052,
+    "ILS": 23,
+    "ISK": 0.62,
+    "JPY": 0.57,
+    "KRW": 0.061,
+    "MXN": 4.9,
+    "MYR": 19.5,
+    "NOK": 7.8,
+    "NZD": 50,
+    "PHP": 1.5,
+    "PLN": 21,
+    "RON": 18.3,
+    "SEK": 8.2,
+    "SGD": 63.1,
+    "THB": 2.4,
+    "TRY": 2,
+    "USD": 84.5,
+    "ZAR": 4.5
+}
 
 def get_live_rate(currency):
     try:
-        url = f"https://api.frankfurter.app/latest?from={currency}&to=INR"
+        url = f"https://api.frankfurter.dev/v1/latest?base={currency}&symbols=INR"
         response = run_sync(fetch(url))
         if not response.ok:
             raise ValueError("Rate service unavailable")
@@ -60,7 +123,7 @@ HTML = r"""<!doctype html>
     {% if error %}<div class="error">{{ error }}</div>{% endif %}
     <form method="POST" class="form-grid">
       <label class="field amount-field"><span>INVOICE AMOUNT</span><div class="input-wrap"><input type="number" name="amount" min="0.01" max="100000000" step="0.01" value="{{ amount }}" required><span class="input-hint">{{ currency }}</span></div></label>
-      <label class="field"><span>YOU'RE RECEIVING</span><select name="currency">{% for curr in ['USD','EUR','GBP','SGD'] %}<option value="{{ curr }}" {% if currency == curr %}selected{% endif %}>{{ curr }}</option>{% endfor %}</select></label>
+      <label class="field"><span>YOU'RE RECEIVING</span><select name="currency">{% for curr in currencies %}<option value="{{ curr }}" {% if currency == curr %}selected{% endif %}>{{ curr }} · {{ currency_names[curr] }}</option>{% endfor %}</select></label>
       <button class="calculate" type="submit">Calculate payout <span>↗</span></button>
     </form>
   </section>
@@ -74,7 +137,7 @@ HTML = r"""<!doctype html>
     </tbody></table></div><p class="footnote">Ranked by estimated net payout, using the assumptions configured in this demo.</p>
   </section>
   <section class="disclaimer panel"><div class="info-icon">i</div><div><strong>Important: estimates, not quotes or tax advice.</strong><p>Provider pricing, intermediary-bank deductions, exchange rates and GST treatment can change by account, transaction type and date. Fees shown are illustrative and subtracted in the selected source currency. The GST calculation is an indicative implementation of supplied assumptions, not a confirmation that Rule 32 applies to your transaction. Verify provider fees and tax treatment before relying on these estimates.</p></div></section>
-  <footer><span>REALINR <span class="footer-dot">●</span> BUILT FOR CLEARER CROSS-BORDER PAYOUTS</span><span>Rates are reference estimates.</span></footer>
+  <footer><span>REALINR <span class="footer-dot">●</span> BUILT FOR CLEARER CROSS-BORDER PAYOUTS</span><span>By Prasiddhi B · Reference rates only.</span></footer>
 </main></body></html>"""
 
 @app.route("/", methods=["GET", "POST"])
@@ -108,7 +171,7 @@ def index():
     results.sort(key=lambda item: item["final_inr"], reverse=True)
     return render_template_string(HTML, amount=amount, currency=currency,
         mid_rate=mid_rate, ideal_inr=ideal_inr, rate_note=rate_note,
-        results=results, error=error)
+        results=results, error=error, currencies=sorted(CURRENCIES), currency_names=CURRENCY_NAMES)
 
 @app.route("/<path:path>", methods=["GET"])
 def assets(path):
