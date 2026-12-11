@@ -14,6 +14,8 @@ import hashlib
 import json
 import math
 import statistics
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import date, datetime, timezone
@@ -53,15 +55,47 @@ def load_csv(path):
 
 
 def download_series(start=DEFAULT_START, end=None):
+    """Fetch reference rates with retries and a FRED fallback.
+
+    Frankfurter is preferred; FRED's DEXINUS daily series is used if the
+    primary endpoint is unavailable. The actual source is returned and saved
+    in the run manifest so fallback data is never mislabelled.
+    """
     end = end or date.today().isoformat()
     query = urllib.parse.urlencode({"base": "USD", "symbols": "INR"})
     url = f"{API_ROOT}/{start}..{end}?{query}"
     request = urllib.request.Request(url, headers={"User-Agent": "RealINR-Research/1.0"})
-    with urllib.request.urlopen(request, timeout=45) as response:
-        payload = json.loads(response.read().decode("utf-8"))
-    rows = [{"date": day, "rate": values["INR"]} for day, values in payload.get("rates", {}).items()]
-    clean = parse_rows(rows)
-    return clean, url
+    last_error = None
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(request, timeout=45) as response:
+                payload = json.loads(response.read().decode("utf-8"))
+            rows = [{"date": day, "rate": values["INR"]} for day, values in payload.get("rates", {}).items()]
+            return parse_rows(rows), url, "Frankfurter API (central-bank reference rates)"
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, KeyError, ValueError) as exc:
+            last_error = exc
+            if attempt < 2:
+                time.sleep(2 ** attempt)
+
+    fred_url = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXINUS"
+    fred_request = urllib.request.Request(fred_url, headers={"User-Agent": "RealINR-Research/1.0"})
+    try:
+        with urllib.request.urlopen(fred_request, timeout=45) as response:
+            text = response.read().decode("utf-8-sig")
+        reader = csv.DictReader(text.splitlines())
+        rows = []
+        for item in reader:
+            day = item.get("observation_date", "")
+            raw_rate = item.get("DEXINUS", "")
+            if not day or not raw_rate or raw_rate == "." or day < start or day > end:
+                continue
+            rows.append({"date": day, "rate": raw_rate})
+        return parse_rows(rows), fred_url, "Federal Reserve Bank of St. Louis FRED series DEXINUS"
+    except (urllib.error.URLError, TimeoutError, UnicodeDecodeError, ValueError, KeyError) as exc:
+        raise RuntimeError(
+            "Could not retrieve a valid USD/INR history from Frankfurter or FRED. "
+            f"Frankfurter error: {last_error}; FRED error: {exc}"
+        ) from exc
 
 
 def write_csv(path, rows):
@@ -180,12 +214,13 @@ def evaluate(rows, min_train=252, step=5, horizons=HORIZONS):
 def run(data_path, output_dir, start=DEFAULT_START):
     output_dir.mkdir(parents=True, exist_ok=True)
     if data_path is None:
-        rows, source_url = download_series(start=start)
+        rows, source_url, source_name = download_series(start=start)
         data_path = output_dir / "usd_inr_daily.csv"
         write_csv(data_path, rows)
     else:
         rows = load_csv(data_path)
         source_url = "User-supplied CSV; see dataset metadata."
+        source_name = "User-supplied CSV"
     raw = data_path.read_bytes()
     digest = hashlib.sha256(raw).hexdigest()
     evaluated = evaluate(rows)
@@ -200,8 +235,8 @@ def run(data_path, output_dir, start=DEFAULT_START):
         "project": "RealINR rolling-origin empirical validation",
         "pair": "USD/INR",
         "rate_type": "daily reference rate; not executable bid/ask pricing",
-        "source": "Frankfurter API, a service aggregating central-bank reference-rate sources",
-        "source_documentation": "https://frankfurter.dev/v1/",
+        "source": source_name,
+        "source_documentation": "https://frankfurter.dev/ and https://fred.stlouisfed.org/series/DEXINUS",
         "retrieval_timestamp_utc": datetime.now(timezone.utc).isoformat(),
         "source_request": source_url,
         "dataset_file": data_path.name,
