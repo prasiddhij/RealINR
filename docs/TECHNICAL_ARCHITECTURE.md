@@ -1,40 +1,59 @@
 # RealINR technical architecture and assumption register
 
-## System overview
+## Deployment targets
 
-RealINR has two independently deployed front ends that intentionally share the same product assumptions:
+RealINR currently has two distinct applications:
 
-1. **GitHub Pages** serves `docs/index.html`, `docs/style.css` and `docs/app.js`. The browser validates the invoice input, renders an immediate estimate using a labelled fallback rate, then requests a reference rate from Frankfurter.
-2. **Cloudflare Workers** runs the Flask-compatible Python application in `src/worker.py`. The Worker renders the comparison server-side and fetches the Frankfurter reference rate through the Workers runtime.
-3. **Calculation core** lives in `src/calculations.py`. It validates invoice amounts, exchange rates and provider assumption shapes, then calculates GST estimates and sorted payouts. Unit tests in `tests/test_calculations.py` exercise this deterministic layer.
+1. **GitHub Pages** serves the interactive static application in `docs/index.html`, `docs/style.css` and `docs/app.js`. This is the expanded institutional dashboard.
+2. **Cloudflare Workers** runs the Python Flask-compatible application in `src/worker.py`. It remains a separate, simpler calculator deployment and does not automatically inherit the GitHub Pages dashboard features.
+3. **Shared Python calculation core** lives in `src/calculations.py`. It validates amounts, rates and provider assumptions, calculates the prototype GST estimate and sorts payout estimates. Tests live in `tests/test_calculations.py`.
 
-```mermaid
-flowchart TD
-  A[Browser] --> B[GitHub Pages: docs]
-  A --> C[Cloudflare Worker: Flask adapter]
-  B --> D[Frankfurter API]
-  C --> D
-  C --> E[Shared Python calculation core]
-  E --> F[Input and assumption validation]
-  G[Unit tests] --> E
-```
+## GitHub Pages application modules
+
+| Module | Responsibility |
+|---|---|
+| Invoice estimator | Validates amount and currency, loads a reference rate and renders provider comparisons |
+| Historical analytics | Retrieves a selectable date range and renders an SVG rate chart with period summaries |
+| Currency watchlist | Displays a compact set of INR reference values |
+| Reverse calculator | Uses bounded binary search to estimate an invoice amount for a target net INR amount |
+| Scenario model | Tests a user-entered illustrative markup and flat fee |
+| Batch conversion | Parses amount,currency rows and calculates estimates |
+| Invoice draft | Opens a print-ready draft in a separate browser window |
+| Saved calculations | Stores up to 100 snapshots in browser localStorage |
+| Exports | Creates CSV downloads and opens invoice drafts for browser printing |
+
+All browser-side tools run locally. No login, server-side database, cloud sync or financial-account connection is implemented.
+
+## Reference-rate data
+
+The static application requests latest rates from:
+
+`https://api.frankfurter.dev/v1/latest?base={CURRENCY}&symbols=INR`
+
+Historical series are requested using the Frankfurter v1 date-range endpoint:
+
+`https://api.frankfurter.dev/v1/{START}..{END}?base={CURRENCY}&symbols=INR`
+
+The v1 API is documented as deprecated in favour of v2 but remains available. The application currently uses v1 response shapes to avoid changing the existing latest-rate integration. The response must contain a positive numeric INR rate. If the latest-rate request fails, the application falls back to its static demonstration rate and labels it. Historical-chart failures display an availability message rather than inventing data.
+
+Frankfurter rates are reference data, not bank or payment-provider execution quotes. See the [Frankfurter v1 documentation](https://frankfurter.dev/v1/) and [current API overview](https://frankfurter.dev/).
 
 ## Calculation flow
 
-- Validate invoice amount: finite numeric value, greater than zero, no more than ₹-equivalent source amount limit of 100,000,000 units.
-- Validate reference rate: finite, positive and within a defensive upper bound.
-- For each provider assumption: subtract the illustrative flat fee in source currency, apply the illustrative markup to the reference rate, calculate the gross INR estimate, apply the project's indicative GST formula and subtract any configured INR deduction.
-- Clamp net payout at zero and sort methods by estimated payout.
+For each configured provider assumption:
 
-The GST function is a software implementation of the prototype's supplied tiers. It is not a legal interpretation or tax determination.
+1. Subtract the illustrative flat fee in source-currency units.
+2. Apply the assumed percentage markup to the reference rate.
+3. Calculate gross INR.
+4. Apply the prototype's indicative GST formula and adjustable GST percentage.
+5. Subtract any configured INR deduction.
+6. Clamp net payout at zero and sort the comparison by estimated net INR.
 
-## Exchange-rate data and failure policy
-
-Frankfurter is used as a reference-rate source, not as a provider execution quote. The response must contain a positive finite `rates.INR` value. Non-success HTTP responses, malformed JSON, missing fields, invalid values and network failures fall back to a labelled static estimate. Fallback rates are demonstration values and are not suitable for settlement or financial decisions.
+The reverse calculator solves for an approximate invoice amount by binary search over the same deterministic estimate function. It is only as reliable as the rate and assumptions supplied.
 
 ## Provider assumption register
 
-The current demo assumptions are maintained in `src/calculations.py` and mirrored in `docs/app.js`:
+The existing demo assumptions are mirrored in `src/calculations.py` and `docs/app.js`:
 
 | Method | Markup assumption | Flat fee assumption | Additional INR deduction |
 |---|---:|---:|---:|
@@ -44,29 +63,41 @@ The current demo assumptions are maintained in `src/calculations.py` and mirrore
 | PayPal | 4% | 0.30 source-currency units | 0 |
 | Indian Bank (SWIFT) | 2% | 15 source-currency units | 500 |
 
-**Validation finding:** these values are structurally validated (finite, non-negative fees and a markup from 0% inclusive to below 100%). They are not verified current provider tariffs. Provider pricing varies by account, corridor, currency, payment method, plan and date. No provider-specific fee should be represented as current or guaranteed until supported by a dated official pricing source and the relevant transaction context. The current values remain illustrative placeholders.
+These are illustrative prototype placeholders, not verified current provider tariffs. They may vary by account, corridor, currency, transaction type, plan and date. The custom scenario tool lets a user model a hypothetical fee; it does not verify or endorse the assumptions.
 
-Before changing an assumption, record the official source URL, access/review date, currency/corridor, account or plan context, fee basis, and whether the fee is fixed or percentage-based. If that evidence is unavailable, retain an explicit illustrative label rather than asserting accuracy.
+Before changing a provider assumption, record its official source URL, review date, corridor, currency, plan/account context and fee basis. Do not present a provider-specific fee as current or guaranteed without appropriate dated evidence.
 
-## Error handling and API boundaries
+## GST qualification
 
-- Keep exchange-rate transport separate from deterministic payout calculations.
-- Treat network, HTTP, JSON and schema errors as rate-source failures; never accept an invalid rate.
-- Preserve a working estimate with a visible fallback warning when possible.
-- Do not silently interpret malformed invoice input as a successful user calculation.
-- Do not expose credentials in browser code. The public Frankfurter endpoint currently requires no application secret.
-- The browser client ignores stale rate responses when the selected currency changes while a request is in flight.
+The existing tiered GST calculation is a prototype implementation of supplied assumptions. The frontend permits an adjustable percentage for scenario modelling. Neither the tier formula nor the percentage input determines the correct legal tax treatment of a transaction. Do not use it as a tax determination or tax advice.
+
+## Browser storage and privacy boundaries
+
+- Saved calculations use localStorage in the current browser profile. They are not synced or backed up.
+- The invoice draft is assembled in the browser and opened in a new window for printing. It does not submit, email or register an invoice.
+- Batch conversion uses the live rate for the currently selected currency and fallback estimates for other currencies in this version; the output labels this limitation.
+- No credentials, payment details or financial-account connections are required. Avoid collecting sensitive personal or payment information.
+
+## Error handling and limitations
+
+- Validate invoice amounts as finite, positive values within the configured maximum.
+- Validate rate responses before using them.
+- Treat network, HTTP, JSON and schema errors as rate-source failures.
+- Do not silently present fallback rates as live.
+- Browser pop-up settings may prevent the invoice draft from opening.
+- Browser storage may be disabled or unavailable; the UI must not claim a record was saved when persistence fails.
+- The static application and Cloudflare Worker are separate implementations. A GitHub Pages deployment does not deploy the Cloudflare Worker.
 
 ## Test strategy
 
-Run the deterministic Python suite with:
+Run the Python calculation tests:
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-Tests cover amount/rate validation, provider assumption shape, GST tier boundaries, payout ordering and non-negative output. These tests validate implementation behaviour, not the factual accuracy of provider tariffs or tax treatment.
+The existing tests cover amount/rate validation, provider assumption shape, GST tier boundaries, payout ordering and non-negative output. These tests validate the Python calculation core, not the full browser UI, historical API availability, third-party pricing or tax treatment. Browser features should be smoke-tested on the deployed Pages site.
 
 ## Deployment
 
-GitHub Pages deploys the static `docs/` directory. Cloudflare deploys `src/worker.py` and its Python dependencies via Wrangler/pywrangler. The two targets are separate deployments; a successful Pages workflow does not prove that the Cloudflare Worker has deployed.
+GitHub Pages publishes the `docs/` directory through `.github/workflows/deploy-pages.yml`. Cloudflare separately deploys `src/worker.py` and its configured assets through Wrangler / pywrangler.
