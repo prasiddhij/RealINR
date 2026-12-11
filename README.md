@@ -114,6 +114,16 @@ RealINR/
 ├── docs/
 │   ├── TECHNICAL_ARCHITECTURE.md
 │   ├── app.js
+│   ├── expansion.js
+│   ├── expansion.css
+│   ├── navigation.js
+│   ├── navigation.css
+│   ├── quant-lab.js
+│   ├── quant-lab.css
+│   ├── execution-lab.js
+│   ├── execution-lab.css
+│   ├── research-studio.js
+│   ├── research-studio.css
 │   ├── favicon.svg
 │   ├── index.html
 │   └── style.css
@@ -212,3 +222,20 @@ The standalone `docs/research-studio.js` and `docs/research-studio.css` modules 
 Price CSV schema: `date,asset,close` (optional `volume`). Order-event CSV schema: `timestamp,side,price,quantity,action`, where side is BID/ASK and action is ADD/REMOVE/TRADE. The user supplies the data; the module does not invent market observations or connect to a live venue.
 
 These are educational research diagnostics, not forecasts, investment recommendations, executable signals or a production order-book feed. The linear model is deliberately simple; pair diagnostics do not establish cointegration; the portfolio uses sample estimates and omits costs; and the event replay depends on valid, ordered input events.
+
+
+## Homepage identity and capability overview
+
+The homepage presents RealINR as **The Freelancer's Exchange Desk**, with the headline “Know what lands in your account.” The introductory area now includes a three-card capability overview so visitors can discover the quantitative modules before entering the payout workspace.
+
+- **FX Risk Laboratory** — Monte Carlo FX scenarios, simulated receipt percentiles, spot-relative VaR and CVaR.
+- **Execution Quality Laboratory** — illustrative implementation-shortfall decomposition, spread and size-impact assumptions, latency allowance, fixed fees and order-size sensitivity export.
+- **Quantitative Research Studio** — user-supplied CSV analysis for chronological forecast-baseline evaluation, pair diagnostics, long-only minimum-variance portfolio allocation and order-book event replay.
+
+Each capability card links to its corresponding module in the same page. The overview is responsive and follows the existing charcoal, graphite and green visual system. The original payout estimator, provider comparison, currency analytics, freelancer tools, theme controls and Cloudflare Worker remain separate and intact.
+
+### Current research boundaries
+
+These additions are analytical and educational prototypes. FX scenarios are not forecasts; execution costs are not live quotes or calibrated market-impact estimates; pair diagnostics do not establish cointegration; portfolio optimisation uses historical sample estimates and omits transaction costs; and order-book replay depends on valid, correctly ordered user-supplied events. No live venue connectivity or execution functionality is implied.
+
+The GitHub Pages workflow publishes the docs directory. The deployment workflow uses a dedicated concurrency group to avoid interference from stale queued runs. Check the Actions tab for the latest validation and deployment result before assuming a commit is live.
