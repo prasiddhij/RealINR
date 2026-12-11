@@ -198,3 +198,17 @@ The model is an educational scenario engine, not a forecast. It assumes constant
 A separate, additive quantitative research module in `docs/execution-lab.js` and `docs/execution-lab.css` models implementation shortfall against a mid-market benchmark. It decomposes illustrative half-spread, square-root size impact, latency allowance and fixed execution fees, then exports an order-size sensitivity table as CSV.
 
 The module is deterministic and uses user-supplied assumptions only. It does not connect to an order book, estimate executable prices, or claim calibrated market impact. The original payout estimator, analytics, freelancer workspace, FX Risk Laboratory, themes and navigation remain in place.
+
+
+## Quantitative Research Studio
+
+The standalone `docs/research-studio.js` and `docs/research-studio.css` modules add a CSV-driven research workbench without changing the existing payout calculator or Cloudflare Worker.
+
+- Chronological train/holdout comparison of a last-observation baseline and linear-trend baseline, reporting holdout MAE and directional agreement.
+- Pair diagnostics for overlapping asset histories: log-price spread, rolling z-score and daily-return correlation.
+- Long-only, fully-invested minimum-variance portfolio allocation from sample covariance, compared with equal weights.
+- Event replay for user-provided order-book ADD, REMOVE and TRADE events, with top-of-book spread and top-five-level depth imbalance.
+
+Price CSV schema: `date,asset,close` (optional `volume`). Order-event CSV schema: `timestamp,side,price,quantity,action`, where side is BID/ASK and action is ADD/REMOVE/TRADE. The user supplies the data; the module does not invent market observations or connect to a live venue.
+
+These are educational research diagnostics, not forecasts, investment recommendations, executable signals or a production order-book feed. The linear model is deliberately simple; pair diagnostics do not establish cointegration; the portfolio uses sample estimates and omits costs; and the event replay depends on valid, ordered input events.
