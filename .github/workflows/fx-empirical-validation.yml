@@ -1,6 +1,12 @@
 name: RealINR empirical FX validation
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/fx_empirical_validation.py"
+      - "tests/test_fx_validation.py"
+      - ".github/workflows/fx-empirical-validation.yml"
   workflow_dispatch:
     inputs:
       start_date:
