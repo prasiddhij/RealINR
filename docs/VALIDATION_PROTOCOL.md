@@ -65,7 +65,7 @@ Before publishing a quantitative performance claim, attach the dataset provenanc
 
 ### Current release statement
 
-The current repository has deterministic calculation tests and a CSV-driven FX parameter-fit / holdout diagnostic. It does **not** contain independent market-data evidence or a multi-period rolling-origin backtest. Accordingly, the FX model remains an exploratory scenario model, and execution-cost components remain user-entered illustrative assumptions. No claim of calibrated predictive performance is made.
+The repository has deterministic calculation tests, a CSV-driven FX parameter-fit / holdout diagnostic, and a reproducible USD/INR rolling-origin benchmark suite. The latest successful run is archived as a GitHub Actions artifact with its exact input snapshot and SHA-256. This is initial benchmark evidence, not proof of model superiority or broad calibration. Accordingly, the FX model remains an exploratory scenario model, and execution-cost components remain user-entered illustrative assumptions. No claim of calibrated predictive performance is made.
 
 
 ## Rolling-origin empirical validation suite
