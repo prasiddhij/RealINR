@@ -49,3 +49,20 @@ Before making performance claims, retain a reproducible evaluation package conta
 7. A test report generated from a clean environment and the exact commit SHA.
 
 Until this evidence exists, describe outputs as conditional scenarios and diagnostics, not forecasts or calibrated risk estimates.
+
+
+## Release evidence checklist
+
+A release should distinguish three independent evidence classes:
+
+| Evidence class | What CI or the application can establish | What it cannot establish |
+|---|---|---|
+| Software correctness | Python unit/regression tests, JavaScript syntax checks, asset-link checks and deterministic seeded reruns | Correctness of external provider tariffs, tax interpretation or future market behaviour |
+| Calibration diagnostic | Training-only parameter fit and chronological holdout coverage / realised-volatility comparison on the uploaded file | Out-of-sample stability across regimes, currencies or future periods |
+| External empirical validation | Only a separately documented dataset, repeatable rolling-origin backtest and benchmark comparison can support this | A universal guarantee or a claim that a prototype is production-ready |
+
+Before publishing a quantitative performance claim, attach the dataset provenance, exact sample dates, observation frequency, missing-data treatment, train/test boundaries, benchmark results, error metrics and commit SHA. Report sample size alongside every metric. Do not describe a single 80/20 holdout statistic as model validation.
+
+### Current release statement
+
+The current repository has deterministic calculation tests and a CSV-driven FX parameter-fit / holdout diagnostic. It does **not** contain independent market-data evidence or a multi-period rolling-origin backtest. Accordingly, the FX model remains an exploratory scenario model, and execution-cost components remain user-entered illustrative assumptions. No claim of calibrated predictive performance is made.
