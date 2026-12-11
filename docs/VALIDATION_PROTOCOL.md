@@ -1,0 +1,51 @@
+# RealINR quantitative validation protocol
+
+## Evidence boundary
+
+RealINR is an educational prototype. A passing software test establishes implementation behaviour for tested cases; it does not establish market accuracy, provider-price accuracy, tax correctness or predictive performance. No independent benchmark dataset is bundled with the repository. Empirical diagnostics require a user-supplied, documented dataset.
+
+## Provider fee assumptions
+
+Use the provider fee register. All current provider values are unverified placeholders. Do not describe them as live tariffs until official, corridor-specific evidence and a review date are recorded.
+
+## Calculation regression tests
+
+Run from the repository root:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+The suite checks input bounds, finite values, provider assumption structure, GST tier boundaries, payout ordering, non-negative results, and monotonic behaviour when a fee or markup increases. These are deterministic correctness checks of the prototype formula, not evidence that inputs match provider invoices.
+
+## FX model calibration and holdout diagnostic
+
+The FX Risk Laboratory accepts a CSV with these exact required columns:
+
+```csv
+date,rate
+2026-01-02,85.10
+2026-01-05,85.24
+```
+
+Use one positive reference rate per trading date. At least 31 observations are required. The application sorts dates, rejects duplicate dates and invalid/non-positive rates, and computes daily log returns.
+
+- The earliest 80% of returns form the calibration sample.
+- Annualised volatility is the sample standard deviation of training log returns multiplied by square root of 252.
+- Annualised GBM drift is the training mean log return plus half the training variance, multiplied by 252.
+- The final 20% is held out. The interface reports the fraction of holdout daily log returns inside the training-fitted Gaussian 90% interval (mean ± 1.645 standard deviations), with a nominal target of 90%, and holdout realised volatility.
+
+Holdout coverage is a limited distributional diagnostic, not a complete forecast backtest or proof of calibration. Short samples, non-trading-day gaps, changing regimes, heavy tails, outliers, data-source errors and structural breaks can make estimates unstable. The app does not adjust for irregular calendar gaps or certify uploaded data provenance. Record source, retrieval date, currency pair, frequency and cleaning before interpreting results.
+
+## Required research-grade follow-up
+
+Before making performance claims, retain a reproducible evaluation package containing:
+1. A named, licensed dataset and retrieval timestamp.
+2. A documented train/validation/test split with no look-ahead leakage.
+3. Rolling-origin evaluation across multiple forecast origins and horizons.
+4. Benchmarks such as random walk / no-change and historical-volatility baselines.
+5. Error and calibration metrics with confidence intervals, including tail and regime-specific diagnostics.
+6. Sensitivity analysis, parameter stability checks and comparison across currency pairs.
+7. A test report generated from a clean environment and the exact commit SHA.
+
+Until this evidence exists, describe outputs as conditional scenarios and diagnostics, not forecasts or calibrated risk estimates.
