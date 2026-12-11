@@ -107,3 +107,12 @@ The existing tests cover amount/rate validation, provider assumption shape, GST 
 ## Deployment
 
 GitHub Pages publishes the `docs/` directory through `.github/workflows/deploy-pages.yml`. Cloudflare separately deploys `src/worker.py` and its configured assets through Wrangler / pywrangler.
+
+
+## Advanced GitHub Pages expansion
+
+The additional workspace is mounted into the existing `docs/index.html` and implemented as a separate `docs/expansion.js` module with `docs/expansion.css`. It adds eight client-side modules: reference-rate intelligence, illustrative payout optimisation, GST scenario arithmetic, historical currency research and daily-return correlation, receipt scenario modelling, CSV/print reporting, a browser-local freelancer invoice register and client-side diagnostics.
+
+The expansion deliberately does not alter the original calculator's calculation path or the separate Cloudflare Worker. Its provider assumptions are demonstrative; tax calculations are mathematical scenarios only; historical correlations are descriptive rather than predictive; and locally stored invoice records are not synced or backed up.
+
+Frontend syntax and asset-link checks run through `.github/workflows/validate-pages.yml` on changes to `docs/**`. The existing Python calculation suite remains the validation path for the shared Python calculation core.
