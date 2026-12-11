@@ -251,3 +251,21 @@ The FX Risk Laboratory now accepts a user-supplied `date,rate` CSV, estimates an
 RealINR now makes its evidence boundaries explicit in the interface and supporting registers. Provider defaults remain **unverified illustrative inputs**; no current tariff or account-specific quote is claimed. See [`docs/PROVIDER_FEE_REGISTER.md`](docs/PROVIDER_FEE_REGISTER.md) for each default, verification status and the evidence required before a value can be described as current.
 
 The FX Risk Laboratory supports a user-supplied historical CSV calibration and chronological holdout diagnostic. This is a preliminary diagnostic, not a complete backtest or proof of predictive validity. The repository does not bundle an independently sourced, licensed market dataset, so no empirical performance claim is made. The Python regression suite checks deterministic calculation behaviour; it does not validate provider prices, tax treatment or market-model accuracy. See [`docs/VALIDATION_PROTOCOL.md`](docs/VALIDATION_PROTOCOL.md) for the reproducible test procedure and research-grade evidence still required.
+
+
+## Empirical FX validation suite
+
+A separate research workflow evaluates daily USD/INR reference rates using chronological rolling-origin tests. It downloads a dated snapshot from [Frankfurter](https://frankfurter.dev/v1/), records the retrieval timestamp and SHA-256, and preserves the input CSV with the report.
+
+Run locally (Python standard library only):
+
+```bash
+python -m unittest tests.test_fx_validation -v
+python scripts/fx_empirical_validation.py --output-dir artifacts/fx_validation
+```
+
+The evaluator uses a 252-observation expanding training window, advances origins by five observations, and tests 1-, 5- and 20-observation horizons. It compares a historical-drift return forecast with a zero-return random-walk benchmark, reports MAE, RMSE, directional accuracy and 90% interval coverage, and compares expanding versus trailing-20-observation volatility estimates where the horizon permits. It exports a JSON provenance/metrics report and row-level forecast CSV.
+
+GitHub Actions runs the empirical workflow weekly and on manual dispatch. The downloadable artifact contains the exact CSV snapshot, forecast rows and report needed to reproduce the run. The CI run is a data-refresh and evaluation process; its results are not automatically interpreted as evidence that one model is superior.
+
+**Interpretation boundary:** Frankfurter rates are central-bank reference-rate observations, not executable provider quotes. The dataset does not validate RealINR's illustrative provider fees, GST assumptions or transaction execution costs. USD/INR findings do not generalise automatically to other pairs. Forecast origins overlap, so confidence intervals are descriptive and may understate serial dependence. Do not present backtest results as investment advice or a promise of future performance.
