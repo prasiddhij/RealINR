@@ -16,3 +16,23 @@ footer .copyright{font-size:11px;font-weight:600;letter-spacing:.35px}
   .hero h1{font-size:clamp(43px,11vw,62px);line-height:1.06;letter-spacing:-2.5px}
   .hero .intro{font-size:15px;line-height:1.6}
 }
+
+
+/* New capability overview beneath the RealINR hero */
+.capability-strip{margin:4px 0 22px;padding:17px 0 0;border-top:1px solid var(--line)}
+.capability-heading{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:12px}
+.capability-heading>span,.capability-index{font-size:9px;font-weight:800;letter-spacing:1.15px;color:var(--green)}
+.capability-heading p{margin:0;color:var(--muted);font-size:11px}
+.capability-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.capability-card{display:flex;flex-direction:column;gap:7px;min-height:116px;padding:14px 15px;border:1px solid var(--line);border-radius:9px;background:linear-gradient(145deg,#142126,#10191e);transition:border-color .18s ease,transform .18s ease}
+.capability-card:hover{border-color:#789d59;transform:translateY(-2px)}
+.capability-card strong{font:700 14px Manrope,sans-serif;color:var(--text);display:flex;justify-content:space-between;gap:8px}
+.capability-card strong span{color:var(--green)}
+.capability-card small{font-size:10px;line-height:1.55;letter-spacing:0;color:var(--muted);font-weight:500}
+body.light .capability-card{background:#fff}
+@media(max-width:760px){
+ .capability-heading{display:block}
+ .capability-heading p{margin-top:4px}
+ .capability-cards{grid-template-columns:1fr}
+ .capability-card{min-height:0}
+}
