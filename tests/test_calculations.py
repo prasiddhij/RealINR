@@ -53,6 +53,28 @@ class CalculationTests(unittest.TestCase):
     def test_default_provider_set_is_explicit(self):
         self.assertEqual(set(PLATFORMS), {"wise", "skydo", "payoneer", "paypal", "swift"})
 
+    def test_higher_flat_fee_cannot_increase_same_provider_payout(self):
+        base = {"demo": {"name": "Demo", "markup": 0.01, "flat_fee": 2, "fira_inr": 0}}
+        higher_fee = {"demo": {**base["demo"], "flat_fee": 7}}
+        _, baseline = calculate_payouts(1000, 84.5, base)
+        _, changed = calculate_payouts(1000, 84.5, higher_fee)
+        self.assertLessEqual(changed[0]["final_inr"], baseline[0]["final_inr"])
+
+    def test_higher_markup_cannot_increase_same_provider_payout(self):
+        base = {"demo": {"name": "Demo", "markup": 0.01, "flat_fee": 2, "fira_inr": 0}}
+        higher_markup = {"demo": {**base["demo"], "markup": 0.03}}
+        _, baseline = calculate_payouts(1000, 84.5, base)
+        _, changed = calculate_payouts(1000, 84.5, higher_markup)
+        self.assertLessEqual(changed[0]["final_inr"], baseline[0]["final_inr"])
+
+    def test_payouts_are_rounded_to_paise_and_sorted(self):
+        _, results = calculate_payouts(1234.56, 91.234)
+        self.assertTrue(all(round(item["final_inr"], 2) == item["final_inr"] for item in results))
+        self.assertEqual(
+            [item["final_inr"] for item in results],
+            sorted((item["final_inr"] for item in results), reverse=True),
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
