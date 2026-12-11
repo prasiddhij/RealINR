@@ -132,3 +132,21 @@ A seeded pseudo-random generator makes a run reproducible. The interface reports
 The standalone frontend module `docs/execution-lab.js` adds an educational transaction-cost analysis scenario. It defines benchmark notional as order size multiplied by the supplied mid rate. Modelled variable shortfall in basis points is half the full spread plus a square-root size-impact term and a user-entered latency allowance; a fixed INR fee is added after the variable component. The module reports net proceeds and a deterministic size-sensitivity table, with CSV export.
 
 This is not a limit-order-book simulation, calibrated market-impact estimator or executable quote. It omits queue position, depth, routing, rebates, nonlinear impact, volatility and market-specific conventions. Inputs are hypothetical. The module is added as separate CSS and JavaScript assets and does not replace existing calculator logic or the separate Cloudflare Worker.
+
+
+## Quantitative Research Studio
+
+The browser-only research studio is implemented separately in `docs/research-studio.js` and `docs/research-studio.css`. It accepts user-supplied CSV data and does not connect to a market-data provider or fabricate missing observations.
+
+### Price history schema
+
+Required columns: `date,asset,close`; optional `volume`. Dates are parsed and normalised to ISO calendar dates, close values must be finite and positive, and duplicate asset/date observations are rejected.
+
+### Research methods
+
+- **Forecast evaluation:** chronological 80/20 split (with a minimum training window), comparing a last-value persistence baseline and an ordinary least-squares linear trend. It reports holdout MAE and directional agreement. This is a baseline exercise, not a robust forecasting model.
+- **Pair diagnostics:** aligns two price series on common dates, calculates log-price differences, rolling mean and standard deviation, current spread z-score, and Pearson correlation of daily log returns. It does not estimate a hedge ratio or test cointegration.
+- **Portfolio allocation:** aligns up to eight asset return series, estimates daily sample means and covariance, and applies projected-gradient optimisation over long-only fully-invested weights to minimise sample variance. It reports annualised sample return and volatility alongside equal-weight volatility. It omits transaction costs, turnover, short selling, constraints and parameter uncertainty.
+- **Order-event replay:** accepts `timestamp,side,price,quantity,action`, with BID/ASK sides and ADD/REMOVE/TRADE actions. Events are replayed in file order into price-level quantities. It reports best bid/ask, spread, midpoint and top-five-level depth imbalance. Invalid removals that exceed displayed quantity invalidate the snapshot.
+
+The module performs client-side analysis in the current page session. It does not upload the selected CSVs to a server, persist them between page loads, connect to an exchange, or provide an executable market view. Input provenance, event ordering, timestamp semantics and data cleaning remain the researcher's responsibility.
