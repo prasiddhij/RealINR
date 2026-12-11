@@ -23,6 +23,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run calculation regression tests
+        run: python -m unittest discover -s tests -v
       - name: Check JavaScript syntax
         run: |
           node --check docs/app.js
@@ -40,4 +45,7 @@ jobs:
           grep -q 'execution-lab.js' docs/index.html
           grep -q 'research-studio.css' docs/index.html
           grep -q 'research-studio.js' docs/index.html
+          grep -q 'quantCalibrate' docs/index.html
+          test -f docs/VALIDATION_PROTOCOL.md
+          test -f docs/PROVIDER_FEE_REGISTER.md
           grep -q 'research-studio' docs/navigation.js
