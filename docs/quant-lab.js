@@ -18,6 +18,44 @@
     $("qP05").textContent=fmt(p05);$("qP50").textContent=fmt(p50);$("qP95").textContent=fmt(p95);$("qVaR").textContent=fmt(Math.max(0,spotValue-p05));$("qCVaR").textContent=fmt(cvar);$("qProb").textContent=pct(prob);draw(terminal,spotValue);
     $("quantStatus").textContent=paths.toLocaleString("en-IN")+" reproducible paths · seed "+seed+" · "+days+" calendar days. Model outputs are conditional scenarios, not forecasts.";
   }
-  $("quantRun").addEventListener("click",run);$("quantReset").addEventListener("click",()=>{$("quantAmount").value=1000;$("quantSpot").value=84.5;$("quantDays").value=30;$("quantVol").value=8;$("quantDrift").value=0;$("quantPaths").value=5000;$("quantSeed").value=20261211;run();});
+
+  function calibrateFromCsv(){
+    const file=$("quantHistoryFile").files[0],status=$("quantCalibrationStatus");
+    if(!file){status.textContent="Choose a CSV file first.";return;}
+    const reader=new FileReader();
+    reader.onload=()=>{
+      try{
+        const lines=String(reader.result).trim().split(/\\r?\\n/);
+        if(lines.length<32)throw new Error("At least 31 dated observations are required.");
+        const headers=lines[0].split(",").map(x=>x.trim().toLowerCase());
+        const di=headers.indexOf("date"),ri=headers.indexOf("rate");
+        if(di<0||ri<0)throw new Error("CSV headers must include date,rate.");
+        const seen=new Set(),rows=lines.slice(1).filter(Boolean).map(line=>{
+          const cells=line.split(","),date=cells[di]?.trim(),rate=Number(cells[ri]);
+          if(!date||!Number.isFinite(Date.parse(date))||!Number.isFinite(rate)||rate<=0)throw new Error("Every row needs a valid date and positive numeric rate.");
+          if(seen.has(date))throw new Error("Duplicate dates are not allowed.");
+          seen.add(date);return{date,rate};
+        }).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date));
+        if(rows.length<31)throw new Error("At least 31 valid observations are required.");
+        const returns=rows.slice(1).map((r,i)=>Math.log(r.rate/rows[i].rate));
+        const split=Math.floor(returns.length*.8),train=returns.slice(0,split),test=returns.slice(split);
+        if(train.length<20||test.length<5)throw new Error("Not enough observations after the chronological 80/20 split.");
+        const mean=train.reduce((a,b)=>a+b,0)/train.length;
+        const variance=train.reduce((a,b)=>a+(b-mean)**2,0)/(train.length-1);
+        const sd=Math.sqrt(variance);
+        if(!(sd>0))throw new Error("Training returns have zero variance; volatility cannot be calibrated.");
+        const coverage=test.filter(x=>x>=mean-1.645*sd&&x<=mean+1.645*sd).length/test.length;
+        const holdMean=test.reduce((a,b)=>a+b,0)/test.length;
+        const holdSd=Math.sqrt(test.reduce((a,b)=>a+(b-holdMean)**2,0)/(test.length-1));
+        $("quantDrift").value=((mean+.5*variance)*252*100).toFixed(3);
+        $("quantVol").value=(sd*Math.sqrt(252)*100).toFixed(3);
+        status.textContent="Calibration applied from "+train.length+" training returns; "+test.length+" holdout returns. Annualised drift: "+((mean+.5*variance)*252*100).toFixed(2)+"%; volatility: "+(sd*Math.sqrt(252)*100).toFixed(2)+"%. Holdout 90% interval coverage: "+(coverage*100).toFixed(1)+"% (target 90%). Holdout realised volatility: "+(holdSd*Math.sqrt(252)*100).toFixed(2)+"%. Parameters were fitted on training data only. This is a small-sample diagnostic, not validation of future performance.";
+        run();
+      }catch(e){status.textContent="Calibration not applied: "+e.message;}
+    };
+    reader.onerror=()=>{status.textContent="Could not read the selected CSV file.";};
+    reader.readAsText(file);
+  }
+  $("quantCalibrate").addEventListener("click",calibrateFromCsv);\n  $("quantRun").addEventListener("click",run);$("quantReset").addEventListener("click",()=>{$("quantAmount").value=1000;$("quantSpot").value=84.5;$("quantDays").value=30;$("quantVol").value=8;$("quantDrift").value=0;$("quantPaths").value=5000;$("quantSeed").value=20261211;run();});
   run();
 })();
