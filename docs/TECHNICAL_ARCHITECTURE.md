@@ -125,3 +125,10 @@ The static application includes a standalone quant-lab.js module. For invoice am
 X_T = A × S × exp((μ − ½σ²)T + σ√T Z), where Z is standard normal.
 
 A seeded pseudo-random generator makes a run reproducible. The interface reports empirical receipt quantiles, spot-relative downside probability, 95% VaR and 95% CVaR. VaR is defined as max(0, A·S − q05); CVaR is the mean of the largest 5% of non-negative spot-relative losses. The implementation is a simplified educational model, not a calibrated risk engine or forecast. It assumes constant parameters and log-normal returns, omitting jumps, fat tails, volatility clustering, execution costs and hedging.
+
+
+## Execution quality laboratory
+
+The standalone frontend module `docs/execution-lab.js` adds an educational transaction-cost analysis scenario. It defines benchmark notional as order size multiplied by the supplied mid rate. Modelled variable shortfall in basis points is half the full spread plus a square-root size-impact term and a user-entered latency allowance; a fixed INR fee is added after the variable component. The module reports net proceeds and a deterministic size-sensitivity table, with CSV export.
+
+This is not a limit-order-book simulation, calibrated market-impact estimator or executable quote. It omits queue position, depth, routing, rebates, nonlinear impact, volatility and market-specific conventions. Inputs are hypothetical. The module is added as separate CSS and JavaScript assets and does not replace existing calculator logic or the separate Cloudflare Worker.
