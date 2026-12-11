@@ -49,7 +49,7 @@
         const holdSd=Math.sqrt(test.reduce((a,b)=>a+(b-holdMean)**2,0)/(test.length-1));
         $("quantDrift").value=((mean+.5*variance)*252*100).toFixed(3);
         $("quantVol").value=(sd*Math.sqrt(252)*100).toFixed(3);
-        status.textContent="Calibration applied from "+train.length+" training returns; "+test.length+" holdout returns. Annualised drift: "+((mean+.5*variance)*252*100).toFixed(2)+"%; volatility: "+(sd*Math.sqrt(252)*100).toFixed(2)+"%. Holdout 90% interval coverage: "+(coverage*100).toFixed(1)+"% (target 90%). Holdout realised volatility: "+(holdSd*Math.sqrt(252)*100).toFixed(2)+"%. Parameters were fitted on training data only. This is a small-sample diagnostic, not validation of future performance.";
+        const holdoutMae=test.reduce((s,x)=>s+Math.abs(x),0)/test.length,holdoutMeanBias=holdMean;\n        status.textContent="Calibration applied from "+train.length+" training returns; "+test.length+" holdout returns. Annualised drift: "+((mean+.5*variance)*252*100).toFixed(2)+"%; volatility: "+(sd*Math.sqrt(252)*100).toFixed(2)+"%. Holdout 90% interval coverage: "+(coverage*100).toFixed(1)+"% (nominal target 90%). Holdout realised volatility: "+(holdSd*Math.sqrt(252)*100).toFixed(2)+"%. Holdout mean log-return: "+(holdoutMeanBias*100).toFixed(4)+"% per observation; zero-return benchmark MAE: "+(holdoutMae*100).toFixed(4)+"% per observation. Parameters were fitted on training data only. Compare these diagnostics across multiple chronological windows before drawing conclusions; a single holdout is not validation of future performance.";
         run();
       }catch(e){status.textContent="Calibration not applied: "+e.message;}
     };
