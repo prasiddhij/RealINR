@@ -25,7 +25,7 @@
     const reader=new FileReader();
     reader.onload=()=>{
       try{
-        const lines=String(reader.result).trim().split(/\\r?\\n/);
+        const lines=String(reader.result).trim().split(/\r?\n/);
         if(lines.length<32)throw new Error("At least 31 dated observations are required.");
         const headers=lines[0].split(",").map(x=>x.trim().toLowerCase());
         const di=headers.indexOf("date"),ri=headers.indexOf("rate");
