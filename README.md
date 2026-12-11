@@ -178,3 +178,16 @@ The workspace is implemented in `docs/expansion.js` and `docs/expansion.css`. In
 ## Attribution
 
 Created by **Prasiddhi B**.
+
+
+## Quantitative research laboratory
+
+The latest workspace adds an FX Risk Laboratory with a reproducible Monte Carlo engine:
+
+- Geometric Brownian motion terminal-rate simulation for a foreign-currency invoice.
+- Configurable horizon, annualised drift and volatility assumptions, path count and random seed.
+- Empirical 5th / 50th / 95th percentile receipt estimates.
+- Spot-relative 95% Value at Risk, 95% Conditional Value at Risk and probability of ending below the spot-value baseline.
+- In-browser histogram visualisation and deterministic reruns from the same seed.
+
+The model is an educational scenario engine, not a forecast. It assumes constant drift and volatility and log-normal returns; it does not model jumps, fat tails, volatility clustering, transaction costs or hedging. Inputs are assumptions rather than calibrated market estimates.
