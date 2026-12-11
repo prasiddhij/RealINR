@@ -1,123 +1,35 @@
 "use strict";
 (() => {
-  const providers = [
-    {name:"Wise", markup:0.006, flat:4.14, fira:0},
-    {name:"Skydo", markup:0, flat:19, fira:0},
-    {name:"Payoneer", markup:0.02, flat:0, fira:0},
-    {name:"PayPal", markup:0.04, flat:0.30, fira:0},
-    {name:"Indian Bank (SWIFT)", markup:0.02, flat:15, fira:500}
-  ];
-  const fallback = {"AUD":55,"BGN":50,"BRL":15,"CAD":62,"CHF":105,"CNY":12,"CZK":3.8,"DKK":12.2,"EUR":91.2,"GBP":107.8,"HKD":10.8,"HUF":0.23,"IDR":0.0052,"ILS":23,"ISK":0.62,"JPY":0.57,"KRW":0.061,"MXN":4.9,"MYR":19.5,"NOK":7.8,"NZD":50,"PHP":1.5,"PLN":21,"RON":18.3,"SEK":8.2,"SGD":63.1,"THB":2.4,"TRY":2,"USD":84.5,"ZAR":4.5};
-  let midRate = fallback.USD;
-  let rateIsLive = false;
-  const $ = selector => document.querySelector(selector);
-  const fmt = value => "₹" + Number(value).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
-  const gst = gross => {
-    let taxable;
-    if (gross <= 100000) taxable = Math.max(250, gross * 0.01);
-    else if (gross <= 1000000) taxable = 1000 + (gross - 100000) * 0.005;
-    else taxable = Math.min(60000, 5500 + (gross - 1000000) * 0.001);
-    return taxable * 0.18;
-  };
-  function calculate() {
-    const amountInput = $("#amount");
-    const currency = $("#currency").value;
-    const amount = Number(amountInput.value);
-    $("#currencyMark").textContent = currency;
-    if (!Number.isFinite(amount) || amount <= 0 || amount > 100000000) {
-      $("#status").textContent = "Please enter an amount greater than 0 and no more than 100,000,000.";
-      $("#rows").innerHTML = '<tr><td colspan="5">Enter a valid invoice amount to see your comparison.</td></tr>';
-      $("#ideal").textContent = "—";
-      return;
-    }
-    const ideal = amount * midRate;
-    $("#ideal").textContent = fmt(ideal);
-    const results = providers.map(provider => {
-      const afterFlatFee = Math.max(0, amount - provider.flat);
-      const appliedRate = midRate * (1 - provider.markup);
-      const grossInr = afterFlatFee * appliedRate;
-      const tax = gst(grossInr);
-      const payout = Math.max(0, grossInr - tax - provider.fira);
-      return {...provider, appliedRate, tax, payout, cost:Math.max(0, ideal - payout)};
-    }).sort((a,b) => b.payout - a.payout);
-    $("#rows").innerHTML = results.map((r,i) => `<tr class="${i===0?"best":""}">
-      <td><strong>${r.name}</strong>${i===0?'<small>HIGHEST ESTIMATED PAYOUT</small>':""}</td>
-      <td>${fmt(r.appliedRate)}</td><td>${fmt(r.tax)}</td>
-      <td class="cost">−${fmt(r.cost)}</td><td><strong>${fmt(r.payout)}</strong></td>
-    </tr>`).join("");
-    $("#rate").textContent = "1 " + currency + " → " + fmt(midRate);
-    $("#rateNote").textContent = rateIsLive ? "Live Frankfurter reference rate" : "Illustrative fallback rate; live rate unavailable";
-    $("#status").textContent = rateIsLive ? "Calculation updated using a live reference rate." : "Calculation ready using an indicative fallback rate.";
-  }
-  // Rate transport is isolated from the deterministic calculation/rendering path.
-  let rateRequestId = 0;
-  async function refreshRate() {
-    const currency = $("#currency").value;
-    const requestId = ++rateRequestId;
-    rateIsLive = false;
-    midRate = fallback[currency];
-    calculate(); // Render immediately; never block on a third-party service.
-    $("#status").textContent = "Loading reference rate; showing fallback estimate temporarily.";
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 8000);
-    try {
-      const url = "https://api.frankfurter.dev/v1/latest?base="+encodeURIComponent(currency)+"&symbols=INR";
-      const response = await fetch(url, {headers:{Accept:"application/json"}, signal:controller.signal});
-      if (!response.ok) throw new Error("Rate service returned HTTP "+response.status);
-      const data = await response.json();
-      if (!data || data.base !== currency || !data.rates || !Object.prototype.hasOwnProperty.call(data.rates,"INR")) {
-        throw new Error("Rate response did not match the requested currency.");
-      }
-      const rate = Number(data.rates.INR);
-      if (!Number.isFinite(rate) || rate <= 0 || rate > 1000000) throw new Error("Rate response contained an invalid INR value.");
-      if (requestId !== rateRequestId) return; // Ignore stale responses after a currency change.
-      midRate = rate;
-      rateIsLive = true;
-    } catch (error) {
-      if (requestId === rateRequestId) {
-        $("#status").textContent = "Live reference rate unavailable ("+(error.name==="AbortError"?"request timed out": "service/network error")+
-          "). Showing the labelled fallback estimate.";
-      }
-    } finally {
-      clearTimeout(timeout);
-      if (requestId === rateRequestId) calculate();
-    }
-  }
-  $("#calc").addEventListener("submit", event => { event.preventDefault(); calculate(); });
-  $("#amount").addEventListener("input", calculate);
-  $("#currency").addEventListener("change", refreshRate);
-  document.querySelectorAll("[data-amount]").forEach(button => button.addEventListener("click", () => {
-    $("#amount").value = button.dataset.amount; calculate();
-  }));
-  const themeButton = $("#themeToggle");
-  function applyTheme(theme) {
-    document.body.classList.toggle("light", theme === "light");
-    themeButton.textContent = theme === "light" ? "☾ Dark mode" : "☼ Light mode";
-    themeButton.setAttribute("aria-label", theme === "light" ? "Switch to dark mode" : "Switch to light mode");
-  }
-  let savedTheme = "dark";
-  try { savedTheme = localStorage.getItem("realinr-theme") || "dark"; } catch (_) {}
-  applyTheme(savedTheme);
-  themeButton.addEventListener("click", () => {
-    const next = document.body.classList.contains("light") ? "dark" : "light";
-    applyTheme(next);
-    try { localStorage.setItem("realinr-theme", next); } catch (_) {}
-  });
-  function csvCell(value) { return '"'+String(value).replace(/"/g,'""')+'"'; }
-  $("#exportCsv").addEventListener("click", () => {
-    const rows = [["Provider","Applied rate INR","Estimated GST INR","Estimated cost INR","Net payout INR"],
-      ...Array.from($("#rows").querySelectorAll("tr"), tr => Array.from(tr.querySelectorAll("td"), td => td.innerText.trim()))];
-    const blob = new Blob([rows.map(row => row.map(csvCell).join(",")).join("\n")], {type:"text/csv;charset=utf-8"});
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a"); link.href=url; link.download="realinr-payout-comparison.csv"; link.click();
-    URL.revokeObjectURL(url);
-  });
-  $("#copyResults").addEventListener("click", async () => {
-    const text = "RealINR payout comparison\n" + $("#rate").innerText + "\n" +
-      Array.from($("#rows").querySelectorAll("tr"), tr => Array.from(tr.querySelectorAll("td"), td => td.innerText.trim()).join(" | ")).join("\n");
-    try { await navigator.clipboard.writeText(text); $("#copyResults").textContent="Copied ✓"; }
-    catch (_) { $("#copyResults").textContent="Copy unavailable"; }
-    setTimeout(() => $("#copyResults").textContent="Copy comparison", 1800);
-  });
-  refreshRate();
+const currencies=["AUD","BGN","BRL","CAD","CHF","CNY","CZK","DKK","EUR","GBP","HKD","HUF","IDR","ILS","ISK","JPY","KRW","MXN","MYR","NOK","NZD","PHP","PLN","RON","SEK","SGD","THB","TRY","USD","ZAR"];
+const fallback={AUD:55,BGN:50,BRL:15,CAD:62,CHF:105,CNY:12,CZK:3.8,DKK:12.2,EUR:91.2,GBP:107.8,HKD:10.8,HUF:.23,IDR:.0052,ILS:23,ISK:.62,JPY:.57,KRW:.061,MXN:4.9,MYR:19.5,NOK:7.8,NZD:50,PHP:1.5,PLN:21,RON:18.3,SEK:8.2,SGD:63.1,THB:2.4,TRY:2,USD:84.5,ZAR:4.5};
+const providers=[{name:"Wise",markup:.006,flat:4.14,fira:0},{name:"Skydo",markup:0,flat:19,fira:0},{name:"Payoneer",markup:.02,flat:0,fira:0},{name:"PayPal",markup:.04,flat:.30,fira:0},{name:"Indian Bank (SWIFT)",markup:.02,flat:15,fira:500}];
+const $=s=>document.querySelector(s), fmt=n=>"₹"+Number(n).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2}), nfmt=n=>Number(n).toLocaleString("en-IN",{maximumFractionDigits:4});
+let rate=fallback.USD,live=false,results=[],ideal=0,latestRates={...fallback},gstPercent=18;
+const populate=(sel,selected="USD")=>{ $(sel).innerHTML=currencies.map(c=>'<option value="'+c+'" '+(c===selected?"selected":"")+'>'+c+'</option>').join(""); };
+["#currency","#historyCurrency","#invoiceCurrency"].forEach(s=>populate(s));populate("#reverseProvider");$("#reverseProvider").innerHTML=providers.map((p,i)=>'<option value="'+i+'">'+p.name+'</option>').join("");
+const gst=gross=>{let taxable=gross<=100000?Math.max(250,gross*.01):gross<=1000000?1000+(gross-100000)*.005:Math.min(60000,5500+(gross-1000000)*.001);return taxable*gstPercent/100;};
+const calcOne=(amount,fx,p)=>{const gross=Math.max(0,amount-p.flat)*fx*(1-p.markup),tax=gst(gross),net=Math.max(0,gross-tax-p.fira);return {name:p.name,applied:fx*(1-p.markup),tax,net,cost:Math.max(0,amount*fx-net)};};
+function calculate(){const amount=Number($("#amount").value),currency=$("#currency").value;if(!Number.isFinite(amount)||amount<=0||amount>1e8){$("#status").textContent="Enter an amount greater than zero and no more than 100,000,000.";return;}ideal=amount*rate;results=providers.map(p=>calcOne(amount,rate,p)).sort((a,b)=>b.net-a.net);$("#rate").textContent="1 "+currency+" → "+fmt(rate);$("#rateDate").textContent=live?"Live Frankfurter reference rate":"Illustrative fallback rate · live data unavailable";$("#ideal").textContent=fmt(ideal);$("#rows").innerHTML=results.map((r,i)=>'<tr class="'+(i===0?"best":"")+'"><td><strong>'+r.name+'</strong>'+(i===0?'<small>HIGHEST ESTIMATED PAYOUT</small>':"")+'</td><td>'+fmt(r.applied)+'</td><td>'+fmt(r.tax)+'</td><td class="cost">−'+fmt(r.cost)+'</td><td><strong>'+fmt(r.net)+'</strong></td></tr>').join("");$("#bestMethod").textContent=results[0].name;$("#bestPayout").textContent=fmt(results[0].net);$("#totalCost").textContent=fmt(results[0].cost);$("#status").textContent=live?"Comparison updated with reference-rate data.":"Using a labelled fallback estimate; live rate unavailable.";$("#feeCurrency").textContent=currency;}
+let req=0;
+async function refreshRate(){const currency=$("#currency").value,id=++req;rate=fallback[currency];live=false;calculate();$("#status").textContent="Loading reference rate; showing fallback temporarily.";try{const res=await fetch("https://api.frankfurter.dev/v1/latest?base="+currency+"&symbols=INR");if(!res.ok)throw Error("Rate service unavailable");const d=await res.json(),v=Number(d?.rates?.INR);if(id!==req)return;if(d.base!==currency||!Number.isFinite(v)||v<=0)throw Error("Invalid rate response");rate=v;live=true;latestRates[currency]=v;}catch(e){if(id===req)$("#status").textContent="Live rate unavailable. A clearly labelled fallback estimate is shown.";}if(id===req)calculate();}
+function watchlist(){const chosen=["USD","EUR","GBP","AUD","CAD","SGD"];$("#watchlist").innerHTML=chosen.map(c=>'<div><span>'+c+'</span><strong>'+fmt(latestRates[c]??fallback[c])+'</strong></div>').join("");}
+async function loadWatch(){try{const r=await fetch("https://api.frankfurter.dev/v1/latest?base=USD&symbols=INR,EUR,GBP,AUD,CAD,SGD");if(!r.ok)throw Error();const d=await r.json();const usd=d.rates.INR;latestRates.USD=usd;for(const c of ["EUR","GBP","AUD","CAD","SGD"])if(d.rates[c])latestRates[c]=usd/d.rates[c];}catch(_){}watchlist();}
+$("#calcForm").addEventListener("submit",e=>{e.preventDefault();calculate();});$("#amount").addEventListener("input",calculate);$("#currency").addEventListener("change",refreshRate);document.querySelectorAll("[data-amount]").forEach(b=>b.addEventListener("click",()=>{$("#amount").value=b.dataset.amount;calculate();}));
+let theme="dark";try{theme=localStorage.getItem("realinr-theme")||"dark";}catch(_){}function applyTheme(t){document.body.classList.toggle("light",t==="light");$("#themeToggle").textContent=t==="light"?"☾ Dark mode":"☼ Light mode";}applyTheme(theme);$("#themeToggle").onclick=()=>{theme=document.body.classList.contains("light")?"dark":"light";applyTheme(theme);try{localStorage.setItem("realinr-theme",theme);}catch(_){}};
+function csvDownload(name,rows){const csv=rows.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n");const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);}
+$("#exportCsv").onclick=()=>csvDownload("realinr-payout-comparison.csv",[["Provider","Applied INR rate","Indicative GST INR","Estimated cost INR","Net payout INR"],...results.map(r=>[r.name,r.applied,r.tax,r.cost,r.net])]);
+$("#copyResults").onclick=async()=>{try{await navigator.clipboard.writeText("RealINR · "+$("#rate").textContent+"\n"+results.map(r=>r.name+" | "+fmt(r.net)).join("\n"));$("#copyResults").textContent="Copied ✓";}catch(_){$("#copyResults").textContent="Copy unavailable";}setTimeout(()=>$("#copyResults").textContent="Copy comparison",1500);};
+function iso(d){return d.toISOString().slice(0,10);}
+async function loadHistory(){const c=$("#historyCurrency").value,days=Number($("#historyPeriod").value),end=new Date(),start=new Date();start.setDate(end.getDate()-days);$("#historyChart").innerHTML="<p class='muted'>Retrieving historical reference rates…</p>";try{const url="https://api.frankfurter.dev/v1/"+iso(start)+".."+iso(end)+"?base="+c+"&symbols=INR";const res=await fetch(url);if(!res.ok)throw Error();const d=await res.json(),points=Object.entries(d.rates||{}).map(([date,v])=>({date,value:Number(v.INR)})).filter(x=>Number.isFinite(x.value)).sort((a,b)=>a.date.localeCompare(b.date));if(points.length<2)throw Error();drawChart(points,c);}catch(_){$("#historyChart").innerHTML="<p class='muted'>Historical data could not be loaded. Try again later.</p>";}}
+function drawChart(points,c){const vals=points.map(p=>p.value),min=Math.min(...vals),max=Math.max(...vals),first=vals[0],last=vals.at(-1),w=900,h=250,pad=24,span=max-min||1;const coords=points.map((p,i)=>[pad+i/(points.length-1)*(w-2*pad),h-pad-(p.value-min)/span*(h-2*pad)]);const line=coords.map((p,i)=>(i?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1)).join(" ");const area=line+" L "+(w-pad)+" "+(h-pad)+" L "+pad+" "+(h-pad)+" Z";$("#historyChart").innerHTML='<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+c+' to INR reference exchange rate over selected period"><defs><linearGradient id="areaFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#a6d96a" stop-opacity=".24"/><stop offset="1" stop-color="#a6d96a" stop-opacity="0"/></linearGradient></defs><path d="'+area+'" fill="url(#areaFill)"/><path d="'+line+'" fill="none" stroke="#a6d96a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="'+coords.at(-1)[0]+'" cy="'+coords.at(-1)[1]+'" r="5" fill="#a6d96a"/></svg><div class="chart-axis"><span>'+points[0].date+'</span><span>'+points[Math.floor(points.length/2)].date+'</span><span>'+points.at(-1).date+'</span></div>';$("#periodOpen").textContent=fmt(first);$("#periodHigh").textContent=fmt(max);$("#periodLow").textContent=fmt(min);const change=(last-first)/first*100;$("#periodChange").textContent=(change>=0?"+":"")+change.toFixed(2)+"%";$("#periodChange").className=change>=0?"positive":"negative";}
+$("#loadHistory").onclick=loadHistory;$("#historyCurrency").onchange=loadHistory;$("#historyPeriod").onchange=loadHistory;
+$("#reverseBtn").onclick=()=>{const target=Number($("#targetInr").value),p=providers[Number($("#reverseProvider").value)];if(!Number.isFinite(target)||target<=0){$("#reverseOutput").textContent="Enter a positive INR target.";return;}let lo=0,hi=1e8;for(let i=0;i<70;i++){const mid=(lo+hi)/2;if(calcOne(mid,rate,p).net<target)lo=mid;else hi=mid;}$("#reverseOutput").innerHTML="<strong>"+nfmt(hi)+" "+$("#currency").value+"</strong><br>Estimated invoice amount to target "+fmt(target)+" net, using current assumptions." ;};
+$("#scenarioBtn").onclick=()=>{const markup=Number($("#customMarkup").value),flat=Number($("#customFee").value),name=$("#customName").value.trim()||"Custom scenario";if(!Number.isFinite(markup)||markup<0||markup>=100||!Number.isFinite(flat)||flat<0){$("#scenarioOutput").textContent="Enter a markup from 0 to below 100 and a non-negative flat fee.";return;}const p={name,markup:markup/100,flat,fira:0},r=calcOne(Number($("#amount").value),rate,p);$("#scenarioOutput").innerHTML="<strong>"+fmt(r.net)+" net INR</strong><br>Estimated cost: "+fmt(r.cost)+" · Applied rate: "+fmt(r.applied)+". GST is calculated using the adjustable illustrative percentage.";};
+$("#gstRate").onchange=()=>{const v=Number($("#gstRate").value);if(Number.isFinite(v)&&v>=0&&v<=100){gstPercent=v;calculate();}};
+$("#batchBtn").onclick=()=>{const lines=$("#batchInput").value.split(/\n/).map(x=>x.trim()).filter(Boolean);if(!lines.length){$("#batchOutput").textContent="Add at least one invoice line.";return;}const output=[];let total=0;for(const line of lines){const parts=line.split(",").map(x=>x.trim().toUpperCase()),amount=Number(parts[0]),currency=parts[1];if(parts.length!==2||!Number.isFinite(amount)||amount<=0||!fallback[currency]){output.push({line,error:true});continue;}const fx=currency===$("#currency").value?rate:fallback[currency];const best=calcOne(amount,fx,providers[0]);output.push({line,amount,currency,net:best.net});total+=best.net;}$("#batchOutput").innerHTML=output.map(x=>x.error?"<p>Skipped invalid line: "+x.line.replace(/[<>&]/g,"")+"</p>":"<p>"+x.amount+" "+x.currency+" · Wise estimate <strong>"+fmt(x.net)+"</strong></p>").join("")+"<hr><strong>Combined illustrative total: "+fmt(total)+"</strong><p class='note'>Uses the current selected-currency rate or labelled fallback rates for other currencies. No live quotes are implied.</p>";};
+$("#printInvoice").onclick=()=>{const client=$("#clientName").value.trim(),ref=$("#invoiceRef").value.trim(),desc=$("#invoiceDescription").value.trim(),amount=Number($("#invoiceAmount").value),currency=$("#invoiceCurrency").value;if(!client||!ref||!Number.isFinite(amount)||amount<=0){$("#invoiceOutput").textContent="Enter a client, invoice reference and positive amount.";return;}const html='<!doctype html><html><head><title>Invoice draft '+ref.replace(/[<>&]/g,"")+'</title><style>body{font:15px Arial;color:#18231d;max-width:760px;margin:50px auto;padding:30px}h1{font-size:32px}small{color:#65746b}table{width:100%;border-collapse:collapse;margin-top:40px}td,th{padding:16px;border-bottom:1px solid #ddd;text-align:left}.total{text-align:right;font-size:24px;margin-top:30px}</style></head><body><small>REALINR · INVOICE DRAFT</small><h1>Invoice</h1><p><b>Reference:</b> '+ref.replace(/[<>&]/g,"")+'<br><b>Client:</b> '+client.replace(/[<>&]/g,"")+'<br><b>Date:</b> '+new Date().toLocaleDateString("en-IN")+'</p><table><tr><th>Description</th><th>Amount</th></tr><tr><td>'+((desc||"Professional services").replace(/[<>&]/g,""))+'</td><td>'+amount.toLocaleString("en-IN")+" "+currency+'</td></tr></table><div class="total">Total: '+amount.toLocaleString("en-IN")+" "+currency+'</div><p><small>Draft generated with RealINR. Add the legally required supplier, recipient, tax and payment details before issuing. This draft is not a tax-compliant invoice by itself.</small></p><script>window.onload=()=>window.print()<\/script></body></html>';const w=window.open("","_blank");if(!w){$("#invoiceOutput").textContent="Allow pop-ups to open the invoice preview.";return;}w.document.write(html);w.document.close();};
+function getRecords(){try{return JSON.parse(localStorage.getItem("realinr-records")||"[]");}catch(_){return [];}}
+function renderRecords(){const rec=getRecords();$("#historyRows").innerHTML=rec.length?rec.map(r=>'<tr><td>'+r.date+'</td><td>'+r.amount+' '+r.currency+'</td><td>'+r.method+'</td><td>'+fmt(r.net)+'</td></tr>').join(""):'<tr><td colspan="4">No saved calculations yet.</td></tr>';}
+$("#saveRecord").onclick=()=>{if(!results.length)return;const record={date:new Date().toLocaleString("en-IN"),amount:Number($("#amount").value),currency:$("#currency").value,method:results[0].name,net:results[0].net};const rec=getRecords();rec.unshift(record);try{localStorage.setItem("realinr-records",JSON.stringify(rec.slice(0,100)));renderRecords();$("#saveRecord").textContent="Saved ✓";setTimeout(()=>$("#saveRecord").textContent="Save current calculation",1300);}catch(_){$("#historyRows").innerHTML='<tr><td colspan="4">Browser storage unavailable.</td></tr>';}};$("#clearRecords").onclick=()=>{if(confirm("Clear all RealINR calculation records stored in this browser?")){try{localStorage.removeItem("realinr-records");}catch(_){}renderRecords();}};renderRecords();
+refreshRate();loadWatch();loadHistory();
 })();
