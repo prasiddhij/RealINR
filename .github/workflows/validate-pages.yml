@@ -7,11 +7,15 @@ on:
       - "docs/**"
       - "tests/**"
       - "src/**"
+      - "scripts/**"
       - "pyproject.toml"
       - ".github/workflows/validate-pages.yml"
   pull_request:
     paths:
       - "docs/**"
+      - "tests/**"
+      - "src/**"
+      - "scripts/**"
       - ".github/workflows/validate-pages.yml"
   workflow_dispatch:
 
