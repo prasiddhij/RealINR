@@ -66,3 +66,23 @@ Before publishing a quantitative performance claim, attach the dataset provenanc
 ### Current release statement
 
 The current repository has deterministic calculation tests and a CSV-driven FX parameter-fit / holdout diagnostic. It does **not** contain independent market-data evidence or a multi-period rolling-origin backtest. Accordingly, the FX model remains an exploratory scenario model, and execution-cost components remain user-entered illustrative assumptions. No claim of calibrated predictive performance is made.
+
+
+## Rolling-origin empirical validation suite
+
+The repository now includes `scripts/fx_empirical_validation.py` and unit tests in `tests/test_fx_validation.py`. The script can download USD/INR observations from Frankfurter's v1 time-series endpoint or accept a supplied CSV. Its report records the request URL, UTC retrieval timestamp, observation dates, row count and SHA-256 of the exact dataset file.
+
+The evaluation uses an expanding training window (minimum 252 observations), five-observation origin steps and 1-, 5- and 20-observation horizons. It compares historical-drift forecasts against a zero-return random-walk baseline using MAE and RMSE, reports directional accuracy and nominal 90% Gaussian interval coverage, and compares expanding-window volatility with a trailing-20-observation volatility baseline for horizons with enough realised observations. A deterministic paired-origin bootstrap interval is included for the mean absolute-error difference.
+
+### Reproduction
+
+```bash
+python -m unittest tests.test_fx_validation -v
+python scripts/fx_empirical_validation.py --output-dir artifacts/fx_validation
+```
+
+The scheduled/manual GitHub Actions workflow uploads the dataset snapshot, row-level forecasts and JSON report as one downloadable artifact. Use the artifact's SHA-256 to identify the exact input snapshot when comparing runs.
+
+### Interpretation limits
+
+This is a transparent baseline evaluation, not a claim of model superiority. Frankfurter reference rates are not executable FX quotes. USD/INR alone does not validate other pairs, provider costs, tax treatment or execution quality. Forecast horizons overlap and observations may be serially dependent; the reported bootstrap interval is descriptive rather than a dependence-robust inferential guarantee. Results should be examined across multiple data windows and regimes before any performance statement is made.
