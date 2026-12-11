@@ -1,0 +1,33 @@
+name: RealINR frontend validation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/**"
+      - ".github/workflows/validate-pages.yml"
+  pull_request:
+    paths:
+      - "docs/**"
+      - ".github/workflows/validate-pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check JavaScript syntax
+        run: |
+          node --check docs/app.js
+          node --check docs/expansion.js
+      - name: Verify expansion assets are linked
+        run: |
+          grep -q 'expansion.css' docs/index.html
+          grep -q 'expansion.js' docs/index.html
