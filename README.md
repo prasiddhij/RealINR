@@ -244,3 +244,10 @@ Created by **Prasiddhi B**.
 Provider fee defaults are explicitly illustrative and unverified. The dated-source requirements and current evidence status are documented in [the provider fee register](docs/PROVIDER_FEE_REGISTER.md). Do not treat the lowest modelled fee as a provider recommendation.
 
 The FX Risk Laboratory now accepts a user-supplied `date,rate` CSV, estimates annualised GBM drift and volatility from the chronological training segment, and reports 90% daily log-return interval coverage and realised volatility on a held-out segment. This is a limited diagnostic, not proof of predictive calibration. The [validation protocol](docs/VALIDATION_PROTOCOL.md) documents the data requirements, split, metrics and remaining research work. CI runs Python calculation regression tests alongside JavaScript syntax and asset-link checks. A successful CI run validates tested software behaviour only; it does not validate provider tariffs or market predictions.
+
+
+## Evidence and validation status
+
+RealINR now makes its evidence boundaries explicit in the interface and supporting registers. Provider defaults remain **unverified illustrative inputs**; no current tariff or account-specific quote is claimed. See [`docs/PROVIDER_FEE_REGISTER.md`](docs/PROVIDER_FEE_REGISTER.md) for each default, verification status and the evidence required before a value can be described as current.
+
+The FX Risk Laboratory supports a user-supplied historical CSV calibration and chronological holdout diagnostic. This is a preliminary diagnostic, not a complete backtest or proof of predictive validity. The repository does not bundle an independently sourced, licensed market dataset, so no empirical performance claim is made. The Python regression suite checks deterministic calculation behaviour; it does not validate provider prices, tax treatment or market-model accuracy. See [`docs/VALIDATION_PROTOCOL.md`](docs/VALIDATION_PROTOCOL.md) for the reproducible test procedure and research-grade evidence still required.
