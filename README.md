@@ -191,3 +191,10 @@ The latest workspace adds an FX Risk Laboratory with a reproducible Monte Carlo 
 - In-browser histogram visualisation and deterministic reruns from the same seed.
 
 The model is an educational scenario engine, not a forecast. It assumes constant drift and volatility and log-normal returns; it does not model jumps, fat tails, volatility clustering, transaction costs or hedging. Inputs are assumptions rather than calibrated market estimates.
+
+
+## Execution quality laboratory
+
+A separate, additive quantitative research module in `docs/execution-lab.js` and `docs/execution-lab.css` models implementation shortfall against a mid-market benchmark. It decomposes illustrative half-spread, square-root size impact, latency allowance and fixed execution fees, then exports an order-size sensitivity table as CSV.
+
+The module is deterministic and uses user-supplied assumptions only. It does not connect to an order book, estimate executable prices, or claim calibrated market impact. The original payout estimator, analytics, freelancer workspace, FX Risk Laboratory, themes and navigation remain in place.
