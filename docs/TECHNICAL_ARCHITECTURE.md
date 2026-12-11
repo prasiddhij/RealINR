@@ -21,6 +21,10 @@ RealINR currently has two distinct applications:
 | Invoice draft | Opens a print-ready draft in a separate browser window |
 | Saved calculations | Stores up to 100 snapshots in browser localStorage |
 | Exports | Creates CSV downloads and opens invoice drafts for browser printing |
+| Provider configuration | Edits and stores illustrative provider assumptions locally |
+| Revenue forecast | Projects monthly and annual estimated net receipts |
+| Receipt goal planner | Estimates invoice count and gross invoice volume for a target |
+| Invoice tracker | Stores client, reference, amount, due date and payment status locally |
 
 All browser-side tools run locally. No login, server-side database, cloud sync or financial-account connection is implemented.
 
@@ -77,6 +81,8 @@ The existing tiered GST calculation is a prototype implementation of supplied as
 - The invoice draft is assembled in the browser and opened in a new window for printing. It does not submit, email or register an invoice.
 - Batch conversion uses the live rate for the currently selected currency and fallback estimates for other currencies in this version; the output labels this limitation.
 - No credentials, payment details or financial-account connections are required. Avoid collecting sensitive personal or payment information.
+- Provider overrides and invoice records are browser-local and are not synced or backed up. The tracker does not issue reminders or connect to accounting software.
+- Forecasts assume rates and fee settings remain unchanged; they are planning scenarios, not earnings guarantees.
 
 ## Error handling and limitations
 
