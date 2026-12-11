@@ -237,3 +237,10 @@ The GitHub Pages workflow publishes the docs directory. The deployment workflow 
 ## Author
 
 Created by **Prasiddhi B**.
+
+
+## Provider evidence and model validation
+
+Provider fee defaults are explicitly illustrative and unverified. The dated-source requirements and current evidence status are documented in [the provider fee register](docs/PROVIDER_FEE_REGISTER.md). Do not treat the lowest modelled fee as a provider recommendation.
+
+The FX Risk Laboratory now accepts a user-supplied `date,rate` CSV, estimates annualised GBM drift and volatility from the chronological training segment, and reports 90% daily log-return interval coverage and realised volatility on a held-out segment. This is a limited diagnostic, not proof of predictive calibration. The [validation protocol](docs/VALIDATION_PROTOCOL.md) documents the data requirements, split, metrics and remaining research work. CI runs Python calculation regression tests alongside JavaScript syntax and asset-link checks. A successful CI run validates tested software behaviour only; it does not validate provider tariffs or market predictions.
