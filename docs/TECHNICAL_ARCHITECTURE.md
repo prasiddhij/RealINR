@@ -116,3 +116,12 @@ The additional workspace is mounted into the existing `docs/index.html` and impl
 The expansion deliberately does not alter the original calculator's calculation path or the separate Cloudflare Worker. Its provider assumptions are demonstrative; tax calculations are mathematical scenarios only; historical correlations are descriptive rather than predictive; and locally stored invoice records are not synced or backed up.
 
 Frontend syntax and asset-link checks run through `.github/workflows/validate-pages.yml` on changes to `docs/**`. The existing Python calculation suite remains the validation path for the shared Python calculation core.
+
+
+## FX Risk Laboratory model
+
+The static application includes a standalone quant-lab.js module. For invoice amount A, spot rate S, horizon T = days / 365, annualised drift μ and annualised volatility σ, each simulated terminal INR receipt is:
+
+X_T = A × S × exp((μ − ½σ²)T + σ√T Z), where Z is standard normal.
+
+A seeded pseudo-random generator makes a run reproducible. The interface reports empirical receipt quantiles, spot-relative downside probability, 95% VaR and 95% CVaR. VaR is defined as max(0, A·S − q05); CVaR is the mean of the largest 5% of non-negative spot-relative losses. The implementation is a simplified educational model, not a calibrated risk engine or forecast. It assumes constant parameters and log-normal returns, omitting jumps, fat tails, volatility clustering, execution costs and hedging.
