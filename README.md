@@ -148,9 +148,6 @@ The Python tests cover amount and rate validation, provider assumption structure
 
 See [docs/TECHNICAL_ARCHITECTURE.md](docs/TECHNICAL_ARCHITECTURE.md) for implementation boundaries, rate-source behaviour and the assumption register.
 
-## Author
-
-Created by **Prasiddhi B**.
 
 
 ## Advanced intelligence workspace
@@ -185,9 +182,6 @@ The GitHub Pages application includes the advanced eight-area workspace:
 
 The workspace is implemented in `docs/expansion.js` and `docs/expansion.css`. Invoice records remain in the current browser profile. Exchange rates are reference data; provider charges are illustrative assumptions and the GST calculator is not a tax determination.
 
-## Attribution
-
-Created by **Prasiddhi B**.
 
 
 ## Quantitative research laboratory
@@ -239,3 +233,7 @@ Each capability card links to its corresponding module in the same page. The ove
 These additions are analytical and educational prototypes. FX scenarios are not forecasts; execution costs are not live quotes or calibrated market-impact estimates; pair diagnostics do not establish cointegration; portfolio optimisation uses historical sample estimates and omits transaction costs; and order-book replay depends on valid, correctly ordered user-supplied events. No live venue connectivity or execution functionality is implied.
 
 The GitHub Pages workflow publishes the docs directory. The deployment workflow uses a dedicated concurrency group to avoid interference from stale queued runs. Check the Actions tab for the latest validation and deployment result before assuming a commit is live.
+
+## Author
+
+Created by **Prasiddhi B**.
