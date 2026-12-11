@@ -14,8 +14,8 @@ permissions:
   id-token: write
 
 concurrency:
-  group: realinr-pages-publish-20261211
-  cancel-in-progress: true
+  group: realinr-pages-publish-v2
+  cancel-in-progress: false
 
 jobs:
   build:
