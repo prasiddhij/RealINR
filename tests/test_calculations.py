@@ -67,6 +67,24 @@ class CalculationTests(unittest.TestCase):
         _, changed = calculate_payouts(1000, 84.5, higher_markup)
         self.assertLessEqual(changed[0]["final_inr"], baseline[0]["final_inr"])
 
+    def test_zero_markup_and_zero_fees_match_gross_reference_value_before_gst(self):
+        assumptions = {"demo": {"name": "Demo", "markup": 0, "flat_fee": 0, "fira_inr": 0}}
+        ideal, results = calculate_payouts(1000, 84.5, assumptions)
+        self.assertEqual(ideal, 84500.0)
+        self.assertEqual(results[0]["effective_rate"], 84.5)
+        self.assertEqual(results[0]["lost"], results[0]["gst"])
+
+    def test_larger_invoice_does_not_reduce_same_provider_gross_before_tax(self):
+        assumptions = {"demo": {"name": "Demo", "markup": 0.01, "flat_fee": 2, "fira_inr": 0}}
+        _, small = calculate_payouts(1000, 84.5, assumptions)
+        _, large = calculate_payouts(2000, 84.5, assumptions)
+        self.assertGreater(large[0]["final_inr"], small[0]["final_inr"])
+
+    def test_payout_is_zero_when_flat_fee_exceeds_invoice(self):
+        assumptions = {"demo": {"name": "Demo", "markup": 0, "flat_fee": 20, "fira_inr": 0}}
+        _, results = calculate_payouts(10, 84.5, assumptions)
+        self.assertEqual(results[0]["final_inr"], 0)
+
     def test_payouts_are_rounded_to_paise_and_sorted(self):
         _, results = calculate_payouts(1234.56, 91.234)
         self.assertTrue(all(round(item["final_inr"], 2) == item["final_inr"] for item in results))
