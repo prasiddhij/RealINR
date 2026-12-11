@@ -1,18 +1,176 @@
+# RealINR
+**RealINR** is an international payout intelligence workspace for comparing estimated Indian-rupee receipts from foreign-currency invoices. It combines reference-rate lookup, illustrative provider-cost modelling, historical currency analysis and lightweight freelancer invoice tools.
+**Live website:** https://prasiddhij.github.io/RealINR/
+## Product capabilities
+### Payout estimator
+- Supports 30 invoice currencies and retrieves reference rates from the Frankfurter API.
+- Compares illustrative assumptions for Wise, Skydo, Payoneer, PayPal and an Indian bank SWIFT transfer.
+- Displays applied rates, indicative GST, estimated costs and net INR payouts.
+- Provides clearly labelled fallback rates when the reference-rate service is unavailable.
+- Includes quick invoice presets, comparison copying and CSV export.
+
+### Currency intelligence
+- Historical exchange-rate chart for selectable currencies and 30-, 90-, 180-day or one-year periods.
+- Period opening, high, low and percentage-change summaries.
+- INR watchlist for selected major currencies.
+- Reference rates are historical market data, not executable provider quotes or forecasts.
+
+### Freelancer tools
+- Reverse payout calculator for estimating the foreign invoice amount needed to reach an INR target.
+- Custom scenario calculator for testing a hypothetical provider markup and flat fee.
+- Adjustable indicative GST percentage for scenario analysis.
+- Batch conversion for multiple amount/currency pairs.
+- Print-ready invoice draft generator.
+- Browser-local saved calculation history and invoice tracking.
+- Editable provider assumptions, revenue projections and INR receipt-goal planning.
+- CSV report export and print-to-PDF through the browser's print dialog.
+
+## Interface and design
+
+The GitHub Pages interface uses an institutional visual direction: charcoal and graphite surfaces, muted green accents, restrained typography, responsive tables and compact analytical panels. A light theme is also available.
+
+### Additional planning tools
+- Editable provider fee assumptions with browser-local saving and reset controls.
+- Monthly revenue projections and annualised payout estimates.
+- Monthly INR receipt-goal planning based on estimated invoice count.
+- Invoice tracker with due dates, paid/outstanding status and CSV export.
+
+## Data, assumptions and limitations
+
+- **Exchange rates:** Frankfurter supplies reference exchange rates. The site requests latest and historical rates from its public API. These are not guaranteed bank or payment-provider execution rates.
+- **Fallbacks:** static fallback values are demonstration estimates. The interface labels them when live reference-rate retrieval fails.
+- **Provider pricing:** provider markups, flat fees and bank deductions are illustrative prototype assumptions, not verified current tariffs. They can differ by account, currency, corridor, transaction type and date.
+- **GST:** the calculation is an indicative software model based on supplied assumptions. It is not a legal interpretation, tax determination or tax advice. The adjustable GST percentage does not establish the correct treatment of a transaction.
+- **Batch conversion:** the selected currency uses the currently loaded rate; other currencies use labelled fallback estimates in this version.
+- **Invoice drafts:** the print-ready invoice is a draft utility, not a guarantee of statutory invoice compliance. Add the required supplier, recipient, tax and payment details before issuing.
+- **Local history:** saved calculation records are stored in the current browser's local storage. They are not synced, backed up or protected as a financial records service. Do not enter sensitive personal or payment information.
+
+Use the results for educational comparison and planning only. Confirm current provider pricing and applicable tax treatment independently before making decisions.
+
+## Technology
+
+| Area | Tools |
+| GitHub Pages application | HTML5, CSS3, vanilla JavaScript |
+| Cloudflare application | Python 3.12+, Flask-compatible Cloudflare Workers runtime |
+| Exchange-rate data | Frankfurter API |
+| Charts | Lightweight SVG generated in the browser |
+| Local persistence | Browser localStorage |
+| Exports | CSV download and browser print dialog |
+| Automation | GitHub Actions, Wrangler / pywrangler |
+
+## Run the GitHub Pages version locally
+
+Python is sufficient to preview the static application.
+
+```bash
+git clone https://github.com/prasiddhij/RealINR.git
+cd RealINR
+python -m http.server 8000 --directory docs
+```
+
+Open http://localhost:8000. An internet connection is required for current and historical reference-rate lookups. If the latest-rate request fails, the payout estimator uses labelled fallback estimates. Historical charts show an availability message if their request fails.
+
+## Run the Cloudflare application locally
+
+The Cloudflare Worker remains a separate deployment target with its own server-rendered calculator.
+
+Requirements: Python 3.12+, Node.js 22 and [uv](https://docs.astral.sh/uv/).
+
+```bash
+uv sync
+uv run pywrangler dev
+```
+
+Open the local URL printed by the command, normally http://localhost:8787.
+
+## Deploy
+
+### GitHub Pages
+
+The workflow at `.github/workflows/deploy-pages.yml` publishes `docs/`.
+
+1. Open **Settings → Pages**.
+2. Set the build and deployment source to **GitHub Actions**.
+3. Push changes under `docs/` to `main`, or run **Deploy RealINR to GitHub Pages** from the Actions tab.
+4. After the workflow succeeds, visit https://prasiddhij.github.io/RealINR/.
+
+### Cloudflare Workers
+
+The workflow at `.github/workflows/deploy-cloudflare.yml` deploys the Python Worker when relevant application files change.
+
+```bash
+npx wrangler login
+uv sync
+uv run pywrangler deploy
+```
+
+For GitHub Actions deployment, configure `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` as repository Actions secrets. Never commit credentials.
+
+## Repository structure
+
+```text
+RealINR/
+├── .github/workflows/
+├── docs/
+│   ├── TECHNICAL_ARCHITECTURE.md
+│   ├── app.js
+│   ├── favicon.svg
+│   ├── index.html
+│   └── style.css
+├── public/
+├── src/
+│   ├── calculations.py
+│   └── worker.py
+├── tests/
+├── pyproject.toml
+└── wrangler.jsonc
+```
+
+## Tests
+
+Run the Python calculation test suite from the repository root:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+The Python tests cover amount and rate validation, provider assumption structure, GST tier boundaries, payout ordering and non-negative output. They do not certify the accuracy of provider tariffs or tax treatment. The GitHub Pages JavaScript interface has separate browser-side functionality; verify its interactive features in a browser after deployment.
+
+See [docs/TECHNICAL_ARCHITECTURE.md](docs/TECHNICAL_ARCHITECTURE.md) for implementation boundaries, rate-source behaviour and the assumption register.
+
+## Author
+
+Created by **Prasiddhi B**.
 
 
-## Current website release: advanced intelligence workspace
+## Advanced intelligence workspace
 
-The GitHub Pages site includes the advanced eight-area workspace linked from the main dashboard:
+The GitHub Pages application also includes an eight-module workspace in `docs/expansion.js` and `docs/expansion.css`:
 
-| Area | Included tools |
-|---|---|
-| Intelligence | Currency reference-rate monitor and major-currency watchlist |
-| Optimisation | Side-by-side payout scenarios using editable illustrative assumptions |
-| Tax | GST-exclusive and GST-inclusive arithmetic scenarios |
-| Research | Historical currency comparison and daily-return correlation |
-| Analytics | Monthly and annualised receipt scenario projections |
-| Reporting | Invoice CSV export and printable summaries |
-| Freelancer | Browser-local invoice register with due dates and payment status |
-| Infrastructure | Client-side runtime and storage diagnostics |
+- Currency intelligence dashboard with Frankfurter reference-rate refresh and clearly labelled fallback estimates.
+- Payout comparison lab using transparent illustrative provider assumptions.
+- GST scenario calculator with tax-exclusive and tax-inclusive arithmetic.
+- Historical currency research with period changes and daily-return correlation where overlapping data is available.
+- Monthly and annual receipt scenario modelling.
+- Local invoice CSV export and printable summaries.
+- Freelancer invoice register with browser-local persistence.
+- Client-side diagnostics for runtime, storage and key application controls.
 
-The workspace is implemented in `docs/expansion.js` and `docs/expansion.css`. Its controls are browser-side tools; invoice records remain in the current browser profile. Currency lookups use Frankfurter reference data with labelled fallback estimates. Provider charges remain illustrative assumptions, and the GST calculator is not a tax determination. See the limitations above before relying on any estimate.
+These tools are planning utilities. They do not provide provider quotes, tax determinations, financial advice or guaranteed forecasts. Invoice records are stored in the current browser profile and are not synced or backed up.
+
+A frontend validation workflow checks JavaScript syntax and verifies that the expansion assets are linked from the Pages entry point.
+
+## Latest website updates
+
+The GitHub Pages application includes the advanced eight-area workspace:
+
+- **Intelligence:** currency reference-rate monitor and major-currency watchlist.
+- **Optimisation:** payout scenario comparison using illustrative provider assumptions.
+- **Tax:** GST-exclusive and GST-inclusive arithmetic scenarios.
+- **Research:** historical currency comparison and daily-return correlation.
+- **Analytics:** monthly and annualised receipt projections.
+- **Reporting:** invoice CSV export and printable summaries.
+- **Freelancer:** browser-local invoice register with due dates and payment status.
+- **Infrastructure:** client-side runtime and storage diagnostics.
+
+The workspace is implemented in `docs/expansion.js` and `docs/expansion.css`. Invoice records remain in the current browser profile. Exchange rates are reference data; provider charges are illustrative assumptions and the GST calculator is not a tax determination.
