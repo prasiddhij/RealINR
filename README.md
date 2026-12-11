@@ -9,11 +9,9 @@ The project has two ways to publish the calculator:
 
 **Live site:** https://prasiddhij.github.io/RealINR/
 
-## Application preview and screenshots
+## Application preview
 
 **[Open the live calculator](https://prasiddhij.github.io/RealINR/)** to inspect the currency input, payout comparison and estimated INR breakdown.
-
-> **Screenshot status:** The repository does not currently contain verified application screenshot files. No illustrative mockup is presented as a real product capture. Add genuine browser captures under `docs/screenshots/` when available. Suggested captures: amount and currency input, provider comparison results and the detailed fee/tax breakdown.
 
 ## System architecture
 
