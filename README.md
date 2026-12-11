@@ -174,3 +174,7 @@ The GitHub Pages application includes the advanced eight-area workspace:
 - **Infrastructure:** client-side runtime and storage diagnostics.
 
 The workspace is implemented in `docs/expansion.js` and `docs/expansion.css`. Invoice records remain in the current browser profile. Exchange rates are reference data; provider charges are illustrative assumptions and the GST calculator is not a tax determination.
+
+## Attribution
+
+Created by **Prasiddhi B**.
