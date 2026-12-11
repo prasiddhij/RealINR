@@ -146,3 +146,21 @@ See [docs/TECHNICAL_ARCHITECTURE.md](docs/TECHNICAL_ARCHITECTURE.md) for impleme
 ## Author
 
 Created by **Prasiddhi B**.
+
+
+## Advanced intelligence workspace
+
+The GitHub Pages application also includes an eight-module workspace in `docs/expansion.js` and `docs/expansion.css`:
+
+- Currency intelligence dashboard with Frankfurter reference-rate refresh and clearly labelled fallback estimates.
+- Payout comparison lab using transparent illustrative provider assumptions.
+- GST scenario calculator with tax-exclusive and tax-inclusive arithmetic.
+- Historical currency research with period changes and daily-return correlation where overlapping data is available.
+- Monthly and annual receipt scenario modelling.
+- Local invoice CSV export and printable summaries.
+- Freelancer invoice register with browser-local persistence.
+- Client-side diagnostics for runtime, storage and key application controls.
+
+These tools are planning utilities. They do not provide provider quotes, tax determinations, financial advice or guaranteed forecasts. Invoice records are stored in the current browser profile and are not synced or backed up.
+
+A frontend validation workflow checks JavaScript syntax and verifies that the expansion assets are linked from the Pages entry point.
