@@ -70,7 +70,7 @@ The current repository has deterministic calculation tests and a CSV-driven FX p
 
 ## Rolling-origin empirical validation suite
 
-The repository now includes `scripts/fx_empirical_validation.py` and unit tests in `tests/test_fx_validation.py`. The script can download USD/INR observations from Frankfurter's v1 time-series endpoint or accept a supplied CSV. Its report records the request URL, UTC retrieval timestamp, observation dates, row count and SHA-256 of the exact dataset file.
+The repository now includes `scripts/fx_empirical_validation.py` and unit tests in `tests/test_fx_validation.py`. The script retries Frankfurter's v1 time-series endpoint and falls back to the Federal Reserve Bank of St. Louis FRED DEXINUS daily USD/INR series if the primary endpoint is unavailable. It can also accept a supplied CSV. The manifest records which source actually supplied the observations; a failed primary request is never silently labelled as the fallback source. Its report records the request URL, UTC retrieval timestamp, observation dates, row count and SHA-256 of the exact dataset file.
 
 The evaluation uses an expanding training window (minimum 252 observations), five-observation origin steps and 1-, 5- and 20-observation horizons. It compares historical-drift forecasts against a zero-return random-walk baseline using MAE and RMSE, reports directional accuracy and nominal 90% Gaussian interval coverage, and compares expanding-window volatility with a trailing-20-observation volatility baseline for horizons with enough realised observations. A deterministic paired-origin bootstrap interval is included for the mean absolute-error difference.
 
@@ -85,4 +85,4 @@ The scheduled/manual GitHub Actions workflow uploads the dataset snapshot, row-l
 
 ### Interpretation limits
 
-This is a transparent baseline evaluation, not a claim of model superiority. Frankfurter reference rates are not executable FX quotes. USD/INR alone does not validate other pairs, provider costs, tax treatment or execution quality. Forecast horizons overlap and observations may be serially dependent; the reported bootstrap interval is descriptive rather than a dependence-robust inferential guarantee. Results should be examined across multiple data windows and regimes before any performance statement is made.
+This is a transparent baseline evaluation, not a claim of model superiority. Frankfurter and FRED reference rates are not executable FX quotes. USD/INR alone does not validate other pairs, provider costs, tax treatment or execution quality. Forecast horizons overlap and observations may be serially dependent; the reported bootstrap interval is descriptive rather than a dependence-robust inferential guarantee. Results should be examined across multiple data windows and regimes before any performance statement is made.
