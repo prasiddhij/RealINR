@@ -49,13 +49,15 @@
         const holdSd=Math.sqrt(test.reduce((a,b)=>a+(b-holdMean)**2,0)/(test.length-1));
         $("quantDrift").value=((mean+.5*variance)*252*100).toFixed(3);
         $("quantVol").value=(sd*Math.sqrt(252)*100).toFixed(3);
-        const holdoutMae=test.reduce((s,x)=>s+Math.abs(x),0)/test.length,holdoutMeanBias=holdMean;\n        status.textContent="Calibration applied from "+train.length+" training returns; "+test.length+" holdout returns. Annualised drift: "+((mean+.5*variance)*252*100).toFixed(2)+"%; volatility: "+(sd*Math.sqrt(252)*100).toFixed(2)+"%. Holdout 90% interval coverage: "+(coverage*100).toFixed(1)+"% (nominal target 90%). Holdout realised volatility: "+(holdSd*Math.sqrt(252)*100).toFixed(2)+"%. Holdout mean log-return: "+(holdoutMeanBias*100).toFixed(4)+"% per observation; zero-return benchmark MAE: "+(holdoutMae*100).toFixed(4)+"% per observation. Parameters were fitted on training data only. Compare these diagnostics across multiple chronological windows before drawing conclusions; a single holdout is not validation of future performance.";
+        const holdoutMae=test.reduce((s,x)=>s+Math.abs(x),0)/test.length,holdoutMeanBias=holdMean;
+        status.textContent="Calibration applied from "+train.length+" training returns; "+test.length+" holdout returns. Annualised drift: "+((mean+.5*variance)*252*100).toFixed(2)+"%; volatility: "+(sd*Math.sqrt(252)*100).toFixed(2)+"%. Holdout 90% interval coverage: "+(coverage*100).toFixed(1)+"% (nominal target 90%). Holdout realised volatility: "+(holdSd*Math.sqrt(252)*100).toFixed(2)+"%. Holdout mean log-return: "+(holdoutMeanBias*100).toFixed(4)+"% per observation; zero-return benchmark MAE: "+(holdoutMae*100).toFixed(4)+"% per observation. Parameters were fitted on training data only. Compare these diagnostics across multiple chronological windows before drawing conclusions; a single holdout is not validation of future performance.";
         run();
       }catch(e){status.textContent="Calibration not applied: "+e.message;}
     };
     reader.onerror=()=>{status.textContent="Could not read the selected CSV file.";};
     reader.readAsText(file);
   }
-  $("quantCalibrate").addEventListener("click",calibrateFromCsv);\n  $("quantRun").addEventListener("click",run);$("quantReset").addEventListener("click",()=>{$("quantAmount").value=1000;$("quantSpot").value=84.5;$("quantDays").value=30;$("quantVol").value=8;$("quantDrift").value=0;$("quantPaths").value=5000;$("quantSeed").value=20261211;run();});
+  $("quantCalibrate").addEventListener("click",calibrateFromCsv);
+  $("quantRun").addEventListener("click",run);$("quantReset").addEventListener("click",()=>{$("quantAmount").value=1000;$("quantSpot").value=84.5;$("quantDays").value=30;$("quantVol").value=8;$("quantDrift").value=0;$("quantPaths").value=5000;$("quantSeed").value=20261211;run();});
   run();
 })();
