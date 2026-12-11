@@ -150,3 +150,12 @@ Required columns: `date,asset,close`; optional `volume`. Dates are parsed and no
 - **Order-event replay:** accepts `timestamp,side,price,quantity,action`, with BID/ASK sides and ADD/REMOVE/TRADE actions. Events are replayed in file order into price-level quantities. It reports best bid/ask, spread, midpoint and top-five-level depth imbalance. Invalid removals that exceed displayed quantity invalidate the snapshot.
 
 The module performs client-side analysis in the current page session. It does not upload the selected CSVs to a server, persist them between page loads, connect to an exchange, or provide an executable market view. Input provenance, event ordering, timestamp semantics and data cleaning remain the researcher's responsibility.
+
+
+## Provider evidence and calibration controls
+
+Provider assumptions remain illustrative and unverified; see `docs/PROVIDER_FEE_REGISTER.md` for the exact current placeholders and evidence required before any tariff is described as current. Editing a local assumption is not source verification.
+
+The FX Risk Laboratory accepts a user CSV with `date,rate` columns. It sorts observations, rejects duplicate dates and invalid/non-positive rates, estimates GBM parameters on the earliest 80% of daily log returns, and reports the held-out fraction inside a training-fitted Gaussian 90% interval plus holdout realised volatility. This is a narrow distributional diagnostic and not a complete backtest. The split does not compensate for irregular observation gaps, regime shifts or poor data provenance. See `docs/VALIDATION_PROTOCOL.md` for the evaluation boundary and research-grade follow-up requirements.
+
+The GitHub Actions validation workflow runs the Python unit suite, JavaScript syntax checks and asset/document presence checks. These checks are software regression evidence only; they do not establish external tariff accuracy, tax correctness or predictive performance.
