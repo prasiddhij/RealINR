@@ -70,7 +70,7 @@ def download_series(start=DEFAULT_START, end=None):
         try:
             with urllib.request.urlopen(request, timeout=45) as response:
                 payload = json.loads(response.read().decode("utf-8"))
-            rows = [{"date": day, "rate": values["INR"]} for day, values in payload.get("rates", {}).items()]
+            rows = [{"date": day, "rate": values["INR"]} for day, values in payload.get("rates", {}).items() if start <= day <= end]
             return parse_rows(rows), url, "Frankfurter API (central-bank reference rates)"
         except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, KeyError, ValueError) as exc:
             last_error = exc
