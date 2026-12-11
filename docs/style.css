@@ -36,3 +36,6 @@ body.light .capability-card{background:#fff}
  .capability-cards{grid-template-columns:1fr}
  .capability-card{min-height:0}
 }
+
+/* Use the standalone navy-and-gold INR symbol in the navbar. */
+.brand .mark{display:block;width:32px;height:32px;object-fit:contain;background:transparent;border-radius:0;color:inherit}
