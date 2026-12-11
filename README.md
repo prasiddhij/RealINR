@@ -25,12 +25,19 @@
 - Adjustable indicative GST percentage for scenario analysis.
 - Batch conversion for multiple amount/currency pairs.
 - Print-ready invoice draft generator.
-- Browser-local saved calculation history.
+- Browser-local saved calculation history and invoice tracking.
+- Editable provider assumptions, revenue projections and INR receipt-goal planning.
 - CSV report export and print-to-PDF through the browser's print dialog.
 
 ## Interface and design
 
 The GitHub Pages interface uses an institutional visual direction: charcoal and graphite surfaces, muted green accents, restrained typography, responsive tables and compact analytical panels. A light theme is also available.
+
+### Additional planning tools
+- Editable provider fee assumptions with browser-local saving and reset controls.
+- Monthly revenue projections and annualised payout estimates.
+- Monthly INR receipt-goal planning based on estimated invoice count.
+- Invoice tracker with due dates, paid/outstanding status and CSV export.
 
 ## Data, assumptions and limitations
 
