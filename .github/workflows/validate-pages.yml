@@ -28,9 +28,12 @@ jobs:
           node --check docs/app.js
           node --check docs/expansion.js
           node --check docs/quant-lab.js
+          node --check docs/execution-lab.js
       - name: Verify expansion assets are linked
         run: |
           grep -q 'expansion.css' docs/index.html
           grep -q 'expansion.js' docs/index.html
           grep -q 'quant-lab.css' docs/index.html
           grep -q 'quant-lab.js' docs/index.html
+          grep -q 'execution-lab.css' docs/index.html
+          grep -q 'execution-lab.js' docs/index.html
