@@ -56,7 +56,7 @@
     const cut=Math.max(8,Math.floor(data.length*.8)),train=data.slice(0,cut),test=data.slice(cut),fit=regression(train.map((_,i)=>i),train.map(x=>x.close));
     const baseMAE=mean(test.map((x,i)=>Math.abs(x.close-train[train.length-1].close)));
     const trendMAE=mean(test.map((x,i)=>Math.abs(x.close-(fit.a+fit.b*(cut+i)))));
-    const baseDir=test.slice(1).map((x,i)=>Math.sign(x.close-test[i].close)===0?0:Math.sign(x.close-test[i].close)===Math.sign(test[i].close-test[i-1].close)?1:0);
+    const baseDir=test.slice(1).map((x,i)=>{const prior=i===0?train[train.length-1]:test[i-1];return Math.sign(x.close-test[i].close)===Math.sign(test[i].close-prior.close)?1:0;});
     const trendDir=test.slice(1).map((x,i)=>Math.sign((fit.a+fit.b*(cut+i+1))-(fit.a+fit.b*(cut+i)))===Math.sign(x.close-test[i].close)?1:0);
     const lastIndex=data.length-1,forecast=fit.a+fit.b*lastIndex;
     out.innerHTML='<div class="research-stat-grid"><div><small>TRAIN / TEST</small><strong>'+train.length+' / '+test.length+'</strong></div><div><small>LAST-VALUE MAE</small><strong>'+fmt(baseMAE)+'</strong></div><div><small>TREND MAE</small><strong>'+fmt(trendMAE)+'</strong></div><div><small>TREND SLOPE / OBS.</small><strong>'+fmt(fit.b)+'</strong></div></div><p>Linear extrapolation at next index: <strong>'+fmt(forecast)+'</strong>. Directional agreement on test-period changes: baseline '+(baseDir.length?pct(mean(baseDir)):"n/a")+'; trend '+(trendDir.length?pct(mean(trendDir)):"n/a")+'.</p><p class="research-muted">Lower MAE is better within this holdout only. The forecast is not validated for live use.</p>';
