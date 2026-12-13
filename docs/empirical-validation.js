@@ -51,7 +51,7 @@
     }catch(e){$("evStatus").textContent="Validation not run: "+e.message;$("evExport").disabled=true;report=null;rowsOut=[];}
   });
   const ledgerKey="realinr-prospective-fx-ledger";
-  const readLedger=()=>{try{return JSON.parse(localStorage.getItem(ledgerKey)||"[]");}catch(_){return [];}};
+  const readLedger=()=>{try{const value=JSON.parse(localStorage.getItem(ledgerKey)||"[]");return Array.isArray(value)?value:[];}catch(_){return [];}};
   const writeLedger=items=>{try{localStorage.setItem(ledgerKey,JSON.stringify(items));return true;}catch(_){$("evLedger").textContent="Browser storage unavailable; forecast was not saved.";return false;}};
   function renderLedger(){
     const items=readLedger(),host=$("evLedger");
