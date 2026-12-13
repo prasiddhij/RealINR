@@ -52,3 +52,7 @@ The Python pipeline saves the exact source snapshot, SHA-256, forecast rows and 
 ## Prospective forecast ledger
 
 The browser panel also provides a manual prospective ledger. Record the forecast origin date, target date, spot rate and forecast rate before the target observation is known. After the target date, enter the observed reference rate to settle the record and calculate absolute rate error. Records are stored in browser local storage only and remain under the user's control. This is a record-keeping mechanism, not an automatic forecasting model: the user supplies the forecast, spot and realised rate. Export and retain records externally if they are needed for a longer audit trail; clearing browser storage may remove them.
+
+## Benchmark set
+
+The automated Python pipeline reports three return-forecast references on identical chronological origins: a zero-return random walk, an expanding historical-mean log-return forecast, and a trailing 20-observation mean log-return forecast. MAE and RMSE are reported for each. Paired-origin bootstrap intervals compare the expanding-mean absolute error with both the random walk and trailing-mean baseline. These intervals remain descriptive: overlapping horizons and serial dependence mean they are not dependence-robust hypothesis tests. The benchmark set is intentionally simple and should be expanded only with documented model specifications and leakage-safe tuning.
