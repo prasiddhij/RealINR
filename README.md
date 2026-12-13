@@ -275,9 +275,6 @@ The GitHub Pages application includes a dedicated **Walk-forward evidence** pane
 
 The browser workbench is an additional diagnostic; the Python workflow remains the reproducible scheduled research pipeline. Neither substitutes simulated paths for observations. The FX Risk Laboratory's seeded Monte Carlo outputs are labelled **simulated**; uploaded-data walk-forward scores are labelled **empirical**. Dataset provenance is user-supplied and not independently certified. A single pair or period does not establish generalisation, and overlapping horizons make bootstrap intervals descriptive rather than dependence-robust.
 
-## Author
-
-Created by **Prasiddhi B**.
 
 ## Evidence governance and reproducibility
 
@@ -288,3 +285,9 @@ Created by **Prasiddhi B**.
 - The automated USD/INR validation pipeline retains the exact downloaded CSV, SHA-256 fingerprint, source identity, retrieval timestamp, forecast rows and JSON report as a GitHub Actions artifact. It is a reference-rate experiment, not a provider execution-cost validation.
 
 A successful metadata check does not independently authenticate a provider tariff or certify tax treatment. Provider entries must remain unverified until a reviewer checks authoritative, corridor-specific evidence.
+
+
+## Author
+
+Created by **Prasiddhi B**.
+
