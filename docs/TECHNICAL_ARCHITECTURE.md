@@ -159,3 +159,10 @@ Provider assumptions remain illustrative and unverified; see `docs/PROVIDER_FEE_
 The FX Risk Laboratory accepts a user CSV with `date,rate` columns. It sorts observations, rejects duplicate dates and invalid/non-positive rates, estimates GBM parameters on the earliest 80% of daily log returns, and reports the held-out fraction inside a training-fitted Gaussian 90% interval plus holdout realised volatility. This is a narrow distributional diagnostic and not a complete backtest. The split does not compensate for irregular observation gaps, regime shifts or poor data provenance. See `docs/VALIDATION_PROTOCOL.md` for the evaluation boundary and research-grade follow-up requirements.
 
 The GitHub Actions validation workflow runs the Python unit suite, JavaScript syntax checks and asset/document presence checks. These checks are software regression evidence only; they do not establish external tariff accuracy, tax correctness or predictive performance.
+
+
+## Operational monitoring and API integration smoke checks
+
+The scheduled workflow .github/workflows/monitor-realinr.yml runs daily and on manual dispatch. scripts/monitor_realinr.py probes the deployed GitHub Pages site and Frankfurter USD/INR endpoint. It records UTC check time, HTTP status, latency, content/schema checks and the source rate date. A 5-second default latency budget is configurable with REALINR_MAX_LATENCY_MS. The JSON report is uploaded as a 30-day GitHub Actions artifact.
+
+The monitor's unit tests mock HTTP responses to verify status, content marker, response schema, positive-rate and latency handling. The scheduled workflow separately performs live external smoke checks. These are availability/integration checks, not rate accuracy tests or a service-level guarantee. The monitor intentionally does not request provider APIs or claim to validate provider-specific fees. Provider tariff validation still requires dated official, corridor-specific evidence and account/plan context; the current evidence register marks all default assumptions unverified.
