@@ -153,6 +153,8 @@ def evaluate(rows, min_train=252, step=5, horizons=HORIZONS):
             future = returns[origin:origin + horizon]
             realised = sum(future)
             drift_prediction = mu * horizon
+            trailing_mu = statistics.mean(train[-20:])
+            trailing_prediction = trailing_mu * horizon
             rw_prediction = 0.0
             predicted_sd = sigma * math.sqrt(horizon)
             lower = drift_prediction - Z90 * predicted_sd
@@ -165,7 +167,9 @@ def evaluate(rows, min_train=252, step=5, horizons=HORIZONS):
                 "actual_log_return": realised,
                 "drift_forecast": drift_prediction,
                 "random_walk_forecast": rw_prediction,
+                "trailing_20_return_mean_forecast": trailing_prediction,
                 "drift_abs_error": abs(realised - drift_prediction),
+                "trailing_20_return_mean_abs_error": abs(realised - trailing_prediction),
                 "random_walk_abs_error": abs(realised - rw_prediction),
                 "drift_squared_error": (realised - drift_prediction) ** 2,
                 "random_walk_squared_error": (realised - rw_prediction) ** 2,
@@ -178,6 +182,7 @@ def evaluate(rows, min_train=252, step=5, horizons=HORIZONS):
         drift_errors = [x["drift_abs_error"] for x in records]
         rw_errors = [x["random_walk_abs_error"] for x in records]
         paired = [x["drift_abs_error"] - x["random_walk_abs_error"] for x in records]
+        trailing_paired = [x["drift_abs_error"] - x["trailing_20_return_mean_abs_error"] for x in records]
         metrics = {
             "horizon_trading_observations": horizon,
             "origins": len(records),
@@ -185,6 +190,10 @@ def evaluate(rows, min_train=252, step=5, horizons=HORIZONS):
             "random_walk_mae_log_return": mean_absolute([x["actual_log_return"] for x in records]),
             "drift_rmse_log_return": rmse([x["actual_log_return"] - x["drift_forecast"] for x in records]),
             "random_walk_rmse_log_return": rmse([x["actual_log_return"] for x in records]),
+            "trailing_20_return_mean_mae_log_return": mean_absolute([x["actual_log_return"] - x["trailing_20_return_mean_forecast"] for x in records]),
+            "trailing_20_return_mean_rmse_log_return": rmse([x["actual_log_return"] - x["trailing_20_return_mean_forecast"] for x in records]),
+            "paired_mae_difference_drift_minus_trailing_20_mean": statistics.mean(trailing_paired),
+            "paired_mae_difference_drift_minus_trailing_20_mean_95pct_ci": bootstrap_mean_ci(trailing_paired),
             "drift_directional_accuracy": sum(x["direction_hit"] for x in records) / len(records),
             "drift_90pct_interval_coverage": sum(x["interval_hit"] for x in records) / len(records),
             "mean_train_observations": statistics.mean(x["train_observations"] for x in records),
