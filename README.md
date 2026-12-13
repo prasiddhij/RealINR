@@ -291,3 +291,17 @@ A successful metadata check does not independently authenticate a provider tarif
 
 Created by **Prasiddhi B**.
 
+
+
+## Operational monitoring and API smoke tests
+
+A scheduled GitHub Actions workflow at .github/workflows/monitor-realinr.yml checks the public GitHub Pages endpoint and the Frankfurter USD/INR reference-rate endpoint once per day, and can also be run manually. It records HTTP status, response latency, basic page-content and JSON-schema checks, and the returned rate date. Reports are retained as workflow artifacts for 30 days. The default latency budget is 5 seconds and can be overridden with REALINR_MAX_LATENCY_MS.
+
+Run the deterministic monitor tests locally:
+
+```bash
+python -m unittest discover -s tests -p 'test_monitor_realinr.py' -v
+python scripts/monitor_realinr.py
+```
+
+These checks measure endpoint availability and response latency, not exchange-rate accuracy, provider pricing or financial calculation correctness. The existing unit/regression suite and empirical validation pipeline remain separate evidence streams. Provider fee evidence remains unverified until dated, corridor-specific official evidence is reviewed and recorded.
