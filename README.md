@@ -278,3 +278,13 @@ The browser workbench is an additional diagnostic; the Python workflow remains t
 ## Author
 
 Created by **Prasiddhi B**.
+
+## Evidence governance and reproducibility
+
+- `data/provider_fee_evidence.json` is the structured source-of-truth register for provider assumption values and their evidence status. Every current default is explicitly marked `unverified`; no current tariff claim is made.
+- `python -m src.provider_evidence` validates that the evidence register matches the Python calculator and that any future verified entry includes a dated HTTPS source, transaction scope and reviewer.
+- `docs/DATA_DICTIONARY.md` defines the meaning, units, provenance and limitations of the principal inputs and research outputs.
+- CI runs the provider evidence-governance checks alongside the calculation regression tests.
+- The automated USD/INR validation pipeline retains the exact downloaded CSV, SHA-256 fingerprint, source identity, retrieval timestamp, forecast rows and JSON report as a GitHub Actions artifact. It is a reference-rate experiment, not a provider execution-cost validation.
+
+A successful metadata check does not independently authenticate a provider tariff or certify tax treatment. Provider entries must remain unverified until a reviewer checks authoritative, corridor-specific evidence.
