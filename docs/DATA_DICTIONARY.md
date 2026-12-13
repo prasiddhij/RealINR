@@ -56,3 +56,4 @@ python scripts/fx_empirical_validation.py --data path/to/rates.csv --output-dir 
 ```
 
 Retain the input CSV, JSON report, forecast CSV, code revision and SHA-256 together when sharing an experiment. Never replace a failed or missing data source with fabricated observations. A generated fixture is for software tests only and must not be reported as market evidence.
+The automated Python report also includes the trailing 20-observation mean log-return forecast as a third benchmark. Its MAE, RMSE and paired absolute-error comparison are calculated on the same forecast origins as the expanding-mean and random-walk references.
