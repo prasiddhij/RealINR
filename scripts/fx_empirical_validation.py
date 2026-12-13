@@ -21,7 +21,7 @@ import urllib.request
 from datetime import date, datetime, timezone
 from pathlib import Path
 
-API_ROOT = "https://api.frankfurter.dev/v1"
+API_ROOT = "https://api.frankfurter.dev/v2"
 DEFAULT_START = "2015-01-01"
 HORIZONS = (1, 5, 20)
 Z90 = 1.6448536269514722
@@ -62,15 +62,15 @@ def download_series(start=DEFAULT_START, end=None):
     in the run manifest so fallback data is never mislabelled.
     """
     end = end or date.today().isoformat()
-    query = urllib.parse.urlencode({"base": "USD", "symbols": "INR"})
-    url = f"{API_ROOT}/{start}..{end}?{query}"
+    query = urllib.parse.urlencode({"base": "USD", "quotes": "INR", "from": start, "to": end})
+    url = f"{API_ROOT}/rates?{query}"
     request = urllib.request.Request(url, headers={"User-Agent": "RealINR-Research/1.0"})
     last_error = None
     for attempt in range(3):
         try:
             with urllib.request.urlopen(request, timeout=45) as response:
                 payload = json.loads(response.read().decode("utf-8"))
-            rows = [{"date": day, "rate": values["INR"]} for day, values in payload.get("rates", {}).items() if start <= day <= end]
+            rows = [{"date": item["date"], "rate": item["rate"]} for item in payload if item.get("base") == "USD" and item.get("quote") == "INR" and start <= item["date"] <= end]
             return parse_rows(rows), url, "Frankfurter API (central-bank reference rates)"
         except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, KeyError, ValueError) as exc:
             last_error = exc

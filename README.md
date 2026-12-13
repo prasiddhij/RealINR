@@ -306,3 +306,10 @@ These checks measure endpoint availability and response latency, not exchange-ra
 
 Created by **Prasiddhi B**.
 
+
+
+## Calculation contract and exchange-rate API
+
+The calculator contract is maintained in `docs/calculation-contract.json` and consumed by the Python calculation engine. It defines INR paise precision, ROUND_HALF_UP rounding, the calculation sequence and indicative GST scenario tiers. Python calculations use `Decimal`; the browser includes an integer-scaled decimal utility to avoid binary floating-point arithmetic in monetary operations. Regression tests cover rounding boundaries, GST tier transitions, fee monotonicity, invalid inputs and repeatability.
+
+All Frankfurter integration points are being migrated to v2. Latest and historical rates use the v2 `date/base/quote/rate` records, the `quotes` filter and `from/to` date range parameters. Rates remain reference data, not executable provider quotes. GitHub Pages and Cloudflare Workers are independent deployment targets and must each pass their own validation and deployment workflow.
