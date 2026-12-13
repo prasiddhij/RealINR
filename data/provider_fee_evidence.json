@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "currency_basis": "invoice_currency_units",
+  "status_policy": {
+    "unverified": "Illustrative model input; no dated evidence has been attached.",
+    "verified": "Official, dated, corridor-specific evidence has been reviewed.",
+    "account_quote": "A dated account-specific quote has been reviewed; scope must be disclosed."
+  },
+  "providers": {
+    "wise": {"name":"Wise","markup":0.006,"flat_fee":4.14,"fira_inr":0,"status":"unverified","source_url":null,"accessed_on":null,"scope":null,"reviewer":null},
+    "skydo": {"name":"Skydo","markup":0.0,"flat_fee":19.0,"fira_inr":0,"status":"unverified","source_url":null,"accessed_on":null,"scope":null,"reviewer":null},
+    "payoneer": {"name":"Payoneer","markup":0.02,"flat_fee":0.0,"fira_inr":0,"status":"unverified","source_url":null,"accessed_on":null,"scope":null,"reviewer":null},
+    "paypal": {"name":"PayPal","markup":0.04,"flat_fee":0.30,"fira_inr":0,"status":"unverified","source_url":null,"accessed_on":null,"scope":null,"reviewer":null},
+    "swift": {"name":"Indian Bank (SWIFT)","markup":0.02,"flat_fee":15.0,"fira_inr":500,"status":"unverified","source_url":null,"accessed_on":null,"scope":null,"reviewer":null}
+  }
+}
