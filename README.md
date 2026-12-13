@@ -287,11 +287,6 @@ The browser workbench is an additional diagnostic; the Python workflow remains t
 A successful metadata check does not independently authenticate a provider tariff or certify tax treatment. Provider entries must remain unverified until a reviewer checks authoritative, corridor-specific evidence.
 
 
-## Author
-
-Created by **Prasiddhi B**.
-
-
 
 ## Operational monitoring and API smoke tests
 
@@ -305,3 +300,9 @@ python scripts/monitor_realinr.py
 ```
 
 These checks measure endpoint availability and response latency, not exchange-rate accuracy, provider pricing or financial calculation correctness. The existing unit/regression suite and empirical validation pipeline remain separate evidence streams. Provider fee evidence remains unverified until dated, corridor-specific official evidence is reviewed and recorded.
+
+
+## Author
+
+Created by **Prasiddhi B**.
+
