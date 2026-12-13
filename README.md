@@ -268,6 +268,13 @@ GitHub Actions runs the empirical workflow on relevant code pushes, weekly and o
 
 **Interpretation boundary:** Frankfurter and FRED rates are reference-rate observations, not executable provider quotes. The dataset does not validate RealINR's illustrative provider fees, GST assumptions or transaction execution costs. USD/INR findings do not generalise automatically to other pairs. Forecast origins overlap, so confidence intervals are descriptive and may understate serial dependence. Do not present backtest results as investment advice or a promise of future performance.
 
+
+## Browser-based empirical validation workbench
+
+The GitHub Pages application includes a dedicated **Walk-forward evidence** panel beneath the Research Studio. Upload a single-pair CSV with `date,rate` columns (at least 300 observations) to compare expanding-window historical-drift forecasts with a zero-return random-walk benchmark at 1-, 5- and 20-observation horizons. Choose a 252- or 504-observation minimum training window and the forecast-origin step. The panel reports MAE, RMSE, directional accuracy, Gaussian 90% interval coverage and a deterministic paired-origin bootstrap interval for the MAE difference. It exports a JSON report with the dataset SHA-256 and a row-level forecast CSV.
+
+The browser workbench is an additional diagnostic; the Python workflow remains the reproducible scheduled research pipeline. Neither substitutes simulated paths for observations. The FX Risk Laboratory's seeded Monte Carlo outputs are labelled **simulated**; uploaded-data walk-forward scores are labelled **empirical**. Dataset provenance is user-supplied and not independently certified. A single pair or period does not establish generalisation, and overlapping horizons make bootstrap intervals descriptive rather than dependence-robust.
+
 ## Author
 
 Created by **Prasiddhi B**.
