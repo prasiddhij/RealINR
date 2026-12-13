@@ -166,3 +166,10 @@ The GitHub Actions validation workflow runs the Python unit suite, JavaScript sy
 The scheduled workflow .github/workflows/monitor-realinr.yml runs daily and on manual dispatch. scripts/monitor_realinr.py probes the deployed GitHub Pages site and Frankfurter USD/INR endpoint. It records UTC check time, HTTP status, latency, content/schema checks and the source rate date. A 5-second default latency budget is configurable with REALINR_MAX_LATENCY_MS. The JSON report is uploaded as a 30-day GitHub Actions artifact.
 
 The monitor's unit tests mock HTTP responses to verify status, content marker, response schema, positive-rate and latency handling. The scheduled workflow separately performs live external smoke checks. These are availability/integration checks, not rate accuracy tests or a service-level guarantee. The monitor intentionally does not request provider APIs or claim to validate provider-specific fees. Provider tariff validation still requires dated official, corridor-specific evidence and account/plan context; the current evidence register marks all default assumptions unverified.
+
+
+## Shared calculation contract and deployment boundaries
+
+The canonical arithmetic contract is `calculation-contract.json`. It defines INR paise precision, ROUND_HALF_UP rounding, payout operation order and indicative GST scenario tiers. Python reads this JSON and uses `Decimal`; the Pages payout estimator loads the same contract and uses integer-scaled `BigInt` arithmetic. Provider assumptions remain illustrative and unverified.
+
+GitHub Pages publishes the static `docs/` application and browser research modules. Cloudflare Workers runs a separate Python Worker with a compact server-rendered calculator. These are separate deployment targets, not replicas: a Pages deployment does not update the Worker. Both rate integrations use Frankfurter v2 pair records; historical requests use `from`, `to` and `quotes`. Validate and deploy each target independently.

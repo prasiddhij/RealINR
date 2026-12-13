@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "currency": {
+    "minor_unit": 2,
+    "rounding": "ROUND_HALF_UP"
+  },
+  "decimal": {
+    "precision": 28,
+    "calculation_scale": 8
+  },
+  "gst": {
+    "rate": "0.18",
+    "tiers": [
+      {
+        "upper_bound": "100000",
+        "minimum_taxable_value": "250",
+        "percentage": "0.01"
+      },
+      {
+        "upper_bound": "1000000",
+        "base_taxable_value": "1000",
+        "marginal_percentage": "0.005",
+        "base_threshold": "100000"
+      },
+      {
+        "upper_bound": null,
+        "base_taxable_value": "5500",
+        "marginal_percentage": "0.001",
+        "base_threshold": "1000000",
+        "maximum_taxable_value": "60000"
+      }
+    ]
+  },
+  "formula_contract": {
+    "foreign_net": "max(0, invoice_amount - source_currency_flat_fee)",
+    "applied_rate": "reference_rate * (1 - provider_markup)",
+    "gross_inr": "foreign_net * applied_rate",
+    "net_inr": "max(0, gross_inr - indicative_gst - fixed_inr_deduction)",
+    "rounding": "ROUND_HALF_UP to INR paise at monetary output boundaries"
+  },
+  "provider_assumptions_are": "illustrative_unverified"
+}

@@ -10,7 +10,7 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import urlparse
 
-from src.calculations import PLATFORMS
+from src.calculations import PLATFORMS, D
 
 ALLOWED_STATUSES = {"unverified", "verified", "account_quote"}
 
@@ -26,7 +26,7 @@ def validate_evidence_register(path: str | Path) -> dict:
     for key, assumption in PLATFORMS.items():
         entry = providers[key]
         for field in ("markup", "flat_fee", "fira_inr"):
-            if entry.get(field) != assumption[field]:
+            if D(entry.get(field)) != assumption[field]:
                 raise ValueError(f"{key}: {field} differs from src.calculations.PLATFORMS.")
         status = entry.get("status")
         if status not in ALLOWED_STATUSES:
