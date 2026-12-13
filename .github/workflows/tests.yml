@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "src/**"
+      - "data/**"
       - "tests/**"
       - "pyproject.toml"
       - ".github/workflows/tests.yml"
@@ -27,5 +28,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Run calculation unit tests
-        run: python -m unittest discover -s tests -v
+      - name: Run calculation and evidence-governance tests
+        run: |
+          python -m unittest discover -s tests -v
+          python -m src.provider_evidence
