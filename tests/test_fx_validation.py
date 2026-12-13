@@ -47,6 +47,9 @@ class EmpiricalValidationTests(unittest.TestCase):
             metrics = item["metrics"]
             self.assertGreater(metrics["origins"], 0)
             self.assertIn("random_walk_mae_log_return", metrics)
+            self.assertIn("trailing_20_return_mean_mae_log_return", metrics)
+            self.assertIn("paired_mae_difference_drift_minus_trailing_20_mean_95pct_ci", metrics)
+            self.assertTrue(all("trailing_20_return_mean_forecast" in row for row in item["forecasts"]))
             self.assertIn("drift_mae_log_return", metrics)
             self.assertGreaterEqual(metrics["drift_90pct_interval_coverage"], 0)
             self.assertLessEqual(metrics["drift_90pct_interval_coverage"], 1)
