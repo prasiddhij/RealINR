@@ -86,3 +86,10 @@ The scheduled/manual GitHub Actions workflow uploads the dataset snapshot, row-l
 ### Interpretation limits
 
 This is a transparent baseline evaluation, not a claim of model superiority. Frankfurter and FRED reference rates are not executable FX quotes. USD/INR alone does not validate other pairs, provider costs, tax treatment or execution quality. Forecast horizons overlap and observations may be serially dependent; the reported bootstrap interval is descriptive rather than a dependence-robust inferential guarantee. Results should be examined across multiple data windows and regimes before any performance statement is made.
+
+
+## Browser walk-forward workbench
+
+The GitHub Pages interface adds a separate empirical walk-forward panel below Research Studio. It accepts a single-pair CSV with `date,rate` columns and at least 300 observations, rejects duplicate dates and non-positive/non-finite rates, and sorts valid observations chronologically. Users can select a 252- or 504-observation expanding training window and an origin step of 1, 5 or 10 observations. At 1-, 5- and 20-observation horizons, it compares expanding-window historical-mean log-return drift against a zero-return random-walk baseline. It reports cumulative log-return MAE/RMSE, directional accuracy, Gaussian 90% interval coverage and a deterministic paired-origin percentile bootstrap interval for the mean absolute-error difference. Exports include a JSON manifest with dataset SHA-256 and row-level forecast CSV.
+
+This browser tool complements, rather than replaces, `scripts/fx_empirical_validation.py` and the scheduled GitHub Actions artifact pipeline. The user must record the currency pair, source, retrieval time, licence and data-cleaning decisions. Browser validation does not independently verify provenance. Forecast origins overlap at longer horizons; the bootstrap interval is descriptive and must not be presented as a dependence-robust significance test. The interface explicitly separates these observed-data diagnostics from the FX Risk Laboratory's simulated Monte Carlo outputs.
