@@ -21,7 +21,7 @@ import urllib.request
 from datetime import date, datetime, timezone
 from pathlib import Path
 
-API_ROOT = "https://api.frankfurter.dev/v1"
+API_ROOT = "https://api.frankfurter.dev/v2"
 DEFAULT_START = "2015-01-01"
 HORIZONS = (1, 5, 20)
 Z90 = 1.6448536269514722

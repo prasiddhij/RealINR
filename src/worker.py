@@ -74,12 +74,15 @@ FALLBACK_RATES = {
 
 def get_live_rate(currency):
     try:
-        url = f"https://api.frankfurter.dev/v1/latest?base={currency}&symbols=INR"
+        url = f"https://api.frankfurter.dev/v2/rates?base={currency}&quotes=INR"
         response = run_sync(fetch(url))
         if not response.ok:
             raise ValueError("Rate service unavailable")
         payload = run_sync(response.json())
-        return validate_rate(payload["rates"]["INR"]), "Live reference rate from Frankfurter"
+        row = next((item for item in payload if item.get("base") == currency and item.get("quote") == "INR"), None)
+        if row is None:
+            raise ValueError("Requested currency pair missing from v2 response")
+        return validate_rate(row["rate"]), "Live Frankfurter v2 reference rate"
     except Exception:
         return FALLBACK_RATES[currency], "Fallback estimate; live rate unavailable"
 
