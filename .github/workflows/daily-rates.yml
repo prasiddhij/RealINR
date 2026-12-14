@@ -2,7 +2,7 @@ name: REALINR daily exchange-rate refresh
 
 on:
   schedule:
-    - cron: "15 3 * * *"
+    - cron: "15 17 * * *"
   workflow_dispatch:
   push:
     branches: [main]
