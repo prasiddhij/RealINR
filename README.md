@@ -306,3 +306,12 @@ These checks measure endpoint availability and response latency, not exchange-ra
 
 Created by **Prasiddhi B**.
 
+
+
+## Precision financial calculation core
+
+REALINR now includes an isolated Decimal-based calculation primitive in [`src/financial_engine.py`](src/financial_engine.py). It returns a transparent fee and payout decomposition, uses explicit paise rounding, rejects invalid inputs and accepts provider fees and tax only as supplied inputs. It deliberately does not infer provider tariffs or calculate tax liability. The existing live calculator and Cloudflare Worker remain on their established compatibility path until the new engine has been independently reconciled and explicitly integrated.
+
+The new arithmetic tests are in [`tests/test_financial_engine.py`](tests/test_financial_engine.py), with the calculation contract documented in [`docs/FINANCIAL_ENGINE.md`](docs/FINANCIAL_ENGINE.md). The [flagship engineering roadmap](docs/FLAGSHIP_ROADMAP.md) tracks the remaining validation, research, infrastructure and release gates. A scheduled GitHub Actions dependency audit has also been added at [`.github/workflows/dependency-audit.yml`](.github/workflows/dependency-audit.yml).
+
+**Status boundary:** adding a precision calculation primitive does not mean it is already used by the live payout interface. Provider assumptions remain unverified unless dated, corridor-specific evidence is reviewed. Existing empirical and simulation modules retain their separate evidence classifications.
