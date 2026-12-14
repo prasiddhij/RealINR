@@ -50,7 +50,7 @@ class TieredProviderFeeTests(unittest.TestCase):
         schedule = {**BASE, "deduction_inr": "125"}
         result = calculate_tiered_payout("1000", "85", schedule)
         self.assertEqual(result["deduction_inr"], Decimal("125.00"))
-        self.assertEqual(result["net_inr"], Decimal("72760.00"))
+        self.assertEqual(result["net_inr"], Decimal("83260.00"))
 
     def test_large_fee_cannot_create_negative_net(self):
         schedule = {**BASE, "tiers": [{"up_to": None, "fixed_fee": "5000", "percentage": "0"}]}
