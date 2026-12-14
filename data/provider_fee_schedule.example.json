@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "purpose": "Illustrative schema example only; not a provider quote or default tariff.",
+  "provider": "Example provider",
+  "fee_currency": "USD",
+  "evidence_status": "unverified",
+  "fx_markup": "0.0100",
+  "deduction_inr": "0",
+  "tax_rate": "0",
+  "tax_basis": "none",
+  "tiers": [
+    {"up_to": "2000", "fixed_fee": "19", "percentage": "0"},
+    {"up_to": "10000", "fixed_fee": "29", "percentage": "0"},
+    {"up_to": null, "fixed_fee": "0", "percentage": "0.003"}
+  ]
+}
