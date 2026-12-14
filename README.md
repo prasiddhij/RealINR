@@ -325,3 +325,15 @@ Frankfurter publishes reference data on business days, so weekends and market ho
 
 
 The daily refresh is scheduled for 17:15 UTC (22:45 India Standard Time), after the usual ECB reference-rate publication window. The data date remains the source publication date; weekends, holidays, and source delays can still mean the latest available date is earlier.
+
+## Independent fee-source audit and benchmark evidence
+
+The research and pricing evidence is now presented as two separate, auditable streams:
+
+- **[Empirical benchmark evidence report](docs/EMPIRICAL_BENCHMARK_REPORT.md):** documents the USD/INR rolling-origin experiment, benchmark definitions, recorded MAE results, successful workflow runs, artifact reproducibility and limitations. The recorded 1-, 5- and 20-observation comparisons do not establish a reliable improvement over the random-walk benchmark.
+- **[Independent provider-fee source audit](docs/INDEPENDENT_FEE_SOURCE_AUDIT.md):** records official Wise, Skydo, Payoneer and PayPal pricing-page observations reviewed on 2026-12-14, identifies mismatches with the current prototype defaults, and specifies the evidence needed for account/corridor-level verification.
+- **[Provider fee assumption register](docs/PROVIDER_FEE_REGISTER.md):** retains the exact legacy calculator inputs and their unverified status.
+
+**Important:** official-page review is not the same as an account-specific quote or independent reproduction of an actual transfer. The existing fee defaults remain illustrative and are not promoted to verified values. In particular, the current calculator cannot yet represent all provider tiers, route-specific charges and currency-dependent fixed fees. No provider ranking should be published until those structures are implemented and reconciled against dated evidence.
+
+Reference-rate backtests validate historical forecast behaviour only. They do not validate payout-provider fees, taxes, intermediary-bank deductions or executable settlement rates.
