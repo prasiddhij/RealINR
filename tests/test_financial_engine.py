@@ -13,9 +13,9 @@ class PrecisionFinancialEngineTests(unittest.TestCase):
         )
         self.assertEqual(result["fee_adjusted_foreign"], Decimal("998.00"))
         self.assertEqual(result["applied_rate"], Decimal("83.6550"))
-        self.assertEqual(result["gross_inr"], Decimal("83488.69"))
-        self.assertEqual(result["net_inr"], Decimal("83433.69"))
-        self.assertEqual(result["total_cost_inr"], Decimal("1066.31"))
+        self.assertEqual(result["gross_inr"], Decimal("83487.69"))
+        self.assertEqual(result["net_inr"], Decimal("83432.69"))
+        self.assertEqual(result["total_cost_inr"], Decimal("1067.31"))
 
     def test_rounds_half_up_to_paise(self):
         result = calculate_payout("1", "1.005")
