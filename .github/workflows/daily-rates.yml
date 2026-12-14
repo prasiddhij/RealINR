@@ -30,6 +30,8 @@ jobs:
           python-version: "3.12"
       - name: Fetch and validate latest available reference rates
         run: python scripts/update_daily_rates.py
+      - name: Test daily-rate conversion and validation
+        run: python -m unittest discover -s tests -p 'test_daily_rates.py' -v
       - name: Commit updated daily snapshot
         run: |
           git config user.name "github-actions[bot]"
@@ -39,5 +41,6 @@ jobs:
             echo "The published reference-rate snapshot is already current."
           else
             git commit -m "Refresh daily FX reference rates"
+            git pull --rebase origin main
             git push
           fi
