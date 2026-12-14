@@ -166,3 +166,10 @@ The GitHub Actions validation workflow runs the Python unit suite, JavaScript sy
 The scheduled workflow .github/workflows/monitor-realinr.yml runs daily and on manual dispatch. scripts/monitor_realinr.py probes the deployed GitHub Pages site and Frankfurter USD/INR endpoint. It records UTC check time, HTTP status, latency, content/schema checks and the source rate date. A 5-second default latency budget is configurable with REALINR_MAX_LATENCY_MS. The JSON report is uploaded as a 30-day GitHub Actions artifact.
 
 The monitor's unit tests mock HTTP responses to verify status, content marker, response schema, positive-rate and latency handling. The scheduled workflow separately performs live external smoke checks. These are availability/integration checks, not rate accuracy tests or a service-level guarantee. The monitor intentionally does not request provider APIs or claim to validate provider-specific fees. Provider tariff validation still requires dated official, corridor-specific evidence and account/plan context; the current evidence register marks all default assumptions unverified.
+
+
+## Precision financial calculation core
+
+A new isolated module, `src/financial_engine.py`, provides Decimal-based payout arithmetic with explicit invoice-currency fees, markup, INR deductions and caller-supplied tax amounts. It returns intermediate values for auditability and rounds INR outputs to paise using ROUND_HALF_UP. This module is not yet wired into the existing Worker or browser payout path; integration is gated on reconciliation against documented scenarios and review of currency-specific rounding requirements. It does not determine tax liability or supply provider prices.
+
+The contract and boundaries are documented in `docs/FINANCIAL_ENGINE.md`. Its dedicated tests are in `tests/test_financial_engine.py`. The staged implementation and release gates are tracked in `docs/FLAGSHIP_ROADMAP.md`. A dependency audit workflow has been added separately from the deterministic calculation and empirical research workflows.
