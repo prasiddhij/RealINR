@@ -315,3 +315,10 @@ REALINR now includes an isolated Decimal-based calculation primitive in [`src/fi
 The new arithmetic tests are in [`tests/test_financial_engine.py`](tests/test_financial_engine.py), with the calculation contract documented in [`docs/FINANCIAL_ENGINE.md`](docs/FINANCIAL_ENGINE.md). The [flagship engineering roadmap](docs/FLAGSHIP_ROADMAP.md) tracks the remaining validation, research, infrastructure and release gates. A scheduled GitHub Actions dependency audit has also been added at [`.github/workflows/dependency-audit.yml`](.github/workflows/dependency-audit.yml).
 
 **Status boundary:** adding a precision calculation primitive does not mean it is already used by the live payout interface. Provider assumptions remain unverified unless dated, corridor-specific evidence is reviewed. Existing empirical and simulation modules retain their separate evidence classifications.
+
+
+## Automated daily exchange-rate updates
+
+A GitHub Actions workflow at `.github/workflows/daily-rates.yml` refreshes the published reference-rate snapshot every day at 03:15 UTC (08:45 India Standard Time). It requests the latest available Frankfurter/ECB reference observations, validates the response and currency coverage, converts the INR-base quotes into **INR per one unit of foreign currency**, fingerprints the rate set and commits `docs/rates/latest.json` only when the data changes. The GitHub Pages application loads this snapshot for the payout estimator and major-currency watchlist. If the snapshot is unavailable, the estimator falls back to a direct Frankfurter latest-rate request; if that also fails, it shows its explicitly labelled demonstration fallback.
+
+Frankfurter publishes reference data on business days, so weekends and market holidays may retain the most recent available rate date even though the automation runs daily. Rates are not executable remittance quotes. The legacy BGN option is retained in the interface and remains on its labelled fallback if the source does not publish it. Run the validation tests with `python -m unittest tests.test_daily_rates -v`.
