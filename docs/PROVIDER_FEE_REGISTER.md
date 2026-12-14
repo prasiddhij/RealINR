@@ -1,29 +1,51 @@
 # Provider fee assumption register
 
-**Status: illustrative only. No live tariff verification is claimed.**
+**Calculator status: illustrative only. No provider default is currently marked verified.**
 
-The estimator currently uses the following prototype inputs. The figures are model parameters, not representations of current provider prices.
+The values below are the parameters currently used by the legacy payout calculator. They are model inputs, not verified current provider prices. The official source review is documented in [INDEPENDENT_FEE_SOURCE_AUDIT.md](INDEPENDENT_FEE_SOURCE_AUDIT.md).
 
-| Method | Markup assumption | Flat-fee assumption | Additional INR deduction | Evidence status | Last verified |
+| Method | Current calculator markup | Current flat-fee input | Additional INR deduction | Status | Main reconciliation issue |
 |---|---:|---:|---:|---|---|
-| Wise | 0.6% | 4.14 invoice-currency units | ₹0 | No dated official tariff evidence attached | Not verified |
-| Skydo | 0.0% | 19 invoice-currency units | ₹0 | No dated official tariff evidence attached | Not verified |
-| Payoneer | 2.0% | 0 | ₹0 | No dated official tariff evidence attached | Not verified |
-| PayPal | 4.0% | 0.30 invoice-currency units | ₹0 | No dated official tariff evidence attached | Not verified |
-| Indian Bank (SWIFT) | 2.0% | 15 invoice-currency units | ₹500 | No bank-specific tariff evidence attached | Not verified |
+| Wise | 0.6% | 4.14 invoice-currency units | ₹0 | Unverified / illustrative | Official India pricing says conversion fees vary by currency; GST and rail-specific receiving charges must be separated |
+| Skydo | 0.0% | 19 invoice-currency units | ₹0 | Unverified / illustrative | Official page uses tiers: USD 19, USD 29 or 0.3%, plus 18% GST; SWIFT/intermediary charges may apply |
+| Payoneer | 2.0% | 0 | ₹0 | Unverified / illustrative | Official page states 1–4% withdrawal fees depending on region and volume; receiving fees can also vary |
+| PayPal | 4.0% | 0.30 invoice-currency units | ₹0 | Unverified / illustrative | Official India page lists 4.40% plus currency-specific fixed fee for international commercial receipts; conversion is separate |
+| Indian Bank (SWIFT) | 2.0% | 15 invoice-currency units | ₹500 | Unverified / illustrative | No specific bank, account tariff, remittance route or correspondent charges selected |
 
-## Evidence required before describing a fee as current
+## Official sources reviewed on 2026-12-14
+
+- [Wise India Business receiving fees](https://wise.com/in/pricing/business/receive)
+- [Wise India Business pricing](https://wise.com/in/pricing/business/)
+- [Skydo pricing](https://www.skydo.com/pricing)
+- [Payoneer India pricing](https://www.payoneer.com/en-in/about/pricing/)
+- [PayPal India merchant fees](https://www.paypal.com/in/business/paypal-business-fees)
+
+These pages support the source observations in the audit report. They do not establish that an individual user's account, transaction category or payout corridor qualifies for the displayed terms.
+
+## Evidence required before a fee can be marked verified
 
 For every provider and payout corridor, record:
-- Official pricing URL and the date accessed.
+
+- Official pricing URL and access date, plus a durable source snapshot where possible.
 - Sending and receiving countries, invoice currency and payout currency.
-- Account/plan type and transaction category.
-- Percentage fee, fixed fee, FX conversion spread and intermediary/receiving-bank deductions separately.
-- Minimums, maximums, taxes and eligibility conditions.
-- Exact fee basis and reviewer/review date.
+- Account/plan type, transaction category and payment rail.
+- Receiving fee, conversion fee/spread, withdrawal fee, fixed fee and intermediary/receiving-bank deductions separately.
+- Fee currency, minimums, maximums, tier thresholds, GST/tax basis and eligibility conditions.
+- Dated account-specific quote or fee schedule when the public page is dynamic or account-dependent.
+- Reviewer identity, review date and reconciliation notes.
 
-A public landing page is not sufficient evidence for a corridor-specific quote. Where pricing is account-specific or dynamically quoted, retain a dated quote supplied by an authorised account holder and state its scope.
+A public pricing page is primary-source evidence of the terms displayed on that page, but it is not an account-specific quote. A separate reviewer must reproduce the fee for the exact route before a default is labelled independently verified.
 
-## Product behaviour
+## Product behaviour and release gate
 
-The calculator labels these values as illustrative assumptions. Users can edit them locally, but editing does not verify them. Do not imply that the lowest modelled payout cost is a recommendation. Reconcile this register with src/calculations.py and docs/app.js whenever defaults change.
+The calculator continues to label its current values as illustrative assumptions. Users can edit them locally, but editing does not verify them. Do not imply that the lowest modelled payout cost is a recommendation.
+
+Before enabling verified provider comparisons:
+
+1. Extend the fee model to represent tiered, currency-specific and route-specific charges.
+2. Separate receiving, FX conversion, withdrawal, tax and intermediary-bank components.
+3. Add tests for tier boundaries, fee currencies, GST bases, rounding and missing evidence.
+4. Reconcile the structured register with `src/calculations.py`, `docs/app.js` and the Cloudflare implementation.
+5. Require a second-person review of the exact corridor and account-level evidence.
+
+Until those gates pass, all defaults must remain unverified.
