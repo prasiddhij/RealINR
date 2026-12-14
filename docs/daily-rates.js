@@ -1,7 +1,7 @@
 "use strict";
 (() => {
-  const url = new URL("rates/latest.json", document.baseURI);
-  window.RealINRRateData = { rates: {}, date: null, retrievedAt: null, source: "Frankfurter" };
+  const url = new URL("rates/latest.json?v=20261214-2", document.baseURI);
+  window.RealINRRateData = { rates: {}, date: null, retrievedAt: null, source: "Frankfurter", status: "loading" };
   window.RealINRRateData.ready = fetch(url.toString(), { cache: "no-store" })
     .then(response => {
       if (!response.ok) throw new Error("Daily rate snapshot unavailable");
@@ -21,6 +21,7 @@
       window.RealINRRateData.rates = clean;
       window.RealINRRateData.date = data.rate_date;
       window.RealINRRateData.retrievedAt = data.retrieved_at_utc || null;
+      window.RealINRRateData.status = "loaded";
       window.RealINRRateData.getRate = async code => ({
         rate: clean[code] || null,
         date: data.rate_date
@@ -28,6 +29,7 @@
       return window.RealINRRateData;
     })
     .catch(() => {
+      window.RealINRRateData.status = "unavailable";
       window.RealINRRateData.getRate = async () => null;
       return window.RealINRRateData;
     });
