@@ -50,5 +50,58 @@ populate("#trackCurrency");
 try{const saved=JSON.parse(localStorage.getItem("realinr-provider-assumptions")||"null");if(Array.isArray(saved)&&saved.length===providers.length)saved.forEach((p,i)=>{if(Number.isFinite(p.markup)&&p.markup>=0&&p.markup<1&&Number.isFinite(p.flat)&&p.flat>=0&&Number.isFinite(p.fira)&&p.fira>=0)Object.assign(providers[i],p);});}catch(_){}
 renderFeeRows();renderTracked();
 
+// Privacy-conscious GA4 interaction events. Never send invoice amounts, client names,
+ // invoice references, free-text fields or other user-entered financial details.
+function trackRealINR(eventName, parameters = {}) {
+  if (typeof window.gtag !== "function") return;
+  window.gtag("event", eventName, parameters);
+}
+document.addEventListener("submit", event => {
+  if (event.target && event.target.id === "calcForm") {
+    trackRealINR("currency_conversion", {
+      currency: $("#currency").value,
+      rate_source: live ? "reference_rate" : "fallback_estimate"
+    });
+    trackRealINR("provider_comparison", {
+      currency: $("#currency").value,
+      provider_count: providers.length
+    });
+  }
+}, true);
+document.addEventListener("change", event => {
+  if (event.target && event.target.id === "currency") {
+    trackRealINR("currency_selection", { currency: event.target.value });
+  }
+  if (event.target && event.target.id === "historyCurrency") {
+    trackRealINR("historical_currency_selection", { currency: event.target.value });
+  }
+});
+document.addEventListener("click", event => {
+  const control = event.target.closest("button, a");
+  if (!control) return;
+  const id = control.id;
+  const events = {
+    exportCsv: ["report_download", { report_type: "payout_comparison_csv" }],
+    exportInvoices: ["report_download", { report_type: "invoice_tracker_csv" }],
+    loadHistory: ["historical_analysis", { action: "load_chart" }],
+    reverseBtn: ["tool_used", { tool_name: "reverse_payout_calculator" }],
+    scenarioBtn: ["tool_used", { tool_name: "custom_fee_scenario" }],
+    batchBtn: ["tool_used", { tool_name: "batch_conversion" }],
+    printInvoice: ["tool_used", { tool_name: "invoice_draft_preview" }],
+    forecastBtn: ["tool_used", { tool_name: "income_projection" }],
+    goalBtn: ["tool_used", { tool_name: "receipt_goal_planner" }],
+    quantRun: ["tool_used", { tool_name: "fx_risk_simulation" }],
+    quantCalibrate: ["tool_used", { tool_name: "historical_data_calibration" }],
+    saveRecord: ["tool_used", { tool_name: "save_calculation" }],
+    copyResults: ["tool_used", { tool_name: "copy_provider_comparison" }]
+  };
+  if (events[id]) trackRealINR(events[id][0], events[id][1]);
+  if (id === "themeToggle") {
+    trackRealINR("theme_change", {
+      theme: document.body.classList.contains("light") ? "dark" : "light"
+    });
+  }
+});
+
 refreshRate();loadWatch();loadHistory();
 })();
