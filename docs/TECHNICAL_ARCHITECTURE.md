@@ -173,3 +173,10 @@ The monitor's unit tests mock HTTP responses to verify status, content marker, r
 A new isolated module, `src/financial_engine.py`, provides Decimal-based payout arithmetic with explicit invoice-currency fees, markup, INR deductions and caller-supplied tax amounts. It returns intermediate values for auditability and rounds INR outputs to paise using ROUND_HALF_UP. This module is not yet wired into the existing Worker or browser payout path; integration is gated on reconciliation against documented scenarios and review of currency-specific rounding requirements. It does not determine tax liability or supply provider prices.
 
 The contract and boundaries are documented in `docs/FINANCIAL_ENGINE.md`. Its dedicated tests are in `tests/test_financial_engine.py`. The staged implementation and release gates are tracked in `docs/FLAGSHIP_ROADMAP.md`. A dependency audit workflow has been added separately from the deterministic calculation and empirical research workflows.
+
+
+## Daily reference-rate publication
+
+The Pages application loads `docs/rates/latest.json` through `docs/daily-rates.js`. The scheduled `.github/workflows/daily-rates.yml` workflow runs at 03:15 UTC daily, calls `scripts/update_daily_rates.py`, validates the Frankfurter response and supported-currency coverage, converts INR-base quotes into INR-per-foreign-currency values, and commits a timestamped, SHA-256-fingerprinted snapshot only when its content changes. The browser labels the snapshot's actual publication date. If the daily snapshot is unavailable, the payout estimator requests the Frankfurter latest endpoint directly; if both sources fail, it uses the pre-existing clearly labelled demonstration fallback.
+
+Frankfurter reference data follows the source publication calendar, not a guaranteed 24-hour market feed. Weekend and holiday runs can therefore publish the same underlying rate date. The values are reference observations, not provider execution quotes. BGN remains a legacy interface currency and is excluded from the required source coverage when Frankfurter no longer publishes it.
