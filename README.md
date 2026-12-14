@@ -302,12 +302,6 @@ python scripts/monitor_realinr.py
 These checks measure endpoint availability and response latency, not exchange-rate accuracy, provider pricing or financial calculation correctness. The existing unit/regression suite and empirical validation pipeline remain separate evidence streams. Provider fee evidence remains unverified until dated, corridor-specific official evidence is reviewed and recorded.
 
 
-## Author
-
-Created by **Prasiddhi B**.
-
-
-
 ## Precision financial calculation core
 
 REALINR now includes an isolated Decimal-based calculation primitive in [`src/financial_engine.py`](src/financial_engine.py). It returns a transparent fee and payout decomposition, uses explicit paise rounding, rejects invalid inputs and accepts provider fees and tax only as supplied inputs. It deliberately does not infer provider tariffs or calculate tax liability. The existing live calculator and Cloudflare Worker remain on their established compatibility path until the new engine has been independently reconciled and explicitly integrated.
@@ -336,4 +330,11 @@ The research and pricing evidence is now presented as two separate, auditable st
 
 **Important:** official-page review is not the same as an account-specific quote or independent reproduction of an actual transfer. The existing fee defaults remain illustrative and are not promoted to verified values. In particular, the current calculator cannot yet represent all provider tiers, route-specific charges and currency-dependent fixed fees. No provider ranking should be published until those structures are implemented and reconciled against dated evidence.
 
-Reference-rate backtests validate historical forecast behaviour only. They do not validate payout-provider fees, taxes, intermediary-bank deductions or executable settlement rates.
+Reference-rate backtests validate historical forecast behaviour only. They do not validate payout-provider fees, taxes, intermediary-bank deductions or executable
+settlement rates.
+
+
+## Author
+
+Created by **Prasiddhi B**.
+
