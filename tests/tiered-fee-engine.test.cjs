@@ -1,0 +1,65 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const { calculateTieredPayout } = require("../docs/tiered-fee-engine.js");
+
+test("fixed, percentage and INR fees reconcile with Python fixture", () => {
+  const result = calculateTieredPayout("1000", "85", {
+    invoice_currency: "USD",
+    fx_markup: "0.01",
+    fee_rules: [
+      { name: "receiving", kind: "fixed", currency: "USD", value: "5" },
+      { name: "withdrawal", kind: "percentage", currency: "USD", value: "0.02" },
+      { name: "bank deduction", kind: "fixed", currency: "INR", value: "100" }
+    ],
+    tax_inr: "150.71"
+  });
+  assert.equal(result.gross_inr, "82046.25");
+  assert.equal(result.net_inr, "81795.54");
+  assert.equal(result.invoice_currency_fees, "25.00");
+});
+
+test("tiered fixed fee selects inclusive upper bounds", () => {
+  const fee_rules = [{ kind: "tiered_fixed", currency: "USD", tiers: [
+    { up_to: "2000", value: "19" },
+    { up_to: "10000", value: "29" },
+    { up_to: null, value: "35" }
+  ]}];
+  assert.equal(calculateTieredPayout("2000", "85", { invoice_currency: "USD", fee_rules }).invoice_currency_fees, "19.00");
+  assert.equal(calculateTieredPayout("2000.01", "85", { invoice_currency: "USD", fee_rules }).invoice_currency_fees, "29.00");
+  assert.equal(calculateTieredPayout("10000.01", "85", { invoice_currency: "USD", fee_rules }).invoice_currency_fees, "35.00");
+});
+
+test("tiered percentage fee uses original invoice amount", () => {
+  const result = calculateTieredPayout("12000", "85", {
+    invoice_currency: "USD",
+    fee_rules: [{ kind: "tiered_percentage", currency: "USD", tiers: [
+      { up_to: "2000", value: "0" },
+      { up_to: "10000", value: "0.01" },
+      { up_to: null, value: "0.003" }
+    ]}]
+  });
+  assert.equal(result.invoice_currency_fees, "36.00");
+});
+
+test("rejects unsupported fee currencies and INR percentage basis", () => {
+  assert.throws(() => calculateTieredPayout("100", "85", {
+    invoice_currency: "USD",
+    fee_rules: [{ kind: "fixed", currency: "EUR", value: "2" }]
+  }), /explicit conversion/);
+  assert.throws(() => calculateTieredPayout("100", "85", {
+    invoice_currency: "USD",
+    fee_rules: [{ kind: "percentage", currency: "INR", value: "0.01" }]
+  }), /invoice currency/);
+});
+
+test("rejects malformed tier schedules and floors negative net at zero", () => {
+  assert.throws(() => calculateTieredPayout("100", "85", {
+    invoice_currency: "USD",
+    fee_rules: [{ kind: "tiered_fixed", currency: "USD", tiers: [
+      { up_to: "1000", value: "5" }
+    ]}]
+  }), /final tier/);
+  assert.equal(calculateTieredPayout("10", "85", {
+    invoice_currency: "USD", tax_inr: "999999"
+  }).net_inr, "0.00");
+});
