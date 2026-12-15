@@ -24,7 +24,7 @@ This tracker distinguishes committed code from live-product integration. A commi
 ## Remaining work
 
 - [x] Confirm CI passes on commit `2a695263fea0`; quality-gate run [49547373399](https://github.com/prasiddhij/RealINR/actions/runs/49547373399) succeeded.
-- [x] Add a browser-side fixed-point BigInt implementation and Node parity tests for the same fee schema.\n- [ ] Confirm the expanded CI run passes with the new Node tests.
+- [x] Add a browser-side fixed-point BigInt implementation and Node parity tests for the same fee schema.\n- [x] Confirm the expanded quality gate passes with Node tests: [run 49547637255](https://github.com/prasiddhij/RealINR/actions/runs/49547637255). Python tests, evidence validation, Python compilation, JavaScript syntax checks and Node fee-engine tests all succeeded.
 - [ ] Integrate the new engine into the live payout UI only after full reconciliation and review.
 - [ ] Expand the provider evidence schema to model account, corridor, rail, fee currency, tiers and source snapshots.
 - [ ] Add end-to-end browser tests and accessibility checks.
