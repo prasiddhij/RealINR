@@ -25,14 +25,14 @@ class TieredFeeEngineTests(unittest.TestCase):
     def test_tiered_fixed_fee_uses_first_matching_upper_bound(self):
         rules = [{"name": "platform", "kind": "tiered_fixed", "currency": "USD", "tiers": [
             {"up_to": "2000", "value": "19"}, {"up_to": "10000", "value": "29"},
-            {"up_to": None, "value": "0"},
+            {"up_to": None, "value": "35"},
         ]}]
         low = calculate_tiered_payout("2000", "85", invoice_currency="USD", fee_rules=rules)
         middle = calculate_tiered_payout("2000.01", "85", invoice_currency="USD", fee_rules=rules)
         high = calculate_tiered_payout("10000.01", "85", invoice_currency="USD", fee_rules=rules)
         self.assertEqual(low["invoice_currency_fees"], Decimal("19.00"))
         self.assertEqual(middle["invoice_currency_fees"], Decimal("29.00"))
-        self.assertEqual(high["invoice_currency_fees"], Decimal("0.00"))
+        self.assertEqual(high["invoice_currency_fees"], Decimal("35.00"))
 
     def test_tiered_percentage_fee(self):
         result = calculate_tiered_payout(
@@ -48,6 +48,11 @@ class TieredFeeEngineTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "explicit conversion"):
             calculate_tiered_payout("1000", "85", invoice_currency="USD",
                 fee_rules=[{"kind": "fixed", "currency": "EUR", "value": "2"}])
+
+    def test_rejects_percentage_fee_denominated_in_inr(self):
+        with self.assertRaisesRegex(ValueError, "invoice currency"):
+            calculate_tiered_payout("1000", "85", invoice_currency="USD",
+                fee_rules=[{"kind": "percentage", "currency": "INR", "value": "0.01"}])
 
     def test_rejects_invalid_percentage_and_negative_values(self):
         for value in ("-0.01", "1.01"):
