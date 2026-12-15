@@ -1,16 +1,20 @@
 # RealINR
 **RealINR** is an international payout intelligence workspace for comparing estimated Indian-rupee receipts from foreign-currency invoices. It combines reference-rate lookup, illustrative provider-cost modelling, historical currency analysis and lightweight freelancer invoice tools.
 **Live website:** https://prasiddhij.github.io/RealINR/
-## REALINR 2.0 development
+## Current release and engineering status
 
-The next release is being developed incrementally on a separate branch so the existing live application remains stable.
+The current GitHub Pages release includes the live tiered-fee workbench, API reliability safeguards, browser end-to-end coverage and an evidence-led provider/GST review process.
 
+- [Tiered fee modelling engine](docs/TIERED_FEE_ENGINE.md) — fixed, percentage, tiered-fixed and tiered-percentage fee rules.
 - [REALINR 2.0 execution plan](docs/REALINR_2_0_EXECUTION_PLAN.md) — implementation workstreams, acceptance criteria and release gates.
-- [Implementation progress](docs/REALINR_2_0_PROGRESS.md) — completed work, CI evidence and outstanding tasks.
-- [Tiered fee modelling engine](docs/TIERED_FEE_ENGINE.md) — explicit fee components, tier rules, currency handling and calculation boundaries.\n- Browser implementation: `docs/tiered-fee-engine.js`, with Node parity tests in `tests/tiered-fee-engine.test.cjs`.
-- [Draft implementation pull request](https://github.com/prasiddhij/RealINR/pull/3).
+- [Implementation progress](docs/REALINR_2_0_PROGRESS.md) — completed work, CI evidence and remaining dependencies.
+- [GST methodology and legal-source register](docs/GST_METHODOLOGY.md) — distinctions between GST on the underlying service, provider fees and other deductions.
+- [API reliability notes](docs/API_RELIABILITY.md) — request timeouts, response validation and graceful failure behaviour.
+- [End-to-end testing](docs/END_TO_END_TESTING.md) — browser-level coverage and test instructions.
 
-The additive Decimal-based tiered fee engine supports fixed, percentage, tiered-fixed and tiered-percentage assumptions. It is not yet integrated into the live payout interface. Existing provider defaults remain illustrative and unverified. CI validates software behaviour; it does not verify provider tariffs or tax treatment.
+The live tiered-fee workbench is loaded by the GitHub Pages interface. It accepts user-supplied fee schedules and keeps tax/deduction inputs separate from provider fees. Outputs are scenario estimates, not verified provider quotes.
+
+Provider-specific defaults remain illustrative and unverified. Public tariff review, account-level reconciliation and independent second-person review are separate evidence gates. GST documentation is a review brief, not a professional tax opinion.
 
 ## Product capabilities
 ### Payout estimator
@@ -358,3 +362,18 @@ Created by **Prasiddhi B**.
 - Run the payout benchmark with `python scripts/benchmark_payouts.py <anonymised.csv>`. Run browser tests with `npm install && npx playwright install chromium && npm run test:e2e`.
 
 The provider source audit remains a documented review of official public pages, not a third-party attestation or account-specific quote. Actual statement reconciliation remains pending user-supplied redacted observations and independent second-person review. Synthetic test fixtures validate the benchmark software only; they are not real payout evidence.
+
+
+## Latest release update — 15 December 2026
+
+The latest documentation and release-gate updates are published on the `main` branch:
+
+- [Account-level provider fee reconciliation](docs/ACCOUNT_LEVEL_RECONCILIATION.md) defines the evidence needed for each provider, corridor, currency, account plan and transaction type. It separates receiving, conversion, withdrawal and intermediary charges and specifies variance and reviewer requirements.
+- [GST professional review brief](docs/GST_PROFESSIONAL_REVIEW.md) prepares the evidence checklist and questions for a qualified Indian GST practitioner. Professional sign-off is still pending.
+- [Provider fee register](docs/PROVIDER_FEE_REGISTER.md) retains the current evidence status. Wise, Skydo, Payoneer, PayPal and SWIFT assumptions are not promoted to verified account-level prices.
+- [GST methodology](docs/GST_METHODOLOGY.md) distinguishes tax on the freelancer's underlying service from GST on provider fees and other deductions.
+- [API reliability notes](docs/API_RELIABILITY.md) document timeout, response-type and schema checks with graceful failure handling.
+
+**Release verification:** the latest GitHub Pages deployment, frontend validation and browser end-to-end workflow completed successfully for commit `166f400af8ce9d8f7a72b0411dfea865700f1d6e`.
+
+**Outstanding evidence:** no account-specific provider fee is claimed as independently verified, and no professional GST opinion has yet been obtained. To advance those gates, supply redacted account quotes or payout records and obtain an independent reviewer/practitioner assessment. Never upload credentials, OTPs, full account numbers or unredacted personal/tax documents.
