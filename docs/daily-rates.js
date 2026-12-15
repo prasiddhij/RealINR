@@ -2,9 +2,13 @@
 (() => {
   const url = new URL("rates/latest.json?v=20261214-2", document.baseURI);
   window.RealINRRateData = { rates: {}, date: null, retrievedAt: null, source: "Frankfurter", status: "loading" };
-  const controller = new AbortController();\n  const timeout = setTimeout(() => controller.abort(), 8000);\n  window.RealINRRateData.ready = fetch(url.toString(), { cache: "no-store", signal: controller.signal })
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 8000);
+  window.RealINRRateData.ready = fetch(url.toString(), { cache: "no-store", signal: controller.signal })
     .then(response => {
       if (!response.ok) throw new Error("Daily rate snapshot unavailable");
+      const type = response.headers.get("content-type") || "";
+      if (!type.toLowerCase().includes("json")) throw new Error("Expected JSON snapshot");
       return response.json();
     })
     .then(data => {
@@ -32,5 +36,6 @@
       window.RealINRRateData.status = "unavailable";
       window.RealINRRateData.getRate = async () => null;
       return window.RealINRRateData;
-    });
+    })
+    .finally(() => clearTimeout(timeout));
 })();
