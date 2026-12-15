@@ -51,3 +51,5 @@ jobs:
           for file in docs/*.js; do
             node --check "$file"
           done
+      - name: Run browser fee-engine parity tests
+        run: node --test tests/*.test.cjs
