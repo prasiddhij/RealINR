@@ -2,18 +2,20 @@
 
 ## Status and integration boundary
 
-`src/tiered_fee_engine.py` is an additive calculation primitive. It does not replace the current live payout estimator, legacy Python calculator, or Cloudflare Worker. The existing provider defaults remain illustrative and unverified. No provider-specific schedule is automatically loaded or treated as verified.
+`src/tiered_fee_engine.py` is an additive calculation primitive. It does not replace the current live payout estimator, legacy Python calculator or Cloudflare Worker. Existing provider defaults remain illustrative and unverified. No provider-specific schedule is automatically loaded or treated as verified.
 
 ## Supported fee rules
 
-Every fee rule has a name, a kind, a currency and either a value or tiers.
+Each rule has a name, kind, currency and either a value or tier bands.
 
 - `fixed`: fixed amount in the declared currency.
 - `percentage`: fraction of the original invoice amount, e.g. `0.01` for 1%.
 - `tiered_fixed`: fixed fee selected by invoice-amount bands.
 - `tiered_percentage`: percentage selected by invoice-amount bands.
 
-Example user-supplied scenario:
+Tier bands use inclusive `up_to` limits, must be strictly increasing, and must end with an open-ended `{"up_to": null, ...}` band. Percentage values are fractions from zero to one. Tier selection and percentage bases use the original invoice amount.
+
+Example user-supplied scenario (illustrative only, not a provider tariff):
 
 ```json
 {
@@ -21,17 +23,17 @@ Example user-supplied scenario:
   "fx_markup": "0",
   "fee_rules": [
     {
-      "name": "Illustrative platform charge",
+      "name": "Platform fee scenario",
       "kind": "tiered_fixed",
       "currency": "USD",
       "tiers": [
         {"up_to": "2000", "value": "19"},
         {"up_to": "10000", "value": "29"},
-        {"up_to": null, "value": "0.003"}
+        {"up_to": null, "value": "35"}
       ]
     },
     {
-      "name": "Illustrative INR deduction",
+      "name": "Bank deduction scenario",
       "kind": "fixed",
       "currency": "INR",
       "value": "0"
@@ -40,20 +42,18 @@ Example user-supplied scenario:
 }
 ```
 
-The example above is a schema illustration only; do not copy it as a provider tariff. For a tiered percentage rule, use `kind: tiered_percentage` and ensure every tier value is a fraction from zero to one.
-
 ## Calculation order
 
-1. Validate the invoice amount, reference rate, currency and supplied rules.
-2. Select each tier using the original invoice amount; upper bounds are inclusive.
+1. Validate invoice amount, reference rate, currency and supplied rules.
+2. Select each tier using the original invoice amount.
 3. Calculate invoice-currency fixed and percentage fees.
-4. Deduct invoice-currency fees from the invoice amount, with a zero floor.
+4. Deduct invoice-currency fees from the invoice amount, floored at zero.
 5. Apply the explicit FX markup to the reference rate.
 6. Convert the fee-adjusted amount to INR and round gross INR to paise using ROUND_HALF_UP.
 7. Deduct explicit INR fee components and explicit tax in INR.
 8. Floor net payout at zero and return every fee component.
 
-Tier percentage fees are calculated on the original invoice amount, not the amount remaining after fixed fees. This is intentional and documented so that results are reproducible.
+Tier percentage fees are calculated on the original invoice amount, not the amount remaining after fixed fees. This is intentional and documented for reproducibility.
 
 ## Currency and evidence controls
 
