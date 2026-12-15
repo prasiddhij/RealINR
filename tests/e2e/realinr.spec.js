@@ -46,10 +46,35 @@ test('anonymised payout CSV produces benchmark metrics', async ({ page }) => {
   await page.locator('#payoutBenchmarkFile').setInputFiles({
     name: 'synthetic-test.csv',
     mimeType: 'text/csv',
-    buffer: Buffer.from('provider,invoice_amount,currency,estimated_net_inr,actual_net_inr,quote_date,payout_date\\nExample Provider,1000,USD,83750,83400,2026-12-14,2026-12-15\\n')
+    buffer: Buffer.from(`provider,invoice_amount,currency,estimated_net_inr,actual_net_inr,quote_date,payout_date
+Example Provider,1000,USD,83750,83400,2026-12-14,2026-12-15
+`)
   });
   await page.locator('#runPayoutBenchmark').click();
   await expect(page.locator('#pbCount')).toHaveText('1');
   await expect(page.locator('#pbMae')).toContainText('350');
   await expect(page.locator('#payoutBenchmarkRows')).toContainText('Example Provider');
+});
+
+test('tiered fee workbench uses the shared browser fee engine', async ({ page }) => {
+  await expect(page.locator('#tiered-fee-workbench')).toBeVisible();
+  await expect(page.locator('#tiered-fee-workbench')).toContainText('USER-SUPPLIED SCHEDULE');
+  await page.locator('#tieredAmount').fill('1000');
+  await page.locator('#tieredCurrency').fill('USD');
+  await page.locator('#tieredRate').fill('84.5');
+  await page.locator('#tieredRules').fill(JSON.stringify([{
+    name: 'Test tier',
+    kind: 'tiered_fixed',
+    currency: 'USD',
+    tiers: [{ up_to: 2000, value: 19 }, { up_to: null, value: 29 }]
+  }]));
+  await page.locator('#runTieredScenario').click();
+  await expect(page.locator('#tieredOutput')).toContainText('Net estimated payout: ₹82894.50');
+  await expect(page.locator('#tieredOutput')).toContainText('user-supplied assumptions');
+});
+
+test('tiered fee workbench rejects malformed schedules', async ({ page }) => {
+  await page.locator('#tieredRules').fill('{not-json');
+  await page.locator('#runTieredScenario').click();
+  await expect(page.locator('#tieredOutput')).toContainText('Unable to calculate');
 });

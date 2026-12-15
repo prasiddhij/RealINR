@@ -1,0 +1,13 @@
+
+/* Tiered fee workbench */
+.tiered-fee-panel{margin-top:22px}
+.tiered-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}
+.tiered-grid label,.tiered-json-label{display:flex;flex-direction:column;gap:7px;font-size:.72rem;letter-spacing:.06em;color:var(--muted,#9aa49a)}
+.tiered-grid input,.tiered-json-label textarea{width:100%;min-width:0;border:1px solid var(--line,#39423d);border-radius:9px;background:var(--surface,#151a17);color:var(--text,#f2f4f1);padding:11px 12px;font:inherit;letter-spacing:normal}
+.tiered-json-label textarea{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.82rem;line-height:1.5;resize:vertical}
+.tiered-actions{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.tiered-output{white-space:pre-wrap;line-height:1.65;overflow-wrap:anywhere}
+.tiered-output.tiered-error{border-color:#a44;color:#d77}
+@media(max-width:760px){.tiered-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.tiered-grid{grid-template-columns:1fr}.tiered-actions>*{width:100%}}
+body.light .tiered-grid input,body.light .tiered-json-label textarea{background:#fff;color:#1c2620;border-color:#d8e0d9}

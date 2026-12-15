@@ -37,3 +37,18 @@ This tracker distinguishes committed code from live-product integration. A commi
 The new tiered engine is an additive backend primitive. It does not alter the current website or change provider defaults. Existing Wise, Skydo, Payoneer, PayPal and generic SWIFT defaults remain illustrative and unverified. No provider ranking is newly certified by this work.
 
 The engine does not determine GST, tax liability, actual provider charges, settlement timing or executable rates. It accepts explicit tax and fee inputs and reports the arithmetic applied to them.
+
+
+## Live-interface and validation follow-on
+
+- [x] Load the shared fixed-point JavaScript tiered-fee engine in the GitHub Pages application.
+- [x] Add a live tiered-fee workbench for user-supplied fixed, percentage, tiered-fixed and tiered-percentage schedules.
+- [x] Display fee-component breakdown and explicit tax/deduction inputs without inferring GST.
+- [x] Add Playwright coverage for a deterministic tiered-fee scenario and malformed fee schedules.
+- [x] Document GST source mapping and distinguish provider-fee GST from tax on the underlying service.
+- [x] Add eight-second timeout, response validation and explicit failure handling to direct reference-rate API calls.
+- [x] Document the existing rolling-origin benchmark, historical backtesting and actual-payout error-analysis workflows.
+- [ ] Run the new branch's GitHub Actions workflows and resolve any failures before release.
+- [ ] Independently reconcile current account-specific provider fees using dated statements/quotes for exact corridors and a second reviewer. Public tariff-page review alone is not account-level verification.
+- [ ] Have a qualified tax professional review the GST treatment for defined transaction scenarios.
+- [ ] Verify the deployed GitHub Pages build after merge; branch changes are not live until deployment succeeds.
