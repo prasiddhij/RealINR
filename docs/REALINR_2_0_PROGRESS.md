@@ -23,7 +23,7 @@ This tracker distinguishes committed code from live-product integration. A commi
 
 ## Remaining work
 
-- [ ] Confirm CI passes on the latest commit containing the new reconciliation fixture.
+- [x] Confirm CI passes on commit `2a695263fea0`; quality-gate run [49547373399](https://github.com/prasiddhij/RealINR/actions/runs/49547373399) succeeded.
 - [ ] Add cross-language fixtures and reconcile browser JavaScript arithmetic.
 - [ ] Integrate the new engine into the live payout UI only after full reconciliation and review.
 - [ ] Expand the provider evidence schema to model account, corridor, rail, fee currency, tiers and source snapshots.
