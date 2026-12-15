@@ -20,7 +20,7 @@ test('invoice amount changes recalculate provider payouts', async ({ page }) => 
 
 test('invalid invoice amount is rejected', async ({ page }) => {
   await page.locator('#amount').fill('0');
-  await page.locator('#calcForm button[type="submit"]').click();
+  await page.locator('#amount').dispatchEvent('input');
   await expect(page.locator('#status')).toContainText('Enter an amount greater than zero');
 });
 
