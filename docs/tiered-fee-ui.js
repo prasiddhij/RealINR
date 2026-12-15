@@ -23,7 +23,7 @@
     <label class="tiered-json-label">FEE RULES · JSON ARRAY
       <textarea id="tieredRules" rows="7" spellcheck="false">[]</textarea>
     </label>
-    <p class="note">Example rule: {"name":"Illustrative tiered fixed fee","kind":"tiered_fixed","currency":"USD","tiers":[{"up_to":2000,"value":19},{"up_to":10000,"value":29},{"up_to":null,"value":0.003}]}. The example is schema guidance only; use <code>tiered_percentage</code> for a percentage tier. Do not copy it as a provider tariff. Percentage values are fractions (0.003 = 0.3%). Tier limits use the original invoice amount.</p>
+    <p class="note">Example rule: {"name":"Illustrative tiered fixed fee","kind":"tiered_fixed","currency":"USD","tiers":[{"up_to":2000,"value":19},{"up_to":10000,"value":29},{"up_to":null,"value":39}]}. The example is schema guidance only; use <code>tiered_percentage</code> for a percentage tier. Do not copy it as a provider tariff. Percentage values are fractions (0.003 = 0.3%). Tier limits use the original invoice amount.</p>
     <div class="tiered-actions"><button class="primary" id="runTieredScenario" type="button">Calculate tiered scenario ↗</button><button class="secondary" id="syncTieredInputs" type="button">Use current invoice and rate</button></div>
     <div class="output tiered-output" id="tieredOutput" role="status" aria-live="polite">Enter fee rules as a JSON array, then calculate. Empty rules model zero provider fees.</div>
     <p class="note">The tax field is an explicit INR input, not an automatic GST calculation. Fee rules are assumptions supplied by the user. The result is a scenario, not a quote or tax determination.</p>`;
