@@ -349,12 +349,6 @@ Reference-rate backtests validate historical forecast behaviour only. They do no
 settlement rates.
 
 
-## Author
-
-Created by **Prasiddhi B**.
-
-
-
 ## Payout evidence and browser quality assurance
 
 - **[Payout statement benchmark protocol](docs/PAYOUT_STATEMENT_BENCHMARK.md):** compares estimated net INR with anonymised, user-supplied payout outcomes. The utility rejects unexpected CSV columns to reduce the risk of personal information entering the benchmark. No real-world accuracy score is claimed until anonymised observations are supplied and separately reviewed.
@@ -377,3 +371,13 @@ The latest documentation and release-gate updates are published on the `main` br
 **Release verification:** the latest GitHub Pages deployment, frontend validation and browser end-to-end workflow completed successfully for commit `166f400af8ce9d8f7a72b0411dfea865700f1d6e`.
 
 **Outstanding evidence:** no account-specific provider fee is claimed as independently verified, and no professional GST opinion has yet been obtained. To advance those gates, supply redacted account quotes or payout records and obtain an independent reviewer/practitioner assessment. Never upload credentials, OTPs, full account numbers or unredacted personal/tax documents.
+
+
+## Author
+
+Created by **Prasiddhi B**.
+
+
+
+
+
