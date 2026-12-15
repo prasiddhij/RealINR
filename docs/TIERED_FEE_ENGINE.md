@@ -2,7 +2,7 @@
 
 ## Status and integration boundary
 
-`src/tiered_fee_engine.py` is an additive calculation primitive. It does not replace the current live payout estimator, legacy Python calculator or Cloudflare Worker. Existing provider defaults remain illustrative and unverified. No provider-specific schedule is automatically loaded or treated as verified.
+`src/tiered_fee_engine.py` and `docs/tiered-fee-engine.js` are additive calculation primitives. The browser/Node implementation uses fixed-point BigInt arithmetic with eight decimal places and explicit paise rounding; its API and fixture tests are kept separate from the existing live application. It does not replace the current live payout estimator, legacy Python calculator or Cloudflare Worker. Existing provider defaults remain illustrative and unverified. No provider-specific schedule is automatically loaded or treated as verified.
 
 ## Supported fee rules
 
