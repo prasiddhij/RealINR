@@ -7,7 +7,7 @@ The next release is being developed incrementally on a separate branch so the ex
 
 - [REALINR 2.0 execution plan](docs/REALINR_2_0_EXECUTION_PLAN.md) — implementation workstreams, acceptance criteria and release gates.
 - [Implementation progress](docs/REALINR_2_0_PROGRESS.md) — completed work, CI evidence and outstanding tasks.
-- [Tiered fee modelling engine](docs/TIERED_FEE_ENGINE.md) — explicit fee components, tier rules, currency handling and calculation boundaries.
+- [Tiered fee modelling engine](docs/TIERED_FEE_ENGINE.md) — explicit fee components, tier rules, currency handling and calculation boundaries.\n- Browser implementation: `docs/tiered-fee-engine.js`, with Node parity tests in `tests/tiered-fee-engine.test.cjs`.
 - [Draft implementation pull request](https://github.com/prasiddhij/RealINR/pull/3).
 
 The additive Decimal-based tiered fee engine supports fixed, percentage, tiered-fixed and tiered-percentage assumptions. It is not yet integrated into the live payout interface. Existing provider defaults remain illustrative and unverified. CI validates software behaviour; it does not verify provider tariffs or tax treatment.
