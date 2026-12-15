@@ -349,3 +349,12 @@ settlement rates.
 
 Created by **Prasiddhi B**.
 
+
+
+## Payout evidence and browser quality assurance
+
+- **[Payout statement benchmark protocol](docs/PAYOUT_STATEMENT_BENCHMARK.md):** compares estimated net INR with anonymised, user-supplied payout outcomes. The utility rejects unexpected CSV columns to reduce the risk of personal information entering the benchmark. No real-world accuracy score is claimed until anonymised observations are supplied and separately reviewed.
+- **[Browser end-to-end testing](docs/END_TO_END_TESTING.md):** Playwright tests exercise the public calculator, invalid inputs, custom fee validation, theme control and pricing disclosures. GitHub Actions runs the browser suite and retains failure diagnostics.
+- Run the payout benchmark with `python scripts/benchmark_payouts.py <anonymised.csv>`. Run browser tests with `npm install && npx playwright install chromium && npm run test:e2e`.
+
+The provider source audit remains a documented review of official public pages, not a third-party attestation or account-specific quote. Actual statement reconciliation remains pending user-supplied redacted observations and independent second-person review. Synthetic test fixtures validate the benchmark software only; they are not real payout evidence.
