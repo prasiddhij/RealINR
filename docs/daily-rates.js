@@ -2,7 +2,7 @@
 (() => {
   const url = new URL("rates/latest.json?v=20261214-2", document.baseURI);
   window.RealINRRateData = { rates: {}, date: null, retrievedAt: null, source: "Frankfurter", status: "loading" };
-  window.RealINRRateData.ready = fetch(url.toString(), { cache: "no-store" })
+  const controller = new AbortController();\n  const timeout = setTimeout(() => controller.abort(), 8000);\n  window.RealINRRateData.ready = fetch(url.toString(), { cache: "no-store", signal: controller.signal })
     .then(response => {
       if (!response.ok) throw new Error("Daily rate snapshot unavailable");
       return response.json();
