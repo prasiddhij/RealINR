@@ -36,7 +36,7 @@ For every provider and payout corridor, record:
 
 A public pricing page is primary-source evidence of the terms displayed on that page, but it is not an account-specific quote. A separate reviewer must reproduce the fee for the exact route before a default is labelled independently verified.
 
-## Product behaviour and release gate
+## GST source boundary\n\nSee [GST methodology and legal-source register](GST_METHODOLOGY.md) for the primary legal sources and the distinction between GST on the underlying freelancer service, GST on a provider's fee, and other payout deductions. The fee engine accepts an explicit INR tax/deduction input and does not infer a GST rate or tax base.\n\n## Product behaviour and release gate
 
 The calculator continues to label its current values as illustrative assumptions. Users can edit them locally, but editing does not verify them. Do not imply that the lowest modelled payout cost is a recommendation.
 
