@@ -36,6 +36,20 @@ test('theme control toggles light mode', async ({ page }) => {
 });
 
 test('provider pricing is clearly labelled illustrative', async ({ page }) => {
-  await expect(page.locator('.calculator .tag')).toContainText('ILLUSTRATIVE');
+  await expect(page.locator('#provider-comparison .tag')).toContainText('ILLUSTRATIVE');
   await expect(page.locator('.calculator .note')).toContainText('illustrative placeholder');
+});
+
+
+test('anonymised payout CSV produces benchmark metrics', async ({ page }) => {
+  await expect(page.locator('#payout-benchmark')).toBeVisible();
+  await page.locator('#payoutBenchmarkFile').setInputFiles({
+    name: 'synthetic-test.csv',
+    mimeType: 'text/csv',
+    buffer: Buffer.from('provider,invoice_amount,currency,estimated_net_inr,actual_net_inr,quote_date,payout_date\\nExample Provider,1000,USD,83750,83400,2026-12-14,2026-12-15\\n')
+  });
+  await page.locator('#runPayoutBenchmark').click();
+  await expect(page.locator('#pbCount')).toHaveText('1');
+  await expect(page.locator('#pbMae')).toContainText('350');
+  await expect(page.locator('#payoutBenchmarkRows')).toContainText('Example Provider');
 });
