@@ -82,6 +82,8 @@ def evaluate_fee_rule(
     currency = _validate_currency(rule.get("currency"), invoice_currency)
     if kind not in {"fixed", "percentage", "tiered_fixed", "tiered_percentage"}:
         raise ValueError("fee kind must be fixed, percentage, tiered_fixed or tiered_percentage.")
+    if kind.endswith("percentage") and currency == "INR":
+        raise ValueError("percentage fees must be denominated in the invoice currency.")
     raw = _tier_value(rule, invoice_amount) if kind.startswith("tiered_") else dec(rule.get("value"), "fee value")
     if raw < ZERO:
         raise ValueError("fee values cannot be negative.")
