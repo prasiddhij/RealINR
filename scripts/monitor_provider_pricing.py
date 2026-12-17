@@ -68,7 +68,7 @@ def build_report(previous: dict | None = None, checked_at: str | None = None) ->
             sources[key] = {
                 "kind": kind, "url": url, "status": "unavailable",
                 "checked_at_utc": checked_at,
-                "last_successful_check_utc": old.get("last_successful_check_utc"),
+                "last_successful_check_utc": old.get("last_successful_check_utc") or (old.get("checked_at_utc") if old.get("status") == "reachable" else None),
                 "http_content_sha256": old.get("http_content_sha256"),
                 "error": f"{type(exc).__name__}: {exc}",
                 "change_action": "retry_required",
