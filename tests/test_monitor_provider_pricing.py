@@ -26,6 +26,18 @@ class ProviderPricingMonitorTests(unittest.TestCase):
         self.assertFalse(report["automation_policy"]["provider_fees_auto_overwritten"])
         self.assertFalse(report["automation_policy"]["gst_rules_auto_overwritten"])
 
+    def test_unavailable_source_preserves_last_successful_check(self):
+        from urllib.error import URLError
+        previous = {"sources": {"paypal_india": {
+            "last_successful_check_utc": "2026-12-16T03:45:00+00:00",
+            "http_content_sha256": "prior-hash"
+        }}}
+        with patch("scripts.monitor_provider_pricing.fetch", side_effect=URLError("blocked")):
+            report = build_report(previous, checked_at="2026-12-17T03:45:00+00:00")
+        source = report["sources"]["paypal_india"]
+        self.assertEqual(source["last_successful_check_utc"], "2026-12-16T03:45:00+00:00")
+        self.assertEqual(source["http_content_sha256"], "prior-hash")
+
     def test_unavailable_source_is_flagged_for_retry(self):
         from urllib.error import URLError
         with patch("scripts.monitor_provider_pricing.fetch", side_effect=URLError("offline")):
