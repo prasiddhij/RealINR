@@ -39,3 +39,12 @@ GST is not a daily market rate. REALINR monitors official GST sources daily, but
 ## Workflow
 
 [Daily provider pricing and GST source monitor](https://github.com/prasiddhij/RealINR/actions/workflows/daily-pricing-tax-monitor.yml)
+
+
+## Provider freshness dashboard and audit history
+
+The website now includes a provider-by-provider source freshness panel and a recent monitoring audit table. The monitor retains up to 90 daily snapshots in `docs/pricing-monitor/history.json`, alongside the latest detailed report in `latest.json`.
+
+Each source record distinguishes the time it was checked from its last successful check. If a source is blocked or unavailable, REALINR preserves the prior successful timestamp and marks the current check unavailable; it does not present the old result as fresh. Wise has separate personal receiving and business pricing source checks. Payoneer and PayPal may reject automated requests, in which case the dashboard explicitly reports the limitation. SWIFT is shown as quote-required because there is no single universal tariff.
+
+The dashboard's “source reachable” state is not a verified live quote or proof that a published fee is unchanged for every customer. The current audit log records monitoring outcomes and content changes, not a history of independently approved fee amendments. Provider fee and GST defaults remain protected from automatic overwrites.
