@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "checked_at_utc": null,
+  "schedule": "daily",
+  "summary": {
+    "sources_checked": 0,
+    "sources_unavailable": [],
+    "source_changes_detected": [],
+    "manual_review_required": true,
+    "status": "awaiting_first_scheduled_run"
+  },
+  "automation_policy": {
+    "provider_fees_auto_overwritten": false,
+    "gst_rules_auto_overwritten": false,
+    "reason": "Source changes require structured pricing/legal review and effective-date validation before calculator defaults are changed."
+  },
+  "sources": {}
+}
