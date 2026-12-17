@@ -39,3 +39,6 @@ body.light .capability-card{background:#fff}
 
 /* Use the standalone navy-and-gold INR symbol in the navbar. */
 .brand .mark{display:block;width:32px;height:32px;object-fit:contain;background:transparent;border-radius:0;color:inherit}
+
+/* Explicitly suppress the retired homepage capability strip. */
+.capability-strip{display:none!important}
