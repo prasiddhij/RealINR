@@ -1,18 +1,24 @@
 # Provider fee assumption register
 
-**Calculator status: illustrative only. No provider default is currently marked verified.**
+**Calculator status: mixed evidence. Skydo USD fee tiers and PayPal published international commercial fees are represented as source-based models; Wise and SWIFT remain illustrative, and Payoneer uses a scenario midpoint within a published account-dependent range. No provider result is an account-specific quote or independently verified offer.**
 
-The values below are the parameters currently used by the legacy payout calculator. They are model inputs, not verified current provider prices. The official source review is documented in [INDEPENDENT_FEE_SOURCE_AUDIT.md](INDEPENDENT_FEE_SOURCE_AUDIT.md).
+The values below describe the calculator inputs and their evidence boundaries. Skydo's USD tiers and PayPal's published India international commercial fee schedule are encoded as source-based models, not account-specific quotes. Other assumptions remain illustrative. The official source review is documented in [INDEPENDENT_FEE_SOURCE_AUDIT.md](INDEPENDENT_FEE_SOURCE_AUDIT.md).
 
 | Method | Current calculator markup | Current flat-fee input | Additional INR deduction | Status | Main reconciliation issue |
 |---|---:|---:|---:|---|---|
 | Wise | 0.6% | 4.14 invoice-currency units | ₹0 | Unverified / illustrative | Official India pricing says conversion fees vary by currency; GST and rail-specific receiving charges must be separated |
-| Skydo | 0.0% | 19 invoice-currency units | ₹0 | Unverified / illustrative | Official page uses tiers: USD 19, USD 29 or 0.3%, plus 18% GST; SWIFT/intermediary charges may apply |
-| Payoneer | 2.0% | 0 | ₹0 | Unverified / illustrative | Official page states 1–4% withdrawal fees depending on region and volume; receiving fees can also vary |
-| PayPal | 4.0% | 0.30 invoice-currency units | ₹0 | Unverified / illustrative | Official India page lists 4.40% plus currency-specific fixed fee for international commercial receipts; conversion is separate |
+| Skydo | 0.0% | Tiered USD 19 / USD 29 / 0.3% above USD 10,000 | 18% GST on transaction fee | Published USD schedule modelled | Non-USD tiers remain illustrative; SWIFT/intermediary charges may apply |
+| Payoneer | 0.0% | Illustrative 2% percentage deduction | ₹0 | Scenario midpoint only | Official page states 1–4% withdrawal fees depending on region and volume; exact account fee must be checked |
+| PayPal | 4.0% conversion assumption | 4.40% plus currency-specific fixed fee | ₹0 | Published fee basis modelled | Public page last updated 28 March 2024; confirm current account terms and conversion basis before relying on it |
 | Indian Bank (SWIFT) | 2.0% | 15 invoice-currency units | ₹500 | Unverified / illustrative | No specific bank, account tariff, remittance route or correspondent charges selected |
 
-## Official sources reviewed on 2026-12-14
+## Official sources reviewed on 2026-12-17
+
+- [Skydo pricing](https://www.skydo.com/pricing): USD 19 up to USD 2,000; USD 29 above USD 2,000 through USD 10,000; 0.3% above USD 10,000; 18% GST on the transaction fee.
+- [PayPal India merchant fees](https://www.paypal.com/in/business/paypal-business-fees): 4.40% plus currency-specific fixed fee for international commercial receipts; the page states it was last updated 28 March 2024. It separately describes conversion spreads.
+- [Payoneer India pricing](https://www.payoneer.com/en-in/about/pricing/): 1–4% withdrawal fee for local-currency withdrawal from a different-currency balance, depending on region and volume.
+
+
 
 - [Wise India Business receiving fees](https://wise.com/in/pricing/business/receive)
 - [Wise India Business pricing](https://wise.com/in/pricing/business/)
