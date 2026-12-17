@@ -5,11 +5,11 @@ const currencyNames={AUD:"Australian Dollar",BGN:"Bulgarian Lev",BRL:"Brazilian 
 const fallback={AUD:55,BGN:50,BRL:15,CAD:62,CHF:105,CNY:12,CZK:3.8,DKK:12.2,EUR:91.2,GBP:107.8,HKD:10.8,HUF:.23,IDR:.0052,ILS:23,ISK:.62,JPY:.57,KRW:.061,MXN:4.9,MYR:19.5,NOK:7.8,NZD:50,PHP:1.5,PLN:21,RON:18.3,SEK:8.2,SGD:63.1,THB:2.4,TRY:2,USD:84.5,ZAR:4.5};
 const providers=[
 {name:"Wise",markup:.006,flat:4.14,fira:0,evidenceLabel:"Quote-dependent illustrative fee"},
-{name:"Skydo",markup:0,flat:0,fira:0,providerFeeTaxRate:.18,evidenceLabel:"Published tier schedule · GST 18%",feeRules:[
+{name:"Skydo",markup:0,flat:0,fira:0,providerFeeTaxRate:18,evidenceLabel:"Published tier schedule · GST 18%",feeRules:(currency)=>currency==="USD"?[
 {name:"Skydo transaction fee",kind:"tiered_fixed",currency:"USD",tiers:[{up_to:2000,value:19},{up_to:10000,value:29},{up_to:null,value:0}]},
 {name:"Skydo fee above USD 10,000",kind:"tiered_percentage",currency:"USD",tiers:[{up_to:10000,value:0},{up_to:null,value:.003}]}
-]},
-{name:"Payoneer",markup:0,flat:0,fira:0,evidenceLabel:"Illustrative 2% scenario · published withdrawal range 1–4%",feeRules:[{name:"Illustrative withdrawal scenario",kind:"percentage",currency:"USD",value:.02}]},
+]:[{name:"Non-USD illustrative flat fee",kind:"fixed",currency,value:19}]},
+{name:"Payoneer",markup:0,flat:0,fira:0,evidenceLabel:"Illustrative 2% scenario · published withdrawal range 1–4%",feeRules:(currency)=>[{name:"Illustrative withdrawal scenario",kind:"percentage",currency,value:.02}]},
 {name:"PayPal",markup:.04,flat:0,fira:0,evidenceLabel:"Published international commercial fee basis · route/account confirmation needed",feeRules:(currency)=>{const fixed={AUD:.30,BRL:.60,CAD:.30,CZK:10,DKK:2.60,EUR:.35,HKD:2.35,HUF:90,ILS:1.20,JPY:40,MYR:2,MXN:4,NZD:.45,NOK:2.80,PHP:15,PLN:1.35,SGD:.50,SEK:3.25,CHF:.55,THB:11,GBP:.20,USD:.30};return [{name:"International commercial receipt fee",kind:"percentage",currency,value:.044},...(fixed[currency]===undefined?[]:[{name:"PayPal fixed commercial fee",kind:"fixed",currency,value:fixed[currency]}])];}},
 {name:"Indian Bank (SWIFT)",markup:.02,flat:15,fira:500,evidenceLabel:"Illustrative route-specific bank assumptions"}
 ];
