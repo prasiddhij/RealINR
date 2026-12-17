@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=remove-capability-strip-20261217-1"><link rel="stylesheet" href="expansion.css?v=20261211-3"><link rel="stylesheet" href="navigation.css?v=20261211-5"><link rel="stylesheet" href="quant-lab.css?v=20261211-1">
-<link rel="stylesheet" href="execution-lab.css?v=20261211-1"><link rel="stylesheet" href="research-studio.css?v=20261211-1"><link rel="stylesheet" href="empirical-validation.css?v=20261213-1"><link rel="stylesheet" href="tiered-fee-ui.css?v=precision-release-20261217-1"><!-- Google Analytics 4: REALINR -->
+<link rel="stylesheet" href="execution-lab.css?v=20261211-1"><link rel="stylesheet" href="provider-monitor.css?v=20261217-1"><link rel="stylesheet" href="research-studio.css?v=20261211-1"><link rel="stylesheet" href="empirical-validation.css?v=20261213-1"><link rel="stylesheet" href="tiered-fee-ui.css?v=precision-release-20261217-1"><!-- Google Analytics 4: REALINR -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-D4NP5RP6ML"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -41,6 +41,16 @@
     <article class="capability-card"><span class="capability-index">03 / PROFESSIONAL REVIEW PENDING</span><strong>GST methodology</strong><small>Underlying service GST, GST on provider fees and other deductions are treated separately. No professional tax opinion is claimed.</small></article>
   </div>
   <p class="note">Review the <a href="https://github.com/prasiddhij/RealINR/blob/main/docs/ACCOUNT_LEVEL_RECONCILIATION.md" target="_blank" rel="noopener">account-level reconciliation protocol</a>, <a href="https://github.com/prasiddhij/RealINR/blob/main/docs/GST_PROFESSIONAL_REVIEW.md" target="_blank" rel="noopener">GST professional review brief</a> and <a href="https://github.com/prasiddhij/RealINR/blob/main/docs/PROVIDER_FEE_REGISTER.md" target="_blank" rel="noopener">provider evidence register</a>.</p>
+</section>
+<section class="panel feature-section" id="provider-monitor">
+  <div class="section-heading"><div><small>16 / PROVIDER DATA GOVERNANCE</small><h2>Pricing freshness & audit history</h2></div><span class="tag">DAILY SOURCE MONITOR</span></div>
+  <p class="monitor-intro">A source-level freshness view, not a claim that every provider changes fees daily. “Source reachable” means the official page was checked; it does not mean its fee schedule was independently verified or that a live quote is available.</p>
+  <div class="monitor-grid" id="provider-freshness-grid"><p class="monitor-note">Loading provider source status…</p></div>
+  <p id="provider-monitor-status" aria-live="polite">Loading latest source-monitor report…</p>
+  <div class="monitor-audit"><h3>Recent monitoring audit</h3><p class="monitor-intro">The report retains up to 90 daily runs. Unavailable sources preserve their last successful check date. A changed page is flagged for review and never silently updates calculation assumptions.</p>
+    <div class="table-wrap"><table><thead><tr><th>CHECKED (IST)</th><th>SOURCES</th><th>UNAVAILABLE</th><th>CHANGED</th><th>REVIEW STATUS</th></tr></thead><tbody id="provider-audit-rows"><tr><td colspan="5">Loading audit history…</td></tr></tbody></table></div>
+  </div>
+  <p class="note">Open the <a href="pricing-monitor/latest.json">latest source report</a> or <a href="pricing-monitor/history.json">90-run audit history</a>. SWIFT remains quote-required because fees are bank- and route-specific.</p>
 </section>
 <div class="dashboard-grid">
 <section class="panel calculator" id="calculator"><div class="section-heading"><div><small>01 / PAYOUT ESTIMATOR</small><h2>Set your invoice</h2></div><span class="tag">REFERENCE RATE</span></div>
@@ -92,4 +102,4 @@
 <section class="panel disclaimer"><b>i</b><div><strong>Important: estimates, not quotes or tax advice.</strong><p>Frankfurter provides reference exchange rates. Provider fees and markups in this prototype are illustrative assumptions, not verified current offers. No provider-specific live tariff verification is claimed; source and review metadata are tracked in the provider fee register. The GST calculation is an indicative software model and does not determine the tax treatment of a transaction. Confirm current provider pricing and applicable tax treatment independently before relying on any estimate. Avoid entering sensitive personal or payment information.</p></div></section>
 <footer><span class="copyright">© 2026 Prasiddhi B · REALINR</span><span>Built for clearer cross-border payouts · Reference estimates only</span></footer>
 </main><script src="daily-rates.js?v=frankfurter-fallback-20261217-4"></script>
-<script src="tiered-fee-engine.js?v=20261217-2"></script><script src="app.js?v=daily-provider-tax-monitor-20261217-9"></script><script src="tiered-fee-ui.js?v=precision-release-20261217-1"></script><script src="expansion.js?v=gst-rates-reference-20261217-1"></script><script src="quant-lab.js?v=spot-sync-20261217-3"></script><script src="execution-lab.js?v=20261211-2"></script><script src="research-studio.js?v=20261211-2"></script><script src="empirical-validation.js?v=20261213-1"></script><script src="navigation.js?v=remove-payout-validation-20261217-1"></script><script src="layout-order.js?v=20261217-1"></script></body></html>
+<script src="tiered-fee-engine.js?v=20261217-2"></script><script src="app.js?v=daily-provider-tax-monitor-20261217-9"></script><script src="provider-monitor.js?v=20261217-1"></script><script src="tiered-fee-ui.js?v=precision-release-20261217-1"></script><script src="expansion.js?v=gst-rates-reference-20261217-1"></script><script src="quant-lab.js?v=spot-sync-20261217-3"></script><script src="execution-lab.js?v=20261211-2"></script><script src="research-studio.js?v=20261211-2"></script><script src="empirical-validation.js?v=20261213-1"></script><script src="navigation.js?v=remove-payout-validation-20261217-1"></script><script src="layout-order.js?v=20261217-1"></script></body></html>
