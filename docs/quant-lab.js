@@ -8,8 +8,21 @@
   function normal(random){const u=Math.max(random(),1e-12),v=random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
   function histogram(values,bins=28){const lo=Math.min(...values),hi=Math.max(...values),span=Math.max(hi-lo,1e-9),counts=Array(bins).fill(0);values.forEach(v=>counts[Math.min(bins-1,Math.floor((v-lo)/span*bins))]++);return{lo,hi,counts};}
   function draw(values,spot){const {lo,hi,counts}=histogram(values),max=Math.max(...counts),w=760,h=210,p=28,bw=(w-2*p)/counts.length;const bars=counts.map((c,i)=>{const bh=(c/max)*(h-2*p);return'<rect x="'+(p+i*bw).toFixed(1)+'" y="'+(h-p-bh).toFixed(1)+'" width="'+Math.max(1,bw-2).toFixed(1)+'" height="'+bh.toFixed(1)+'" rx="2" />';}).join("");const x=p+(spot-lo)/(hi-lo||1)*(w-2*p);$("quantChart").innerHTML='<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Simulated terminal INR receipt distribution"><line x1="'+p+'" y1="'+(h-p)+'" x2="'+(w-p)+'" y2="'+(h-p)+'" class="q-axis"/>'+bars+'<line x1="'+x.toFixed(1)+'" y1="'+p+'" x2="'+x.toFixed(1)+'" y2="'+(h-p)+'" class="q-spot"/><text x="'+p+'" y="'+(h-5)+'" class="q-label">'+fmt(lo)+'</text><text x="'+(w-p)+'" y="'+(h-5)+'" text-anchor="end" class="q-label">'+fmt(hi)+'</text><text x="'+Math.min(w-p-4,Math.max(p+4,x)).toFixed(1)+'" y="17" text-anchor="middle" class="q-label">SPOT</text></svg>';}
+  let activeReference=null;
+  function syncReferenceRate(detail){
+    if(!detail||!Number.isFinite(Number(detail.rate))||Number(detail.rate)<=0)return;
+    activeReference={currency:detail.currency,rate:Number(detail.rate),date:detail.date,source:detail.source||"Latest available reference"};
+    $("quantSpot").value=activeReference.rate.toFixed(6);
+    $("quantSpot").readOnly=true;
+    $("quantRateSource").textContent="Synced with section 01 · "+activeReference.currency+" / INR · "+activeReference.source+" · "+activeReference.date;
+    run();
+  }
+  window.addEventListener("realinr:rate-updated",event=>syncReferenceRate(event.detail));
+  if(window.RealINRCurrentRate)syncReferenceRate(window.RealINRCurrentRate);
+
   function run(){
     const amount=Number($("quantAmount").value),spot=Number($("quantSpot").value),days=Number($("quantDays").value),vol=Number($("quantVol").value)/100,drift=Number($("quantDrift").value)/100,paths=Number($("quantPaths").value),seed=Number($("quantSeed").value);
+    if(!activeReference){$("quantStatus").textContent="Waiting for the latest available reference rate from section 01.";return;}
     if(![amount,spot,days,vol,drift,paths,seed].every(Number.isFinite)||amount<=0||spot<=0||days<1||days>365||vol<0||vol>2||drift< -1||drift>1||paths<500||paths>20000||!Number.isInteger(paths)||seed<1||seed>4294967295){$("quantStatus").textContent="Check inputs: amount and spot must be positive; horizon 1–365 days; paths 500–20,000; seed 1–4,294,967,295.";return;}
     const random=rng(seed),dt=days/365,mu=drift,terminal=new Array(paths),spotValue=amount*spot,step= Math.sqrt(dt);
     for(let i=0;i<paths;i++){const z=normal(random);terminal[i]=amount*spot*Math.exp((mu-.5*vol*vol)*dt+vol*step*z);}
@@ -58,6 +71,6 @@
     reader.readAsText(file);
   }
   $("quantCalibrate").addEventListener("click",calibrateFromCsv);
-  $("quantRun").addEventListener("click",run);$("quantReset").addEventListener("click",()=>{$("quantAmount").value=1000;$("quantSpot").value=84.5;$("quantDays").value=30;$("quantVol").value=8;$("quantDrift").value=0;$("quantPaths").value=5000;$("quantSeed").value=20261211;run();});
-  run();
+  $("quantRun").addEventListener("click",run);$("quantReset").addEventListener("click",()=>{$("quantAmount").value=1000;if(activeReference)$("quantSpot").value=activeReference.rate.toFixed(6);$("quantDays").value=30;$("quantVol").value=8;$("quantDrift").value=0;$("quantPaths").value=5000;$("quantSeed").value=20261211;run();});
+  if(activeReference)run();
 })();
