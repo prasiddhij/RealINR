@@ -4,6 +4,12 @@ on:
   schedule:
     - cron: "45 3 * * *" # Daily at 09:15 IST
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/daily-pricing-tax-monitor.yml"
+      - "scripts/monitor_provider_pricing.py"
+      - "tests/test_monitor_provider_pricing.py"
 
 permissions:
   contents: write
