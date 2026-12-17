@@ -1,6 +1,6 @@
 # GST methodology and legal-source register
 
-**Status: source mapping completed; no tax opinion or transaction-specific determination is made.**
+**Status: source mapping completed; daily official-source monitoring enabled; no tax opinion or transaction-specific determination is made.**
 
 REALINR must distinguish three separate questions that must not be collapsed into one percentage:
 
@@ -31,3 +31,10 @@ These are different taxable events and may have different bases, place-of-supply
 The legacy estimator contains an indicative GST formula and a user-adjustable percentage. It is a planning assumption, not an authoritative calculation of GST due. The tiered fee workbench deliberately accepts an explicit INR tax input and does not infer GST from the invoice amount, provider fee or currency conversion.
 
 **Release rule:** no GST output may be labelled verified or tax-compliant until the underlying transaction classification, tax base, applicable rate, time-of-supply conversion rule and provider-fee tax treatment have been reviewed against the relevant law and facts by a qualified tax professional.
+
+
+## Daily GST-source monitoring
+
+REALINR checks the CBIC Tax Information Portal and GST Council website once per day for source-page changes. The automated monitor records page fingerprints and flags changes for review in [pricing-monitor/latest.json](pricing-monitor/latest.json). It does not change GST rates or tax logic merely because a webpage changes.
+
+GST rates and legal treatment are not daily market data. Changes must be grounded in the relevant notification/circular, publication date, commencement/effective date, scope and applicable supply classification. A page-layout change or a GST Council recommendation is not, by itself, an effective legal amendment. REALINR therefore keeps tax assumptions unchanged until the official notification and effective date are checked.
