@@ -53,7 +53,7 @@ def build_report(previous: dict | None = None, checked_at: str | None = None) ->
             raw = fetch(url)
             text = page_text(raw)
             digest = hashlib.sha256(raw).hexdigest()
-            changed = bool(old.get("sha256") and old["sha256"] != digest)
+            changed = bool(old.get("http_content_sha256") and old["http_content_sha256"] != digest)
             sources[key] = {
                 "kind": kind, "url": url, "status": "reachable",
                 "http_content_sha256": digest, "changed_since_previous_check": changed,
