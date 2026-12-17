@@ -23,14 +23,14 @@ const topics=[
 ];
 const $=s=>document.querySelector(s),make=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e};
 const sidebar=make("aside","topic-sidebar");sidebar.id="topicSidebar";sidebar.setAttribute("aria-label","Direct topic navigation");
-const head=make("div","topic-sidebar-head");head.append(make("strong","","EXPLORE TOPICS"),make("span","","01—19 · 02A"));sidebar.append(head);
+const head=make("div","topic-sidebar-head");head.append(make("strong","","EXPLORE TOPICS"),make("span","","01—18 · 02A"));sidebar.append(head);
 const links=make("nav","topic-links");
 topics.forEach(([n,name,id,desc])=>{const a=make("a","topic-link");a.href="#"+id;a.dataset.target=id;a.title=desc;a.append(make("b","",n),make("span","",name));links.append(a)});
 sidebar.append(links,make("div","topic-sidebar-foot","DIRECT ACCESS · REALINR"));document.body.append(sidebar);
 const mobile=make("button","theme-toggle topic-mobile-toggle","☰ TOPICS");mobile.type="button";mobile.setAttribute("aria-expanded","false");mobile.setAttribute("aria-controls","topicSidebar");
 const nav=$(".topbar");if(nav)nav.append(mobile);
 const mega=make("section","topic-mega");mega.id="topicMegaMenu";mega.hidden=true;mega.setAttribute("aria-label","All RealINR topics");
-const mh=make("div","topic-mega-head");mh.append(make("strong","","All 20 numbered sections"),make("span","","Choose a workspace to jump directly"));
+const mh=make("div","topic-mega-head");mh.append(make("strong","","All numbered sections"),make("span","","Choose a workspace to jump directly"));
 const mg=make("div","topic-mega-grid");
 topics.forEach(([n,name,id,desc])=>{const a=make("a","topic-mega-link");a.href="#"+id;a.append(make("b","",n),make("span","",name));a.title=desc;mg.append(a)});
 mega.append(mh,mg);document.body.append(mega);
