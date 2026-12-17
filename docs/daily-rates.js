@@ -1,12 +1,32 @@
 "use strict";
 (() => {
-  const url = new URL("rates/latest.json?v=publication-time-20261217-2", document.baseURI);
+  const url = new URL("rates/latest.json?v=frankfurter-fallback-20261217-4", document.baseURI);
   window.RealINRRateData = { rates: {}, date: null, retrievedAt: null, source: "Frankfurter", status: "loading" };
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 8000);
+  const timeout = setTimeout(() => controller.abort(), 10000);
+  const cleanRates = raw => {
+    const clean = {};
+    for (const [code, value] of Object.entries(raw || {})) {
+      const n = Number(value);
+      if (/^[A-Z]{3}$/.test(code) && Number.isFinite(n) && n > 0) clean[code] = n;
+    }
+    return clean;
+  };
+  const apply = (rates, date, retrievedAt = null) => {
+    if (!Object.keys(rates).length || typeof date !== "string") throw new Error("No valid Frankfurter rates");
+    window.RealINRRateData.rates = rates;
+    window.RealINRRateData.date = date;
+    window.RealINRRateData.retrievedAt = retrievedAt;
+    window.RealINRRateData.status = "loaded";
+    window.RealINRRateData.getRate = async code => ({
+      rate: rates[code] || null,
+      date
+    });
+    return window.RealINRRateData;
+  };
   window.RealINRRateData.ready = fetch(url.toString(), { cache: "no-store", signal: controller.signal })
     .then(response => {
-      if (!response.ok) throw new Error("Daily rate snapshot unavailable");
+      if (!response.ok) throw new Error("Daily snapshot unavailable");
       const type = response.headers.get("content-type") || "";
       if (!type.toLowerCase().includes("json")) throw new Error("Expected JSON snapshot");
       return response.json();
@@ -14,23 +34,29 @@
     .then(data => {
       if (data.source !== "Frankfurter" || data.base_currency !== "INR" ||
           typeof data.rate_date !== "string" || !data.rates || typeof data.rates !== "object") {
-        throw new Error("Invalid daily rate snapshot");
+        throw new Error("Invalid daily snapshot");
       }
-      const clean = {};
-      for (const [code, raw] of Object.entries(data.rates)) {
-        const value = Number(raw);
-        if (/^[A-Z]{3}$/.test(code) && Number.isFinite(value) && value > 0) clean[code] = value;
-      }
-      if (!Object.keys(clean).length) throw new Error("Daily snapshot contains no valid rates");
-      window.RealINRRateData.rates = clean;
-      window.RealINRRateData.date = data.rate_date;
-      window.RealINRRateData.retrievedAt = data.retrieved_at_utc || null;
-      window.RealINRRateData.status = "loaded";
-      window.RealINRRateData.getRate = async code => ({
-        rate: clean[code] || null,
-        date: data.rate_date
+      return apply(cleanRates(data.rates), data.rate_date, data.retrieved_at_utc || null);
+    })
+    .catch(async () => {
+      // Recover directly from Frankfurter if the published static snapshot is unavailable.
+      const response = await fetch("https://api.frankfurter.dev/v1/latest?base=INR", {
+        cache: "no-store",
+        signal: controller.signal
       });
-      return window.RealINRRateData;
+      if (!response.ok) throw new Error("Frankfurter latest-rate request failed");
+      const data = await response.json();
+      if (data.base !== "INR" || typeof data.date !== "string" || !data.rates) {
+        throw new Error("Invalid Frankfurter latest-rate response");
+      }
+      const rates = {};
+      for (const [code, raw] of Object.entries(data.rates)) {
+        const unitsPerInr = Number(raw);
+        if (/^[A-Z]{3}$/.test(code) && Number.isFinite(unitsPerInr) && unitsPerInr > 0) {
+          rates[code] = 1 / unitsPerInr;
+        }
+      }
+      return apply(rates, data.date, new Date().toISOString());
     })
     .catch(() => {
       window.RealINRRateData.status = "unavailable";
