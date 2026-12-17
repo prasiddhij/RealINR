@@ -39,7 +39,12 @@ test('theme control toggles light mode', async ({ page }) => {
 
 test('provider pricing is clearly labelled illustrative', async ({ page }) => {
   await expect(page.locator('#provider-comparison .tag')).toContainText('ILLUSTRATIVE');
-  await expect(page.locator('.calculator .note')).toContainText('illustrative placeholder');
+  await expect(page.locator('.calculator .note')).toContainText('not live provider quotes');
+  await expect(page.locator('#rows')).toContainText('Published tier schedule');
+  await expect(page.locator('#rows')).toContainText('published withdrawal range 1–4%');
+  await expect(page.locator('#rows')).toContainText('Published international commercial fee basis');
+  await expect(page.locator('th').filter({ hasText: 'EST. DEDUCTIONS' })).toBeVisible();
+  await expect(page.locator('#rows')).not.toContainText('−₹');
 });
 
 
