@@ -19,7 +19,6 @@ const topics=[
 ["16","Quantitative Research Studio","research-studio","CSV-driven forecasting, pair diagnostics, portfolio risk and order-book reconstruction"],
 ["17","Empirical Model Validation","empirical-validation","Walk-forward testing, benchmark errors and confidence intervals"],
 ["18","Evidence & Validation","evidence-centre","Research evidence, provider source audit and model governance"],
-["19","Payout Validation","payout-benchmark","Compare estimates with anonymised actual payout records"]
 ];
 const $=s=>document.querySelector(s),make=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e};
 const sidebar=make("aside","topic-sidebar");sidebar.id="topicSidebar";sidebar.setAttribute("aria-label","Direct topic navigation");
