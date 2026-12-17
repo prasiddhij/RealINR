@@ -17,6 +17,8 @@ from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "docs" / "pricing-monitor" / "latest.json"
+HISTORY = ROOT / "docs" / "pricing-monitor" / "history.json"
+HISTORY_LIMIT = 90
 SOURCES = {
     "wise_india_receive": ("provider", "https://wise.com/in/pricing/receive"),
     "wise_india_business": ("provider", "https://wise.com/in/pricing/business/"),
@@ -58,6 +60,7 @@ def build_report(previous: dict | None = None, checked_at: str | None = None) ->
                 "kind": kind, "url": url, "status": "reachable",
                 "http_content_sha256": digest, "changed_since_previous_check": changed,
                 "checked_at_utc": checked_at,
+                "last_successful_check_utc": checked_at,
                 "change_action": "review_required" if changed else "no_change_detected",
                 "page_excerpt": text[:500],
             }
@@ -65,6 +68,8 @@ def build_report(previous: dict | None = None, checked_at: str | None = None) ->
             sources[key] = {
                 "kind": kind, "url": url, "status": "unavailable",
                 "checked_at_utc": checked_at,
+                "last_successful_check_utc": old.get("last_successful_check_utc"),
+                "http_content_sha256": old.get("http_content_sha256"),
                 "error": f"{type(exc).__name__}: {exc}",
                 "change_action": "retry_required",
             }
@@ -98,6 +103,28 @@ def main() -> None:
     report = build_report(previous)
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    history = []
+    if HISTORY.exists():
+        try:
+            history = json.loads(HISTORY.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            history = []
+    history.insert(0, {
+        "checked_at_utc": report["checked_at_utc"],
+        "summary": report["summary"],
+        "sources": {
+            key: {
+                "status": value["status"],
+                "checked_at_utc": value["checked_at_utc"],
+                "last_successful_check_utc": value.get("last_successful_check_utc"),
+                "changed_since_previous_check": value.get("changed_since_previous_check", False),
+                "change_action": value["change_action"],
+                "url": value["url"],
+            }
+            for key, value in report["sources"].items()
+        },
+    })
+    HISTORY.write_text(json.dumps(history[:HISTORY_LIMIT], indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps(report["summary"], indent=2))
 
 
