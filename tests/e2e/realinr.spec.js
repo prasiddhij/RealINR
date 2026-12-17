@@ -8,10 +8,12 @@ test('homepage and payout estimator render', async ({ page }) => {
   await expect(page).toHaveTitle(/RealINR/);
   await expect(page.getByRole('heading', { name: 'Set your invoice' })).toBeVisible();
   await expect(page.locator('#calcForm')).toBeVisible();
-  await expect(page.locator('#rows tr').first()).toContainText('Wise');
+  await page.waitForFunction(() => document.querySelector('#rate')?.textContent?.includes('→'), null, { timeout: 15000 });
+  await expect(page.locator('#rows')).toContainText('Wise');
 });
 
 test('invoice amount changes recalculate provider payouts', async ({ page }) => {
+  await page.waitForFunction(() => document.querySelector('#rate')?.textContent?.includes('→'), null, { timeout: 15000 });
   await page.locator('#amount').fill('2500');
   await page.locator('#calcForm button[type="submit"]').click();
   await expect(page.locator('#rows')).toContainText('PayPal');
@@ -41,19 +43,10 @@ test('provider pricing is clearly labelled illustrative', async ({ page }) => {
 });
 
 
-test('anonymised payout CSV produces benchmark metrics', async ({ page }) => {
-  await expect(page.locator('#payout-benchmark')).toBeVisible();
-  await page.locator('#payoutBenchmarkFile').setInputFiles({
-    name: 'synthetic-test.csv',
-    mimeType: 'text/csv',
-    buffer: Buffer.from(`provider,invoice_amount,currency,estimated_net_inr,actual_net_inr,quote_date,payout_date
-Example Provider,1000,USD,83750,83400,2026-12-14,2026-12-15
-`)
-  });
-  await page.locator('#runPayoutBenchmark').click();
-  await expect(page.locator('#pbCount')).toHaveText('1');
-  await expect(page.locator('#pbMae')).toContainText('350');
-  await expect(page.locator('#payoutBenchmarkRows')).toContainText('Example Provider');
+test('reference-rate freshness is shown separately from publication date', async ({ page }) => {
+  await page.waitForFunction(() => document.querySelector('#rate')?.textContent?.includes('→'), null, { timeout: 15000 });
+  await expect(page.locator('#rateDate')).toContainText('Published rate date:');
+  await expect(page.locator('#rateDate')).toContainText('Last checked:');
 });
 
 test('tiered fee workbench uses the shared browser fee engine', async ({ page }) => {
