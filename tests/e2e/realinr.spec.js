@@ -17,6 +17,7 @@ test('invoice amount changes recalculate provider payouts', async ({ page }) => 
   await page.locator('#amount').fill('2500');
   await page.locator('#calcForm button[type="submit"]').click();
   await expect(page.locator('#rows')).toContainText('PayPal');
+  await expect(page.locator('#rows')).toContainText('Not ranked');
   await expect(page.locator('#bestPayout')).not.toHaveText('—');
 });
 
@@ -75,4 +76,13 @@ test('tiered fee workbench rejects malformed schedules', async ({ page }) => {
   await page.locator('#tieredRules').fill('{not-json');
   await page.locator('#runTieredScenario').click();
   await expect(page.locator('#tieredOutput')).toContainText('Unable to calculate');
+});
+
+
+test('quote-dependent Wise and SWIFT rows are not ranked as verified offers', async ({ page }) => {
+  await page.waitForFunction(() => document.querySelector('#rate')?.textContent?.includes('→'), null, { timeout: 15000 });
+  const rows = page.locator('#rows tr');
+  await expect(rows.filter({ hasText: 'Wise' })).toContainText('Not ranked');
+  await expect(rows.filter({ hasText: 'Indian Bank (SWIFT)' })).toContainText('Not ranked');
+  await expect(page.locator('th').filter({ hasText: 'PROVIDER GST / TAX EST.' })).toBeVisible();
 });
