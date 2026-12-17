@@ -381,3 +381,10 @@ Created by **Prasiddhi B**.
 
 
 
+
+
+## Live precision-engine integration
+
+The GitHub Pages provider comparison now uses the shared fixed-point JavaScript engine in `docs/tiered-fee-engine.js`, rather than performing its main payout decomposition with ordinary floating-point arithmetic. Provider assumptions are passed as explicit fee rules; the existing indicative GST scenario is calculated separately and passed to the engine as an explicit INR amount. Outputs use paise rounding and retain separate invoice-currency and INR fee components.
+
+See [Live payout engine integration](docs/LIVE_ENGINE_INTEGRATION.md) for the calculation sequence, precision policy, tests and limitations. This integration improves arithmetic consistency; it does not verify provider tariffs, establish tax treatment or validate executable settlement rates. Provider assumptions remain illustrative until route- and account-specific evidence is independently reconciled.
