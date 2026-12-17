@@ -19,7 +19,9 @@ This roadmap extends existing modules rather than duplicating them. It is a plan
 - [x] Add a Decimal-based calculation primitive with explicit fee and tax inputs.
 - [x] Return an auditable calculation decomposition.
 - [x] Add boundary and invalid-input tests.
-- [ ] Independently review currency precision and rounding requirements before integrating into live provider comparisons.
+- [x] Route the live GitHub Pages provider comparison through the shared fixed-point engine with explicit tax input.
+- [x] Add browser-engine coverage for all five illustrative provider assumption shapes.
+- [ ] Independently review currency precision and rounding requirements with a qualified reviewer.
 - [ ] Add reconciliation fixtures for representative, documented scenarios.
 
 ### B. Quantitative research
@@ -42,7 +44,8 @@ This roadmap extends existing modules rather than duplicating them. It is a plan
 - [x] Preserve unit, empirical-validation, frontend syntax and monitoring workflows.
 - [ ] Add dependency vulnerability scanning.
 - [ ] Add browser end-to-end tests for core user journeys.
-- [ ] Publish benchmark methodology and measured results, not aspirational performance claims.
+- [x] Publish the live payout-engine integration sequence and its validation boundaries.
+- [ ] Publish additional benchmark methodology and measured results only after reproducible evaluation.
 - [ ] Verify deployment workflow runs and deployed smoke checks after each release.
 
 ### E. Product and documentation
