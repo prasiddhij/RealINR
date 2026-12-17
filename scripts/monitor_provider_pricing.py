@@ -38,9 +38,9 @@ def fetch(url: str) -> bytes:
 
 def page_text(raw: bytes) -> str:
     decoded = raw.decode("utf-8", errors="replace")
-    decoded = re.sub(r"(?is)<(script|style).*?>.*?</\\1>", " ", decoded)
+    decoded = re.sub(r"(?is)<(?:script|style)[^>]*>.*?</(?:script|style)>", " ", decoded)
     decoded = re.sub(r"(?s)<[^>]+>", " ", decoded)
-    return re.sub(r"\\s+", " ", unescape(decoded)).strip()
+    return re.sub(r"\s+", " ", unescape(decoded)).strip()
 
 
 def build_report(previous: dict | None = None, checked_at: str | None = None) -> dict:
@@ -97,7 +97,7 @@ def main() -> None:
             previous = None
     report = build_report(previous)
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+    OUTPUT.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps(report["summary"], indent=2))
     if report["summary"]["sources_unavailable"]:
         raise SystemExit(1)
