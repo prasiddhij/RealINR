@@ -21,8 +21,7 @@
     "execution-lab",
     "research-studio",
     "empirical-validation",
-    "evidence-centre",
-    "payout-benchmark"
+    "evidence-centre"
   ];
 
   const stack = document.createElement("div");
@@ -48,8 +47,6 @@
 
   const evidenceLabel = document.querySelector("#evidence-centre .section-heading small");
   if (evidenceLabel) evidenceLabel.textContent = "18 / EVIDENCE & VALIDATION";
-  const payoutLabel = document.querySelector("#payout-benchmark .section-heading small");
-  if (payoutLabel) payoutLabel.textContent = "19 / PAYOUT VALIDATION";
 
   // Remove the now-empty legacy layout wrappers.
   main.querySelectorAll(".dashboard-grid, .feature-grid").forEach(wrapper => {
