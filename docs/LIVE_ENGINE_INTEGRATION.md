@@ -30,7 +30,7 @@ This makes the main comparison use the same arithmetic implementation as the tie
 Run:
 
 ```bash
-npm test
+node --test tests/tiered-fee-engine.test.cjs
 ```
 
 The Node test suite includes fee-rule validation, tier boundary checks, Python/JavaScript fixture parity and coverage of the five illustrative provider assumption shapes.
