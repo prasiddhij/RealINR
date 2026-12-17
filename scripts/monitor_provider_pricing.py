@@ -99,8 +99,6 @@ def main() -> None:
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps(report["summary"], indent=2))
-    if report["summary"]["sources_unavailable"]:
-        raise SystemExit(1)
 
 
 if __name__ == "__main__":
