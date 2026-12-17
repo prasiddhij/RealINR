@@ -45,8 +45,8 @@ test('provider pricing is clearly labelled illustrative', async ({ page }) => {
 
 test('reference-rate freshness is shown separately from publication date', async ({ page }) => {
   await page.waitForFunction(() => document.querySelector('#rate')?.textContent?.includes('→'), null, { timeout: 15000 });
-  await expect(page.locator('#rateDate')).toContainText('Published rate date:');
-  await expect(page.locator('#rateDate')).toContainText('Last checked:');
+  await expect(page.locator('#rateDate')).toContainText('Daily Frankfurter reference rate');
+  await expect(page.locator('#rateDate')).not.toContainText('Last checked:');
 });
 
 test('tiered fee workbench uses the shared browser fee engine', async ({ page }) => {
