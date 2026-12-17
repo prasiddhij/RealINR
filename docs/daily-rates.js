@@ -1,6 +1,6 @@
 "use strict";
 (() => {
-  const url = new URL("rates/latest.json?v=20261214-2", document.baseURI);
+  const url = new URL("rates/latest.json?v=publication-time-20261217-2", document.baseURI);
   window.RealINRRateData = { rates: {}, date: null, retrievedAt: null, source: "Frankfurter", status: "loading" };
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 8000);
