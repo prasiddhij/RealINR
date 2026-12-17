@@ -72,6 +72,15 @@ def main() -> None:
         payload = json.loads(response.read().decode("utf-8"))
     retrieved = datetime.now(timezone.utc).isoformat()
     snapshot = build_snapshot(payload, retrieved)
+    if OUTPUT.exists():
+        try:
+            previous = json.loads(OUTPUT.read_text(encoding="utf-8"))
+            previous_date = previous.get("rate_date")
+            if isinstance(previous_date, str) and previous_date > snapshot["rate_date"]:
+                print("Keeping newer stored rate date {}; source returned {}".format(previous_date, snapshot["rate_date"]))
+                return
+        except (OSError, json.JSONDecodeError):
+            pass
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     temporary = OUTPUT.with_suffix(".json.tmp")
     temporary.write_text(json.dumps(snapshot, indent=2) + "\n", encoding="utf-8")
