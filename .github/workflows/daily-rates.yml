@@ -8,7 +8,6 @@ on:
   push:
     branches: [main]
     paths:
-      - "scripts/update_daily_rates.py"
       - ".github/workflows/daily-rates.yml"
 
 permissions:
@@ -46,7 +45,7 @@ jobs:
             echo "The published reference-rate snapshot is already current."
           else
             git commit -m "Refresh daily FX reference rates"
-            git pull --rebase origin main
+            git pull --rebase -X ours origin main
             git push
           fi
       - name: Upload updated Pages site
