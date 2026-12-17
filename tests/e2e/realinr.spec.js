@@ -42,7 +42,7 @@ test('provider pricing is clearly labelled illustrative', async ({ page }) => {
   await expect(page.locator('#provider-comparison .tag')).toContainText('ILLUSTRATIVE');
   await expect(page.locator('.calculator .note')).toContainText('not executable quotes');
   await expect(page.locator('#rows')).toContainText('Published USD tiers');
-  await expect(page.locator('#rows')).toContainText('published withdrawal range 1–4%');
+  await expect(page.locator('#rows')).toContainText('published range 1–4%');
   await expect(page.locator('#rows')).toContainText('Published 4.40% international receipt fee');
   await expect(page.locator('th').filter({ hasText: 'PROVIDER GST / TAX EST.' })).toBeVisible();
   await expect(page.locator('#rows')).not.toContainText('−₹');
