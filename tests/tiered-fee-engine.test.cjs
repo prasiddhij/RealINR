@@ -63,3 +63,38 @@ test("rejects malformed tier schedules and floors negative net at zero", () => {
     invoice_currency: "USD", tax_inr: "999999"
   }).net_inr, "0.00");
 });
+
+test("live provider assumptions use the fixed-point engine with explicit tax", () => {
+  const providers = [
+    { name: "Wise", markup: "0.006", flat: "4.14", inr: "0" },
+    { name: "Skydo", markup: "0", flat: "19", inr: "0" },
+    { name: "Payoneer", markup: "0.02", flat: "0", inr: "0" },
+    { name: "PayPal", markup: "0.04", flat: "0.30", inr: "0" },
+    { name: "Indian Bank (SWIFT)", markup: "0.02", flat: "15", inr: "500" }
+  ];
+  for (const provider of providers) {
+    const options = {
+      invoice_currency: "USD",
+      fx_markup: provider.markup,
+      fee_rules: [
+        { name: "Illustrative fixed fee", kind: "fixed", currency: "USD", value: provider.flat },
+        { name: "Illustrative INR deduction", kind: "fixed", currency: "INR", value: provider.inr }
+      ]
+    };
+    const preTax = calculateTieredPayout("1000.00", "85.00", options);
+    const gross = Number(preTax.gross_inr);
+    const illustrativeTax = (gross <= 100000
+      ? Math.max(250, gross * 0.01)
+      : gross <= 1000000
+        ? 1000 + (gross - 100000) * 0.005
+        : Math.min(60000, 5500 + (gross - 1000000) * 0.001)) * 0.18;
+    const result = calculateTieredPayout("1000.00", "85.00", {
+      ...options,
+      tax_inr: illustrativeTax.toFixed(2)
+    });
+    assert.equal(result.evidence_status, "user_supplied_assumptions");
+    assert.equal(Number(result.net_inr) >= 0, true);
+    assert.equal(Number(result.total_cost_inr) >= 0, true);
+    assert.equal(Number(result.explicit_tax_inr), Number(illustrativeTax.toFixed(2)));
+  }
+});
