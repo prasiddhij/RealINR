@@ -19,10 +19,11 @@ const topics=[
 ["16","Quantitative Research Studio","research-studio","CSV-driven forecasting, pair diagnostics, portfolio risk and order-book reconstruction"],
 ["17","Empirical Model Validation","empirical-validation","Walk-forward testing, benchmark errors and confidence intervals"],
 ["18","Evidence & Validation","evidence-centre","Research evidence, provider source audit and model governance"],
+["19","Provider Data Governance","provider-monitor","Provider source freshness, monitoring history and audit status"],
 ];
 const $=s=>document.querySelector(s),make=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e};
 const sidebar=make("aside","topic-sidebar");sidebar.id="topicSidebar";sidebar.setAttribute("aria-label","Direct topic navigation");
-const head=make("div","topic-sidebar-head");head.append(make("strong","","EXPLORE TOPICS"),make("span","","01—18 · 02A"));sidebar.append(head);
+const head=make("div","topic-sidebar-head");head.append(make("strong","","EXPLORE TOPICS"),make("span","","01—19 · 02A"));sidebar.append(head);
 const links=make("nav","topic-links");
 topics.forEach(([n,name,id,desc])=>{const a=make("a","topic-link");a.href="#"+id;a.dataset.target=id;a.title=desc;a.append(make("b","",n),make("span","",name));links.append(a)});
 sidebar.append(links,make("div","topic-sidebar-foot","DIRECT ACCESS · REALINR"));document.body.append(sidebar);
