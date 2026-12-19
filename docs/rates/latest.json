@@ -4,7 +4,7 @@
   "base_currency": "INR",
   "quote_convention": "INR per one unit of foreign currency",
   "rate_date": "2026-12-18",
-  "retrieved_at_utc": "2026-12-18T22:59:09.080351+00:00",
+  "retrieved_at_utc": "2026-12-19T20:17:21.931829+00:00",
   "rates": {
     "AUD": 59.71218725741924,
     "BRL": 16.26439398867998,
