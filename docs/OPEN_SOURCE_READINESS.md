@@ -9,7 +9,7 @@ This checklist tracks maintainability and contributor experience. It is not a cl
 - [x] Pull request template.
 - [x] Structured bug and feature issue forms.
 - [x] Private security-reporting route linked from issue creation.
-- [ ] Select and add an explicit open-source licence.
+- [x] Select and add the MIT License (`LICENSE`).
 - [ ] Identify at least one independent maintainer/reviewer.
 - [ ] Publish a first tagged release with a complete validation record.
 
