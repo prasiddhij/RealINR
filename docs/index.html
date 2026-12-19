@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'none'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://www.google-analytics.com; connect-src 'self' https://api.frankfurter.dev https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net;">
+
 <meta name="description" content="The freelancer’s exchange desk: estimate cross-border payouts, analyse currency movements and plan international invoices with RealINR.">
 <title>RealINR — The Freelancer’s Exchange Desk</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -99,6 +101,20 @@
 <a class="capability-card" href="INDEPENDENT_FEE_SOURCE_AUDIT.md"><span class="capability-index">OFFICIAL SOURCE REVIEW</span><strong>Provider fee source audit ↗</strong><small>Official pricing-page observations and the gaps between published terms and current model defaults.</small></a>
 <a class="capability-card" href="PROVIDER_FEE_REGISTER.md"><span class="capability-index">MODEL GOVERNANCE</span><strong>Provider fee register ↗</strong><small>Current calculator inputs remain illustrative and unverified until route-specific evidence is reconciled.</small></a>
 </div>
+</section>
+
+<section class="panel feature-section" id="privacy-data-handling" aria-labelledby="privacy-data-title">
+<div class="section-heading"><div><small>PRIVACY & DATA HANDLING</small><h2 id="privacy-data-title">What stays in this browser</h2></div><span class="tag">LOCAL STORAGE</span></div>
+<p class="muted">REALINR does not send your saved invoice records, client names, invoice references, invoice descriptions, fee assumptions or uploaded CSV contents to a REALINR application server. These items are processed in your browser.</p>
+<ul>
+<li><strong>Stored locally:</strong> invoice tracker entries, saved calculation snapshots, editable provider fee assumptions, tax/GST scenario settings and the selected display theme. They use this browser’s local storage and remain on this device/browser profile.</li>
+<li><strong>CSV uploads:</strong> payout reconciliation and FX calibration files are read and processed in the browser. They are not uploaded by these tools.</li>
+<li><strong>Invoice previews and exports:</strong> invoice drafts open in a browser preview; downloads are created locally when you choose to export them.</li>
+<li><strong>Not sent as analytics:</strong> client names, invoice references, descriptions, invoice amounts, saved records, fee assumptions and CSV row contents are excluded from REALINR’s GA4 event parameters.</li>
+<li><strong>External requests:</strong> exchange-rate requests go to Frankfurter. Google Analytics receives limited interaction events and selected currency/rate-source metadata. This is not a promise that the browser makes no network requests.</li>
+<li><strong>Shareable scenario links:</strong> if you use “Copy shareable scenario link”, the invoice-list text and selected scenario values are placed in the URL. Anyone receiving that link may see them. Do not put confidential information in a shareable scenario.</li>
+</ul>
+<p class="note">Local browser data can be cleared by clearing this site’s browser storage. It may be lost when browser data is cleared or when you use another device/profile. Avoid entering bank credentials, account identifiers or unredacted statements.</p>
 </section>
 
 <section class="panel disclaimer"><b>i</b><div><strong>Important: estimates, not quotes or tax advice.</strong><p>Frankfurter provides reference exchange rates. Provider fees and markups in this prototype are illustrative assumptions, not verified current offers. No provider-specific live tariff verification is claimed; source and review metadata are tracked in the provider fee register. The GST calculation is an indicative software model and does not determine the tax treatment of a transaction. Confirm current provider pricing and applicable tax treatment independently before relying on any estimate. Avoid entering sensitive personal or payment information.</p></div></section>
