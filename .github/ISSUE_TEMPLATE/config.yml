@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability reporting
+    url: https://github.com/prasiddhij/RealINR/security/advisories/new
+    about: Report a security issue privately. Do not publish exploitable details in a public issue.
+  - name: Contribution guide
+    url: https://github.com/prasiddhij/RealINR/blob/main/CONTRIBUTING.md
+    about: Read setup, testing and contribution requirements before opening a pull request.
