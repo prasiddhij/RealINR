@@ -2,7 +2,7 @@ name: RealINR automated tests
 
 on:
   push:
-    branches: [main]
+    branches: [main, gsoc-readiness]
     paths:
       - "src/**"
       - "data/**"
