@@ -35,6 +35,7 @@
   function calibrateFromCsv(){
     const file=$("quantHistoryFile").files[0],status=$("quantCalibrationStatus");
     if(!file){status.textContent="Choose a CSV file first.";return;}
+    if(file.size>2*1024*1024){status.textContent="CSV exceeds the 2 MB upload limit.";return;}
     const reader=new FileReader();
     reader.onload=()=>{
       try{
