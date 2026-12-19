@@ -5,7 +5,7 @@
   panel.className = "panel feature-section research-studio";
   panel.id = "research-studio";
   panel.innerHTML = `
-  <div class="section-heading"><div><small>16 / QUANTITATIVE RESEARCH STUDIO</small><h2>Research, test, interrogate</h2></div><span class="tag">DATA-DRIVEN WORKBENCH</span></div>
+  <div class="section-heading"><div><small>18 / QUANTITATIVE RESEARCH STUDIO</small><h2>Research, test, interrogate</h2></div><span class="tag">DATA-DRIVEN WORKBENCH</span></div>
   <p class="research-lead">Import your own historical observations to run reproducible, transparent analyses. No market feed or synthetic prices are silently substituted for missing data.</p>
   <div class="research-upload-grid">
     <label class="research-upload">PRICE HISTORY CSV<input id="researchPrices" type="file" accept=".csv,text/csv"><small>Required columns: date, asset, close. Optional: volume. One row per asset per date.</small></label>

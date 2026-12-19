@@ -2,28 +2,29 @@
 const topics=[
 ["01","Payout Estimator","calculator","Invoice amount and reference exchange rate"],
 ["02","Provider Comparison","provider-comparison","Compare estimated net payouts and costs"],
-["02A","Tiered Fee Workbench","tiered-fee-workbench","Model fixed, percentage and tiered fee rules"],
-["03","Quick Insight","quick-insight","Best modelled method and currency watchlist"],
-["04","Exchange-rate Analytics","analytics","Historical currency rates and movement"],
-["05","Reverse Calculator","reverse-calculator","Work backwards from an INR receipt target"],
-["06","Custom Scenario","custom-scenario","Model provider fees and markups"],
-["07","Batch Conversion","batch-conversion","Convert multiple invoices together"],
-["08","Invoice Workspace","invoice-workspace","Prepare a print-ready invoice draft"],
-["09","Saved Calculations","saved-calculations","Review locally saved comparisons"],
-["10","Fee Configuration","fee-configuration","Adjust illustrative provider assumptions"],
-["11","Monthly Income Projection","income-projection","Project monthly and annual receipts"],
-["12","Receipt Goal","receipt-goal","Estimate invoices needed for a target"],
-["13","Invoice Tracker","invoice-tracker","Track due dates and payment status"],
-["14","FX Risk Laboratory","quant-lab","Monte Carlo currency-risk simulation and tail-risk metrics"],
-["15","Execution Quality Laboratory","execution-lab","Transaction-cost decomposition and order-size sensitivity"],
-["16","Quantitative Research Studio","research-studio","CSV-driven forecasting, pair diagnostics, portfolio risk and order-book reconstruction"],
-["17","Empirical Model Validation","empirical-validation","Walk-forward testing, benchmark errors and confidence intervals"],
-["18","Evidence & Validation","evidence-centre","Research evidence, provider source audit and model governance"],
-["19","Provider Data Governance","provider-monitor","Provider source freshness, monitoring history and audit status"],
+["03","Tiered Fee Workbench","tiered-fee-workbench","Model fixed, percentage and tiered fee rules"],
+["04","Quick Insight","quick-insight","Best modelled method and currency watchlist"],
+["05","Exchange-rate Analytics","analytics","Historical currency rates and movement"],
+["06","Reverse Calculator","reverse-calculator","Work backwards from an INR receipt target"],
+["07","Custom Scenario","custom-scenario","Model provider fees and markups"],
+["08","Monthly Invoice Portfolio","batch-conversion","Convert multiple invoices and calculate the monthly INR total"],
+["09","Fee Impact","fee-impact","Break down markup, flat fees and GST for a $1,000 invoice"],
+["10","Invoice Workspace","invoice-workspace","Prepare a print-ready invoice draft"],
+["11","Saved Calculations","saved-calculations","Review locally saved comparisons"],
+["12","Fee Configuration","fee-configuration","Adjust illustrative provider assumptions"],
+["13","Monthly Income Projection","income-projection","Project monthly and annual receipts"],
+["14","Receipt Goal","receipt-goal","Estimate invoices needed for a target"],
+["15","Invoice Tracker","invoice-tracker","Track due dates and payment status"],
+["16","FX Risk Laboratory","quant-lab","Monte Carlo currency-risk simulation and tail-risk metrics"],
+["17","Execution Quality Laboratory","execution-lab","Transaction-cost decomposition and order-size sensitivity"],
+["18","Quantitative Research Studio","research-studio","CSV-driven forecasting, pair diagnostics, portfolio risk and order-book reconstruction"],
+["19","Empirical Model Validation","empirical-validation","Walk-forward testing, benchmark errors and confidence intervals"],
+["20","Evidence & Validation","evidence-centre","Research evidence, provider source audit and model governance"],
+["21","Provider Data Governance","provider-monitor","Provider source freshness, monitoring history and audit status"]
 ];
 const $=s=>document.querySelector(s),make=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e};
 const sidebar=make("aside","topic-sidebar");sidebar.id="topicSidebar";sidebar.setAttribute("aria-label","Direct topic navigation");
-const head=make("div","topic-sidebar-head");head.append(make("strong","","EXPLORE TOPICS"),make("span","","01—19 · 02A"));sidebar.append(head);
+const head=make("div","topic-sidebar-head");head.append(make("strong","","EXPLORE TOPICS"),make("span","","01—21"));sidebar.append(head);
 const links=make("nav","topic-links");
 topics.forEach(([n,name,id,desc])=>{const a=make("a","topic-link");a.href="#"+id;a.dataset.target=id;a.title=desc;a.append(make("b","",n),make("span","",name));links.append(a)});
 sidebar.append(links,make("div","topic-sidebar-foot","DIRECT ACCESS · REALINR"));document.body.append(sidebar);
