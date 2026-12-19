@@ -401,3 +401,12 @@ See [Live payout engine integration](docs/LIVE_ENGINE_INTEGRATION.md) for the ca
 ## Evidence-led data architecture
 
 The [evidence-led data architecture](docs/EVIDENCE_LED_DATA_ARCHITECTURE.md) sets release gates for official corridor-specific provider evidence, anonymised payout reconciliation, controlled APIs, persistence and multi-currency/regime validation. The payout benchmark now stratifies results by exact corridor, currency, payment rail, account tier and transaction class. No actual payout observations are included, and legacy provider defaults remain unverified until suitable evidence is reviewed.
+
+
+## Engineering consolidation and community development
+
+The project now documents a staged [architecture consolidation plan](docs/ARCHITECTURE_CONSOLIDATION.md) with canonical ownership for browser/Python calculation engines, evidence data, reference rates and research workflows. The plan explicitly separates simulated FX scenarios, empirical rate evaluation and realised payout reconciliation; migration work remains gated by parity tests.
+
+The anonymised [payout benchmark](docs/PAYOUT_STATEMENT_BENCHMARK.md) preserves each input observation in its report, records invoice and estimated/actual values, reports date coverage and exact-route metrics, and marks whether a group reaches the ten-observation preliminary reporting threshold. This threshold is not proof of statistical reliability. No actual payout observations are bundled with the repository.
+
+The [community contribution roadmap](docs/COMMUNITY_CONTRIBUTION_ROADMAP.md) defines starter tracks, acceptance criteria and a transparent maintainer pathway. Independent maintainership remains an outstanding community milestone.
