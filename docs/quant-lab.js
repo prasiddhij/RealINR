@@ -38,15 +38,21 @@
     const reader=new FileReader();
     reader.onload=()=>{
       try{
+        if(file.size>2*1024*1024)throw new Error("CSV exceeds the 2 MB upload limit.");
         const lines=String(reader.result).trim().split(/\r?\n/);
         if(lines.length<32)throw new Error("At least 31 dated observations are required.");
+        if(lines.length>5002)throw new Error("CSV exceeds the 5,000-row limit.");
         const headers=lines[0].split(",").map(x=>x.trim().toLowerCase());
+        if(new Set(headers).size!==headers.length)throw new Error("Duplicate CSV column names are not allowed.");
         const di=headers.indexOf("date"),ri=headers.indexOf("rate");
         if(di<0||ri<0)throw new Error("CSV headers must include date,rate.");
-        const seen=new Set(),rows=lines.slice(1).filter(Boolean).map(line=>{
-          const cells=line.split(","),date=cells[di]?.trim(),rate=Number(cells[ri]);
-          if(!date||!Number.isFinite(Date.parse(date))||!Number.isFinite(rate)||rate<=0)throw new Error("Every row needs a valid date and positive numeric rate.");
-          if(seen.has(date))throw new Error("Duplicate dates are not allowed.");
+        const seen=new Set(),rows=lines.slice(1).filter(Boolean).map((line,index)=>{
+          const cells=line.split(",");
+          if(cells.length!==headers.length)throw new Error("Row "+(index+2)+" has the wrong number of columns.");
+          const date=cells[di]?.trim(),rate=Number(cells[ri]);
+          const parsed=new Date(date+"T00:00:00Z");
+          if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(parsed.getTime())||parsed.toISOString().slice(0,10)!==date||!Number.isFinite(rate)||rate<=0)throw new Error("Row "+(index+2)+" needs a real YYYY-MM-DD date and positive numeric rate.");
+          if(seen.has(date))throw new Error("Duplicate date "+date+" is not allowed.");
           seen.add(date);return{date,rate};
         }).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date));
         if(rows.length<31)throw new Error("At least 31 valid observations are required.");
