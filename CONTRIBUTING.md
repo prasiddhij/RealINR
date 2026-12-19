@@ -12,9 +12,8 @@ Thank you for considering a contribution. REALINR is an evolving financial-data 
 ## Development setup
 
 Requirements:
-- Python 3.12 or newer
 - Node.js 22 for browser tests
-- uv for the Cloudflare Worker development environment
+- Python 3.12 or newer for repository validation scripts
 
 Clone the repository:
 
@@ -23,7 +22,7 @@ git clone https://github.com/prasiddhij/RealINR.git
 cd RealINR
 ```
 
-Run the Python test suite:
+Run repository validation:
 
 ```bash
 python -m unittest discover -s tests -v
