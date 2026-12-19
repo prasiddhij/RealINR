@@ -7,7 +7,7 @@
   panel.className = "panel feature-section execution-lab";
   panel.id = "execution-lab";
   panel.innerHTML = `
-    <div class="section-heading"><div><small>15 / MARKET MICROSTRUCTURE</small><h2>Execution quality laboratory</h2></div><span class="tag">TRANSACTION COST ANALYSIS</span></div>
+    <div class="section-heading"><div><small>17 / EXECUTION QUALITY LABORATORY</small><h2>Execution quality laboratory</h2></div><span class="tag">TRANSACTION COST ANALYSIS</span></div>
     <p class="execution-intro">Model the difference between a mid-market benchmark and an illustrative execution price. Decompose spread, size-dependent market impact, latency allowance and fixed fees, then inspect how estimated shortfall changes with order size.</p>
     <div class="execution-controls">
       <label>ORDER SIZE · FOREIGN CURRENCY<input id="execAmount" type="number" min=".01" step=".01" value="10000"></label>
