@@ -1,6 +1,13 @@
 name: REALINR multi-pair FX validation
 
 on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "scripts/fx_multi_pair_validation.py"
+      - "scripts/fx_empirical_validation.py"
+      - "tests/test_fx_multi_pair_validation.py"
+      - ".github/workflows/multi-pair-fx-validation.yml"
   push:
     branches: [main]
     paths:
