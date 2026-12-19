@@ -1,0 +1,39 @@
+name: Feature request
+description: Propose a focused improvement to REALINR
+title: "[Feature]: "
+labels: ["enhancement", "needs-triage"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or user need
+      description: What is difficult or currently unsupported?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the smallest useful implementation.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: textarea
+    id: impact
+    attributes:
+      label: Expected impact and acceptance criteria
+      description: Explain how success could be tested or measured.
+    validations:
+      required: true
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Project principles
+      options:
+        - label: This proposal preserves clear distinctions between reference data, verified provider evidence and user-supplied assumptions.
+          required: true
+        - label: This proposal does not require sharing private financial information.
+          required: true
