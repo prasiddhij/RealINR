@@ -30,3 +30,9 @@ REALINR checks the official provider pages and GST source portals every day. See
 
 A page change triggers a review flag. It does not automatically rewrite a calculator assumption: arbitrary webpage changes can be navigation, marketing or layout changes rather than a tariff amendment. Only a validated, dated, currency- and route-matched pricing change should alter the model.
 
+
+## Verification and reconciliation gate
+
+A source monitor reachability result is not an independent pricing verification. The live site now includes a local-only CSV reconciliation workspace and a standardised intake template for redacted actual payout observations. The workspace computes expected-versus-actual net payout variance from supplied records; it does not authenticate source documents, identify reviewers or promote tariff statuses automatically.
+
+**Current data status (2026-12-19):** no real, anonymised payout observations have been supplied to this repository, and no account-specific provider tariff has been independently verified. The sample observation must not be treated as evidence. Until real redacted records and a second-person review are available, all relevant assumptions remain illustrative or public-tariff-reviewed only. See [provider evidence and payout reconciliation protocol](PROVIDER_EVIDENCE_RECONCILIATION.md).
