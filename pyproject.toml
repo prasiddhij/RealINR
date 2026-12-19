@@ -7,3 +7,6 @@ dependencies = ["flask"]
 
 [dependency-groups]
 dev = ["workers-py", "workers-runtime-sdk"]
+
+[tool.vercel]
+entrypoint = "src.worker:app"
