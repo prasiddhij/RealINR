@@ -1,0 +1,45 @@
+name: Bug report
+description: Report a reproducible defect in REALINR.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "Do not include credentials, OTPs, account numbers or unredacted financial documents."
+  - type: input
+    id: area
+    attributes:
+      label: Affected area
+      description: Page, module, API or workflow.
+      placeholder: Provider comparison
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. ...\n2. ..."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: Browser, OS, Python/Node version, commit SHA
+  - type: textarea
+    id: logs
+    attributes:
+      label: Sanitised logs or screenshots
+      description: Remove personal, financial and secret information before attaching.
