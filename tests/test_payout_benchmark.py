@@ -33,11 +33,11 @@ class PayoutBenchmarkTests(unittest.TestCase):
 
     def test_calculates_metrics_and_preserves_observation_values(self):
         result = benchmark(self.write_csv(sorted(REQUIRED), [self.row()]))
-        self.assertEqual(result["observations"], 1)
+        self.assertEqual(result["observation_count"], 1)
         self.assertEqual(result["mae_inr"], 200.0)
         self.assertEqual(result["mean_signed_error_inr"], 200.0)
         self.assertFalse(result["preliminary_pattern_threshold_met"])
-        self.assertEqual(result["observations"][0]["invoice_amount"], 1000.0)
+        self.assertEqual(result["observation_records"][0]["invoice_amount"], 1000.0)
         self.assertEqual(result["observations"][0]["estimated_net_inr"], 82000.0)
         self.assertEqual(len(result["by_exact_route_and_transaction_class"]), 1)
 
@@ -50,7 +50,7 @@ class PayoutBenchmarkTests(unittest.TestCase):
     def test_marks_ten_observations_as_preliminary_threshold_only(self):
         result = benchmark(self.write_csv(sorted(REQUIRED), [self.row()] * 10))
         self.assertTrue(result["preliminary_pattern_threshold_met"])
-        self.assertEqual(result["observations"], 10)
+        self.assertEqual(result["observation_count"], 10)
         self.assertIn("preliminary threshold is a reporting guardrail", result["limitations"][4])
 
     def test_rejects_extra_personal_data_columns(self):
