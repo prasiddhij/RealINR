@@ -7,7 +7,7 @@ Contributions are welcome. Start with the [contributor guide](CONTRIBUTING.md), 
 
 The [open-source readiness checklist](docs/OPEN_SOURCE_READINESS.md) tracks contributor experience, engineering quality and independent validation. The [release process](docs/RELEASE_PROCESS.md) describes the checks and evidence expected before a release.
 
-**Licence status:** no open-source licence has been selected yet. Until a licence is added, do not assume that the repository grants permission to reuse, modify or redistribute its code.
+**Licence:** REALINR is distributed under the [MIT License](LICENSE). The licence permits reuse, modification and redistribution subject to its notice and warranty terms.
 
 ## Current release and engineering status
 
