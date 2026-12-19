@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-12-19",
+  "policy": "Public-page review is not an account quote. A route is verified only when its country pair, currencies, payment rail, account tier, amount and applicable charges are evidenced. Do not promote model defaults from this register.",
+  "currency_scope": "The currency list below is an evidence intake scope, not a claim that every provider supports every route.",
+  "sources": {
+    "skydo_pricing": {
+      "provider": "Skydo",
+      "url": "https://www.skydo.com/pricing",
+      "checked_on": "2026-12-19",
+      "published_terms": {
+        "up_to_usd_2000": "USD 19 per payment",
+        "usd_2001_to_10000": "USD 29 per payment",
+        "above_usd_10000": "0.3% of payment amount",
+        "gst": "18% on the Skydo transaction fee",
+        "fx": "Skydo advertises zero FX markup and a live estimate rate",
+        "fira": "FIRA included at no additional charge"
+      },
+      "scope": "India beneficiary; published standard international business-payment pricing; amount tiers expressed in USD. Local transfer versus incoming SWIFT can affect third-party bank charges.",
+      "status": "public_tariff_reviewed",
+      "limitations": ["The page does not establish a separate exact tariff for every invoice currency or sender country.", "Incoming SWIFT/intermediary charges may be borne by sender or deducted.", "Account-specific eligibility and settlement quote remain unverified."]
+    },
+    "payoneer_india": {
+      "provider": "Payoneer",
+      "url": "https://www.payoneer.com/en-in/about/pricing/",
+      "checked_on": "2026-12-19",
+      "published_terms": {
+        "india_withdrawal_foreign_currency_balance_to_inr_bank": "1%-4% of transaction amount",
+        "annual_account_fee": "USD 29.95 may apply if less than USD 6,000 equivalent is received in any 12 consecutive months"
+      },
+      "scope": "India-based customer; withdrawal from a foreign-currency Payoneer balance to a local INR bank account.",
+      "status": "public_range_only",
+      "limitations": ["The provider says the exact withdrawal fee depends on region and transaction volume and is visible in the account.", "Receiving-account fees and marketplace fees are separate.", "No single exact fee can be assigned to all currency corridors."]
+    },
+    "paypal_india": {
+      "provider": "PayPal",
+      "url": "https://www.paypal.com/in/business/paypal-business-fees",
+      "checked_on": "2026-12-19",
+      "published_terms": {
+        "international_commercial_receipt": "4.40% plus a fixed fee based on the currency received",
+        "fixed_fee_currency_table": {
+          "AUD": "0.30 AUD", "BRL": "0.60 BRL", "CAD": "0.30 CAD",
+          "CZK": "10.00 CZK", "DKK": "2.60 DKK", "EUR": "0.35 EUR",
+          "HKD": "2.35 HKD", "HUF": "90.00 HUF", "INR": "3.00 INR",
+          "ILS": "1.20 ILS", "JPY": "40.00 JPY", "MYR": "2.00 MYR",
+          "MXN": "4.00 MXN", "TWD": "10.00 TWD", "NZD": "0.45 NZD",
+          "NOK": "2.80 NOK", "PHP": "15.00 PHP", "PLN": "1.35 PLN",
+          "RUB": "10.00 RUB", "SGD": "0.50 SGD", "SEK": "3.25 SEK",
+          "CHF": "0.55 CHF", "THB": "11.00 THB", "GBP": "0.20 GBP",
+          "USD": "0.30 USD"
+        }
+      },
+      "scope": "PayPal accounts registered in India; international commercial transactions where the sender is outside India; fixed fee depends on received currency.",
+      "status": "public_tariff_reviewed",
+      "limitations": ["Currency conversion spread and any conversion fee are separate and not established by this table.", "The fee schedule is not an account-specific settlement quote.", "Only currencies listed on the official page are covered by the fixed-fee table."]
+    },
+    "wise_india_receive": {
+      "provider": "Wise",
+      "url": "https://wise.com/in/pricing/receive",
+      "checked_on": "2026-12-19",
+      "published_terms": {
+        "availability": "Receiving feature is stated to be available only for business customers in India",
+        "conversion_fee": "Depends on currency",
+        "gst": "18% GST on Wise fees"
+      },
+      "scope": "India-resident Wise Business receiving and conversion to INR.",
+      "status": "public_terms_only",
+      "limitations": ["The public page does not expose one universal conversion fee; it varies by currency.", "A dated live quote is required for each exact amount and currency.", "Receiving rail and account eligibility must be checked in the account."]
+    },
+    "indian_bank_swift": {
+      "provider": "Indian bank via SWIFT",
+      "url": null,
+      "checked_on": "2026-12-19",
+      "published_terms": {},
+      "scope": "No bank or account has been selected; no bank-specific tariff or inward remittance advice supplied.",
+      "status": "unverified",
+      "limitations": ["Cannot verify a generic SWIFT fee.", "Requires named bank, account type, OUR/SHA/BEN charge option, correspondent route, currency and dated tariff/transaction advice."]
+    }
+  },
+  "model_defaults_policy": "Existing calculator defaults remain illustrative/unverified. This register does not authorize changing src/calculations.py or data/provider_fee_evidence.json."
+}
