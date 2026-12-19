@@ -48,7 +48,10 @@
   }
 
   const evidenceLabel = document.querySelector("#evidence-centre .section-heading small");
-  if (evidenceLabel) evidenceLabel.textContent = "18 / EVIDENCE & VALIDATION";
+  if (evidenceLabel) evidenceLabel.textContent = "20 / EVIDENCE & VALIDATION";
+
+  const providerLabel = document.querySelector("#provider-monitor .section-heading small");
+  if (providerLabel) providerLabel.textContent = "21 / PROVIDER DATA GOVERNANCE";
 
   // Remove the now-empty legacy layout wrappers.
   main.querySelectorAll(".dashboard-grid, .feature-grid").forEach(wrapper => {
