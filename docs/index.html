@@ -52,6 +52,16 @@
   </div>
   <p class="note">Open the <a href="pricing-monitor/latest.json">latest source report</a> or <a href="pricing-monitor/history.json">90-run audit history</a>. SWIFT remains quote-required because fees are bank- and route-specific.</p>
 </section>
+<div class="monitor-audit payout-reconciliation" id="payout-reconciliation">
+  <h3>Actual payout reconciliation</h3>
+  <p class="monitor-intro">Import a redacted CSV of real payout observations to calculate expected-versus-actual net payout variance. Processing stays in this browser; no file is transmitted. Do not upload statements containing personal or account identifiers.</p>
+  <p><a href="payout-observations-template.csv" download>Download payout observation CSV template</a> · <a href="PROVIDER_EVIDENCE_RECONCILIATION.md">Evidence and verification protocol</a></p>
+  <label class="evidence-upload">REDACTED PAYOUT OBSERVATIONS (CSV)<input id="payoutEvidenceFile" type="file" accept=".csv,text/csv"></label>
+  <p id="payoutEvidenceStatus" class="monitor-intro" aria-live="polite">No payout observations loaded. No actual payout dataset is currently included in this repository.</p>
+  <p id="payoutEvidenceSummary" class="monitor-intro" aria-live="polite"></p>
+  <div class="table-wrap"><table><thead><tr><th>PROVIDER</th><th>CORRIDOR</th><th>RAIL</th><th>DATE</th><th>EXPECTED NET</th><th>ACTUAL NET</th><th>VARIANCE</th><th>ABS. VARIANCE %</th></tr></thead><tbody id="payoutEvidenceRows"><tr><td colspan="8">Awaiting redacted payout CSV.</td></tr></tbody></table></div>
+  <p class="note">A low variance does not independently verify a tariff. Independent review must confirm source authenticity, route/account scope, fee components, FX timestamp, reviewer independence and any unexplained residual. Uploading data here does not send it to REALINR or create a public evidence record.</p>
+</div>
 <div class="dashboard-grid">
 <section class="panel calculator" id="calculator"><div class="section-heading"><div><small>01 / PAYOUT ESTIMATOR</small><h2>Set your invoice</h2></div><span class="tag">REFERENCE RATE</span></div>
 <form id="calcForm" class="form-grid"><label>INVOICE AMOUNT<input id="amount" type="number" min=".01" max="100000000" step=".01" value="1000" required></label><label>INVOICE CURRENCY<select id="currency"></select></label><button class="primary" type="submit">Calculate payout ↗</button></form>
@@ -112,4 +122,4 @@
 </nav>
 </footer>
 </main><script src="daily-rates.js?v=frankfurter-fallback-20261217-4"></script>
-<script src="tiered-fee-engine.js?v=20261217-2"></script><script src="app.js?v=daily-provider-tax-monitor-20261217-9"></script><script src="portfolio-tools.js?v=20261219-1"></script><script src="provider-monitor.js?v=20261217-1"></script><script src="tiered-fee-ui.js?v=continuous-topics-20261219-1"></script><script src="expansion.js?v=gst-rates-reference-20261217-1"></script><script src="quant-lab.js?v=spot-sync-20261217-3"></script><script src="execution-lab.js?v=continuous-topics-20261219-1"></script><script src="research-studio.js?v=continuous-topics-20261219-1"></script><script src="empirical-validation.js?v=continuous-topics-20261219-1"></script><script src="navigation.js?v=continuous-topics-20261219-1"></script><script src="layout-order.js?v=continuous-topics-20261219-1"></script></body></html>
+<script src="tiered-fee-engine.js?v=20261217-2"></script><script src="app.js?v=daily-provider-tax-monitor-20261217-9"></script><script src="portfolio-tools.js?v=20261219-1"></script><script src="provider-monitor.js?v=20261219-evidence-1"></script><script src="tiered-fee-ui.js?v=continuous-topics-20261219-1"></script><script src="expansion.js?v=gst-rates-reference-20261217-1"></script><script src="quant-lab.js?v=spot-sync-20261217-3"></script><script src="execution-lab.js?v=continuous-topics-20261219-1"></script><script src="research-studio.js?v=continuous-topics-20261219-1"></script><script src="empirical-validation.js?v=continuous-topics-20261219-1"></script><script src="navigation.js?v=continuous-topics-20261219-1"></script><script src="layout-order.js?v=continuous-topics-20261219-1"></script><script src="payout-reconciliation.js?v=20261219-1"></script></body></html>
