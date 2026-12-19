@@ -8,10 +8,9 @@ GSoC participation requires applying through the official programme to an accept
 
 ## Project surfaces
 
-- GitHub Pages frontend: `docs/`
-- Cloudflare Worker application: `src/`
+- Static website: `docs/`, deployed through Vercel.
 
-The surfaces have distinct deployment pipelines. A successful Pages deployment does not establish that the Worker deployed successfully, and vice versa. Preview/deployment failures must be investigated at the relevant provider rather than described as successful CI.
+REALINR no longer uses Cloudflare Workers as a deployment target. The Vercel project serves the static frontend from `docs/`; the removed Worker adapter and deployment workflow are not part of the supported release path.
 
 ## Roles and decision-making
 
@@ -45,7 +44,7 @@ The repository includes automated checks for Python tests, provider evidence val
 
 A passing check proves only the behaviour covered by that check. It does not prove provider tariff accuracy, tax correctness, market predictability, security certification or production suitability. Record the exact commit and actual workflow result. Mark checks that were not run as not run.
 
-Before a release, inspect the Actions runs for the exact release commit and verify each deployed application surface independently.
+Before a release, inspect the Actions runs for the exact release commit and verify the Vercel deployment and static site behaviour.
 
 ## Financial evidence and data integrity
 
