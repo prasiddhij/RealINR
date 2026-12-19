@@ -38,7 +38,7 @@ class PayoutBenchmarkTests(unittest.TestCase):
         self.assertEqual(result["mean_signed_error_inr"], 200.0)
         self.assertFalse(result["preliminary_pattern_threshold_met"])
         self.assertEqual(result["observation_records"][0]["invoice_amount"], 1000.0)
-        self.assertEqual(result["observations"][0]["estimated_net_inr"], 82000.0)
+        self.assertEqual(result["observation_records"][0]["estimated_net_inr"], 82000.0)
         self.assertEqual(len(result["by_exact_route_and_transaction_class"]), 1)
 
     def test_does_not_pool_different_routes_or_tiers(self):
