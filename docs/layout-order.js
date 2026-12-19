@@ -11,6 +11,7 @@
     "reverse-calculator",
     "custom-scenario",
     "batch-conversion",
+    "fee-impact",
     "invoice-workspace",
     "saved-calculations",
     "fee-configuration",
@@ -21,7 +22,8 @@
     "execution-lab",
     "research-studio",
     "empirical-validation",
-    "evidence-centre"
+    "evidence-centre",
+    "provider-monitor"
   ];
 
   const stack = document.createElement("div");
