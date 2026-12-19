@@ -396,3 +396,8 @@ Created by **Prasiddhi B**.
 The GitHub Pages provider comparison now uses the shared fixed-point JavaScript engine in `docs/tiered-fee-engine.js`, rather than performing its main payout decomposition with ordinary floating-point arithmetic. Provider assumptions are passed as explicit fee rules; the existing indicative GST scenario is calculated separately and passed to the engine as an explicit INR amount. Outputs use paise rounding and retain separate invoice-currency and INR fee components.
 
 See [Live payout engine integration](docs/LIVE_ENGINE_INTEGRATION.md) for the calculation sequence, precision policy, tests and limitations. This integration improves arithmetic consistency; it does not verify provider tariffs, establish tax treatment or validate executable settlement rates. Provider assumptions remain illustrative until route- and account-specific evidence is independently reconciled.
+
+
+## Evidence-led data architecture
+
+The [evidence-led data architecture](docs/EVIDENCE_LED_DATA_ARCHITECTURE.md) sets release gates for official corridor-specific provider evidence, anonymised payout reconciliation, controlled APIs, persistence and multi-currency/regime validation. The payout benchmark now stratifies results by exact corridor, currency, payment rail, account tier and transaction class. No actual payout observations are included, and legacy provider defaults remain unverified until suitable evidence is reviewed.

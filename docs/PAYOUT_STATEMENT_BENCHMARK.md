@@ -2,35 +2,36 @@
 
 ## Purpose
 
-This benchmark compares REALINR's estimated INR net payout with actual outcomes from payout statements. It is distinct from the USD/INR historical-rate backtest: a reference-rate forecast cannot validate provider charges or the amount that reaches a beneficiary account.
+This benchmark compares REALINR's estimated INR net payout with actual outcomes from payout statements. It is distinct from the USD/INR historical-rate backtest: a reference-rate forecast cannot validate provider charges or the amount reaching a beneficiary account.
 
 ## Privacy gate
 
 Before running the script, manually create a new CSV containing only these columns:
 
-`provider,invoice_amount,currency,estimated_net_inr,actual_net_inr,quote_date,payout_date`
+provider,sender_country,beneficiary_country,invoice_amount,currency,payout_currency,payment_rail,account_tier,transaction_type,estimated_net_inr,actual_net_inr,quote_date,payout_date
 
-Do not include or upload source statements, names, email addresses, client names, addresses, bank/account details, tax identifiers, payment references, statement IDs, screenshots with identifying details or credentials. Keep the original statements in your own secure storage. The benchmark script rejects any additional CSV column, including columns that might contain personal information.
+Do not include source statements, names, email addresses, client names, addresses, bank/account details, tax identifiers, payment references, statement IDs, screenshots with identifying details or credentials. The script rejects any additional CSV column. Keep original statements in secure personal storage.
 
-Dates should use ISO format (YYYY-MM-DD). Amounts must be numeric. Use the same invoice currency and transaction scope for each estimate/outcome pair. Record only one transaction per row.
+Use ISO dates (YYYY-MM-DD), numeric amounts and one transaction per row. Country fields should be ISO country codes. Currency fields should be three-letter currency codes. Record the exact route, rail, account tier and transaction class; do not guess missing fields.
 
 ## Run
 
-```bash
 python scripts/benchmark_payouts.py path/to/anonymised_payouts.csv --output artifacts/payout_benchmark.json
-```
 
-The output reports observation count, mean absolute error (MAE), mean signed error, mean absolute percentage error (MAPE), and provider-level MAE/bias. Positive signed error means REALINR estimated a higher net payout than the actual outcome; negative means it estimated lower.
+## Metrics and stratification
+
+The report includes observation count, MAE, mean signed error, MAPE and date coverage. It separately reports each exact provider × sender country × beneficiary country × invoice currency × payout currency × payment rail × account tier × transaction type group. This prevents unlike corridors and transaction classes from being silently pooled.
+
+Positive signed error means REALINR estimated a higher net payout than the actual outcome; negative means it estimated lower. MAPE is omitted from zero actual payouts.
 
 ## Evidence and interpretation
 
-- Use at least 10 observations per provider before drawing even a preliminary pattern; disclose the sample size and date range.
-- Stratify or separately report by invoice currency, payout corridor, payment rail, account tier and transaction category. Do not combine unlike routes into one provider score.
-- Keep quote-time and payout-time FX effects distinct from fee deductions where the source evidence permits.
-- Retain a second-person review of the anonymised rows against the original documents locally. The original statements need not be shared with REALINR or committed to GitHub.
-- A statement shows one realised transaction. It does not establish a permanent tariff or guarantee a future payout.
-- Results from user-supplied records are not described as independent verification unless a separate reviewer has checked the source documents and calculation methodology.
+- Use at least 10 observations per exact group before describing a preliminary pattern; always disclose sample size and date range.
+- Keep quote-time and payout-time FX effects distinct from fee deductions where source evidence permits.
+- Have a second reviewer compare the anonymised rows with original documents locally. Original statements need not be shared or committed.
+- A statement validates one realised transaction, not a provider's future tariff.
+- User-supplied records are not independent verification unless a separate reviewer checks source documents and calculation methodology.
 
 ## Current status
 
-**Awaiting anonymised payout observations.** No actual payout statements have been supplied for this benchmark, so no real-world payout accuracy score is claimed. The included tests use synthetic fixtures only to test the benchmark code; they are not provider observations.
+**Awaiting anonymised payout observations.** No actual payout statements have been supplied for this benchmark, so no real-world payout accuracy score is claimed. Synthetic test fixtures validate benchmark software only; they are not provider observations.
