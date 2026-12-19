@@ -20,7 +20,7 @@ python scripts/benchmark_payouts.py path/to/anonymised_payouts.csv --output arti
 
 ## Metrics and stratification
 
-The report includes observation count, MAE, mean signed error, MAPE and date coverage. It separately reports each exact provider × sender country × beneficiary country × invoice currency × payout currency × payment rail × account tier × transaction type group. This prevents unlike corridors and transaction classes from being silently pooled.
+The report preserves each anonymised observation's invoice amount, estimated net, actual net, signed/absolute error and dates. Summary metrics include observation count, MAE, mean signed error, MAPE and quote/payout date coverage. Each exact-route group is flagged when it reaches 10 observations; this is a preliminary reporting threshold, not statistical proof. It separately reports each exact provider × sender country × beneficiary country × invoice currency × payout currency × payment rail × account tier × transaction type group. This prevents unlike corridors and transaction classes from being silently pooled.
 
 Positive signed error means REALINR estimated a higher net payout than the actual outcome; negative means it estimated lower. MAPE is omitted from zero actual payouts.
 
