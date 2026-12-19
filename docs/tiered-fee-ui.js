@@ -8,7 +8,7 @@
   section.id = "tiered-fee-workbench";
   section.innerHTML = `
     <div class="section-heading">
-      <div><small>02A / ADVANCED FEE MODELLING</small><h2>Tiered fee workbench</h2></div>
+      <div><small>03 / TIERED FEE WORKBENCH</small><h2>Tiered fee workbench</h2></div>
       <span class="tag">USER-SUPPLIED SCHEDULE</span>
     </div>
     <p class="muted">Run a transparent payout scenario with fixed, percentage or tiered fee components. This uses the same fixed-point engine as the Python model. It does not fetch or certify provider tariffs.</p>
