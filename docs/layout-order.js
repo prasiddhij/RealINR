@@ -23,7 +23,8 @@
     "research-studio",
     "empirical-validation",
     "evidence-centre",
-    "provider-monitor"
+    "provider-monitor",
+    "payout-reconciliation"
   ];
 
   const stack = document.createElement("div");
@@ -52,6 +53,9 @@
 
   const providerLabel = document.querySelector("#provider-monitor .section-heading small");
   if (providerLabel) providerLabel.textContent = "21 / PROVIDER DATA GOVERNANCE";
+
+  const payoutLabel = document.querySelector("#payout-reconciliation .section-heading small");
+  if (payoutLabel) payoutLabel.textContent = "22 / PAYOUT RECONCILIATION";
 
   // Remove the now-empty legacy layout wrappers.
   main.querySelectorAll(".dashboard-grid, .feature-grid").forEach(wrapper => {
