@@ -30,7 +30,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Run tests
-        run: python -m unittest tests.test_fx_multi_pair_validation -v
+        run: python -m unittest discover -s tests -p 'test_fx_multi_pair_validation.py' -v
       - name: Download and evaluate supported INR reference pairs
         run: |
           python scripts/fx_multi_pair_validation.py --start "${{ inputs.start_date || '2015-01-01' }}" --output-dir artifacts/multi_pair_validation
