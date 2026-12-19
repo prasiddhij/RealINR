@@ -1,2 +1,1 @@
 provider,invoice_amount,currency,estimated_net_inr,actual_net_inr,quote_date,payout_date
-Example Provider,1000,USD,83750,83400,2026-12-14,2026-12-15
