@@ -98,7 +98,7 @@ def benchmark(path):
         quote_dates = [row["quote_date"] for row in subset]
         payout_dates = [row["payout_date"] for row in subset]
         return {
-            "observations": len(subset),
+            "observation_count": len(subset),
             "preliminary_pattern_threshold_met": len(subset) >= PRELIMINARY_MINIMUM,
             "mae_inr": round(mean(row["absolute_error_inr"] for row in subset), 2),
             "mean_signed_error_inr": round(mean(row["signed_error_inr"] for row in subset), 2),
@@ -125,7 +125,7 @@ def benchmark(path):
         **metrics(rows),
         "stratification_dimensions": list(GROUP_DIMS),
         "by_exact_route_and_transaction_class": groups,
-        "observations": rows,
+        "observation_records": rows,
         "limitations": [
             "Results describe only supplied observations and dates.",
             "Do not pool different corridors, currencies, rails, account tiers or transaction types.",
