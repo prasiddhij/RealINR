@@ -1,6 +1,14 @@
 # RealINR
 **RealINR** is an international payout intelligence workspace for comparing estimated Indian-rupee receipts from foreign-currency invoices. It combines reference-rate lookup, illustrative provider-cost modelling, historical currency analysis and lightweight freelancer invoice tools.
 **Live website:** https://prasiddhij.github.io/RealINR/
+## Contributing and project governance
+
+Contributions are welcome. Start with the [contributor guide](CONTRIBUTING.md), review the [code of conduct](CODE_OF_CONDUCT.md), and use the GitHub issue and pull request templates. Security issues should be reported privately using [SECURITY.md](SECURITY.md).
+
+The [open-source readiness checklist](docs/OPEN_SOURCE_READINESS.md) tracks contributor experience, engineering quality and independent validation. The [release process](docs/RELEASE_PROCESS.md) describes the checks and evidence expected before a release.
+
+**Licence status:** no open-source licence has been selected yet. Until a licence is added, do not assume that the repository grants permission to reuse, modify or redistribute its code.
+
 ## Current release and engineering status
 
 The current GitHub Pages release includes the live tiered-fee workbench, API reliability safeguards, browser end-to-end coverage and an evidence-led provider/GST review process.
