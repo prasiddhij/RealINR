@@ -1,7 +1,7 @@
 /* Consistent clear controls for calculation tools across REALINR. */
 (function () {
   "use strict";
-  const ACTION = /calculate|run (?:simulation|scenario|custom|model)|estimate|project|optimis|evaluate|reconstruct|calibrate|build scenario|update chart|refresh/i;
+  const ACTION = /calculate|run|estimate|project|optimis|evaluate|reconstruct|calibrate|simulate|forecast|build scenario|update chart|refresh/i;
   const SKIP = /clear|reset|save|export|copy|print|sync|preview|add invoice|settle/i;
   const CARD = ".research-module, .exp-card, .feature-section, .quant-lab, .payout-chain, .calculator";
   const OUTPUT = /(?:output|result|summary|metric|status|chart|breakdown|rows|net|payout|forecast|diagnostic|projection|tax)/i;
