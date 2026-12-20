@@ -37,7 +37,7 @@ Before publishing:
 
 ## 4. Verify deployments
 
-GitHub Pages and the Cloudflare Worker are separate deployment surfaces. Verify each only when the release changes or depends on it.
+GitHub Pages is the documented public deployment surface. Verify it against the exact release commit. Legacy worker files are not evidence of a separate current production deployment.
 
 - Confirm the workflow completed for the exact release commit.
 - Open the deployed application and smoke-test its principal user journeys.
@@ -66,6 +66,6 @@ If a release causes a material defect, document the affected version and impact,
 - Evidence-register validation:
 - JavaScript/browser test result:
 - GitHub Pages deployment:
-- Cloudflare Worker deployment (if applicable):
+- Legacy worker deployment (only if explicitly restored as a supported release target):
 - Known limitations:
 - Reviewer:
