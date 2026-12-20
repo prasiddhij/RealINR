@@ -163,4 +163,32 @@ document.addEventListener("click", event => {
 });
 
 refreshRate();loadWatch();loadHistory();
+
+function initPayoutChain(){
+ const ids=["chainPlatform","chainAmount","chainCurrency","chainPlatformPct","chainPlatformFixed","chainRail","chainWithdrawalFee","chainInrFee","chainQuoteRate","chainPlatformDeduction","chainNet","chainReferenceNet","chainRateGap","chainBankRate","chainBankForeignFee","chainBankInrFee","chainBankNet","chainSavings"];
+ if(ids.some(id=>!document.getElementById(id)))return;
+ const el=id=>document.getElementById(id),money=v=>"₹"+Number(v).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
+ el("chainCurrency").innerHTML=currencies.map(c=>'<option value="'+c+'">'+c+'</option>').join("");
+ el("chainCurrency").value=$("#currency")?.value||"USD";el("chainAmount").value=$("#amount")?.value||"1000";
+ function recalc(){
+  const amount=Number(el("chainAmount").value),code=el("chainCurrency").value,current=window.RealINRCurrentRate;
+  const ref=Number(current?.currency===code?current.rate:window.RealINRRateData?.rates?.[code]);
+  const pct=Number(el("chainPlatformPct").value),fixed=Number(el("chainPlatformFixed").value),withdraw=Number(el("chainWithdrawalFee").value),inrFee=Number(el("chainInrFee").value);
+  const quote=el("chainQuoteRate").value===""?ref:Number(el("chainQuoteRate").value),bank=el("chainBankRate").value===""?ref:Number(el("chainBankRate").value),bankForeign=Number(el("chainBankForeignFee").value),bankInr=Number(el("chainBankInrFee").value);
+  if(![amount,ref,pct,fixed,withdraw,inrFee,quote,bank,bankForeign,bankInr].every(Number.isFinite)||amount<=0||ref<=0||pct<0||pct>100||fixed<0||withdraw<0||inrFee<0||quote<=0||bank<=0||bankForeign<0||bankInr<0){["chainPlatformDeduction","chainNet","chainReferenceNet","chainRateGap","chainBankNet","chainSavings"].forEach(id=>el(id).textContent="Enter valid inputs and wait for a reference rate.");return;}
+  const platform=amount*pct/100+fixed,afterPlatform=Math.max(0,amount-platform),afterWithdrawal=Math.max(0,afterPlatform-withdraw);
+  const net=Math.max(0,afterWithdrawal*quote-inrFee),referenceNet=Math.max(0,afterWithdrawal*ref-inrFee),gap=ref-quote,bankNet=Math.max(0,(amount-bankForeign)*bank-bankInr),savings=net-bankNet;
+  el("chainPlatformDeduction").textContent=platform.toFixed(2)+" "+code;el("chainNet").textContent=money(net)+" INR";el("chainReferenceNet").textContent=money(referenceNet)+" INR";
+  el("chainRateGap").textContent=(gap>=0?"+":"")+gap.toFixed(4)+" INR/unit ("+((gap/ref)*100).toFixed(2)+"%)";el("chainRateGap").title="Reference "+ref.toFixed(6)+" vs applied "+quote.toFixed(6)+" INR per "+code;
+  el("chainBankNet").textContent=money(bankNet)+" INR";el("chainSavings").textContent=(savings>=0?"+":"−")+money(Math.abs(savings))+" INR "+(savings>=0?"above":"below")+" bank baseline";
+ }
+ ids.slice(0,9).concat(["chainBankRate","chainBankForeignFee","chainBankInrFee"]).forEach(id=>el(id).addEventListener("input",recalc));
+ ["chainCurrency","chainPlatform","chainRail"].forEach(id=>el(id).addEventListener("change",recalc));
+ window.addEventListener("realinr:rate-updated",recalc);
+ $("#currency")?.addEventListener("change",()=>{el("chainCurrency").value=$("#currency").value;recalc();});
+ $("#amount")?.addEventListener("input",()=>{el("chainAmount").value=$("#amount").value;recalc();});
+ recalc();
+}
+initPayoutChain();
+
 })();
