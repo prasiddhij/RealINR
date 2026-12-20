@@ -1,6 +1,3 @@
-## Support REALINR
-
-If REALINR is useful to you, consider supporting its continued development through [GitHub Sponsors](https://github.com/sponsors/prasiddhij).
 
 # REALINR
 
@@ -267,6 +264,12 @@ Contributions are welcome. Before opening a pull request:
 6. Do not commit credentials, personal data or private payout records.
 
 Use GitHub Issues to report bugs or propose improvements. For security concerns, follow [SECURITY.md](SECURITY.md) and report vulnerabilities privately.
+
+## Support REALINR
+
+If REALINR is useful to you, consider supporting its continued development through [GitHub Sponsors](https://github.com/sponsors/prasiddhij).
+
+---
 
 ## Licence
 
