@@ -5,6 +5,7 @@
 
   const orderedIds = [
     "calculator",
+    "provider-evidence-status",
     "tiered-fee-workbench",
     "quick-insight",
     "analytics",
