@@ -24,7 +24,9 @@
     "empirical-validation",
     "evidence-centre",
     "provider-monitor",
-    "payout-reconciliation"
+    "payout-reconciliation",
+    "payout-chain",
+    "export-tax"
   ];
 
   const stack = document.createElement("div");
@@ -56,6 +58,12 @@
 
   const payoutLabel = document.querySelector("#payout-reconciliation .section-heading small");
   if (payoutLabel) payoutLabel.textContent = "22 / PAYOUT RECONCILIATION";
+
+  const payoutChainLabel = document.querySelector("#payout-chain .section-heading small");
+  if (payoutChainLabel) payoutChainLabel.textContent = "23 / PLATFORM-TO-BANK ROUTE";
+
+  const exportTaxLabel = document.querySelector("#export-tax .section-heading small");
+  if (exportTaxLabel) exportTaxLabel.textContent = "24 / EXPORT-INVOICE TAX NOTES";
 
   // Remove the now-empty legacy layout wrappers.
   main.querySelectorAll(".dashboard-grid, .feature-grid").forEach(wrapper => {
