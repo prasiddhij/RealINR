@@ -104,6 +104,9 @@ The fee currency and applicability depend on the implementation and scenario inp
 The project maintains a structured evidence register and dated public-source review:
 
 - [Provider fee register](docs/PROVIDER_FEE_REGISTER.md)
+- [Provider source-of-truth and approval policy](docs/PROVIDER_SOURCE_OF_TRUTH.md)
+- [Calculation reproducibility protocol](docs/CALCULATION_REPRODUCIBILITY.md)
+- [Returning-user measurement protocol](docs/RETENTION_MEASUREMENT.md)
 - [Public-source review — 20 December 2026](docs/PROVIDER_PUBLIC_SOURCE_REVIEW_2026-12-20.md)
 - [Structured evidence data](data/provider_fee_evidence.json)
 - [Account-level reconciliation requirements](docs/ACCOUNT_LEVEL_RECONCILIATION.md)
@@ -177,6 +180,14 @@ From the repository root:
 python -m unittest discover -s tests -v
 ```
 
+### Run deterministic browser-engine calculation tests
+
+```bash
+npm run test:calc
+```
+
+This runs the fixed-point JavaScript calculation tests without network access. It does not verify live provider tariffs or tax treatment.
+
 ### Run browser end-to-end tests
 
 Install the project dependencies and Playwright browser binaries:
@@ -187,7 +198,7 @@ npx playwright install
 npm run test:e2e
 ```
 
-The browser suite validates selected user-facing flows. It does not verify provider tariffs, tax treatment or the accuracy of external financial data.
+The browser suite validates selected user-facing flows. It does not verify provider tariffs, tax treatment or the accuracy of external financial data. The calculation and retention protocols describe what can and cannot be inferred from the automated tests and analytics.
 
 ### Validate provider evidence metadata
 
