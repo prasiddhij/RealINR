@@ -65,7 +65,7 @@ Before publishing a quantitative performance claim, attach the dataset provenanc
 
 ### Current release statement
 
-The repository has deterministic calculation tests, a CSV-driven FX parameter-fit / holdout diagnostic, and a reproducible USD/INR rolling-origin benchmark suite. The latest successful run is archived as a GitHub Actions artifact with its exact input snapshot and SHA-256. This is initial benchmark evidence, not proof of model superiority or broad calibration. Accordingly, the FX model remains an exploratory scenario model, and execution-cost components remain user-entered illustrative assumptions. No claim of calibrated predictive performance is made.
+The repository contains deterministic calculation tests, a CSV-driven FX parameter-fit / holdout diagnostic, and a USD/INR rolling-origin benchmark workflow. The workflow artifact should be treated as the reproducibility record for that run: retain its input snapshot, SHA-256, forecast rows, JSON report and source/retrieval metadata together. The documented initial benchmark does not establish model superiority: paired-origin intervals include zero at all tested horizons. The FX model remains exploratory and execution-cost components remain user-entered illustrative assumptions. No claim of calibrated predictive performance is made.
 
 
 ## Rolling-origin empirical validation suite
@@ -93,3 +93,21 @@ This is a transparent baseline evaluation, not a claim of model superiority. Fra
 The GitHub Pages interface adds a separate empirical walk-forward panel below Research Studio. It accepts a single-pair CSV with `date,rate` columns and at least 300 observations, rejects duplicate dates and non-positive/non-finite rates, and sorts valid observations chronologically. Users can select a 252- or 504-observation expanding training window and an origin step of 1, 5 or 10 observations. At 1-, 5- and 20-observation horizons, it compares expanding-window historical-mean log-return drift against a zero-return random-walk baseline. It reports cumulative log-return MAE/RMSE, directional accuracy, Gaussian 90% interval coverage and a deterministic paired-origin percentile bootstrap interval for the mean absolute-error difference. Exports include a JSON manifest with dataset SHA-256 and row-level forecast CSV.
 
 This browser tool complements, rather than replaces, `scripts/fx_empirical_validation.py` and the scheduled GitHub Actions artifact pipeline. The user must record the currency pair, source, retrieval time, licence and data-cleaning decisions. Browser validation does not independently verify provenance. Forecast origins overlap at longer horizons; the bootstrap interval is descriptive and must not be presented as a dependence-robust significance test. The interface explicitly separates these observed-data diagnostics from the FX Risk Laboratory's simulated Monte Carlo outputs.
+
+
+## Independent research review record
+
+An automated run is not an independent review. Before publishing a research conclusion, create a review record containing:
+
+- Experiment title and exact commit SHA.
+- Dataset source, licence, retrieval timestamp, date range, row count and SHA-256.
+- Cleaning decisions, missing-data handling and chronological split/origin configuration.
+- Baseline definitions, horizon definitions, metrics and uncertainty method.
+- Reproduction command and whether the reviewer reproduced the reported outputs from the retained input snapshot.
+- Reviewer name/role, review date, findings, unresolved issues and any correction made.
+
+Do not mark a result independently reviewed until a second person has actually reproduced or inspected the experiment. The current repository does not record a completed independent review of the provider tariffs, GST methodology or empirical research conclusions.
+
+## Provider evidence gate
+
+The provider evidence register and the pricing monitor are different controls. The monitor's latest report (2026-12-20) flags changes on four reachable pages and records two unavailable sources. These are review signals only. All five structured calculator defaults remain `unverified`. Do not promote a value based on a successful HTTP response, content hash, or a source URL alone. See [PROVIDER_FEE_REGISTER.md](PROVIDER_FEE_REGISTER.md) and [PRICING_AND_GST_AUTOMATION.md](PRICING_AND_GST_AUTOMATION.md).
