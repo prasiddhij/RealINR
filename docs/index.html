@@ -63,6 +63,14 @@
 <div class="section-heading subhead" id="provider-comparison"><div><small>02 / PROVIDER COMPARISON</small><h2>Estimated net payout</h2></div><span class="tag">ILLUSTRATIVE ASSUMPTIONS</span></div>
 <div class="table-actions"><button class="utility-btn" id="copyResults" type="button">Copy comparison</button><button class="utility-btn" id="exportCsv" type="button">Export CSV ↓</button></div>
 <div class="table-wrap"><table><thead><tr><th>METHOD</th><th>APPLIED RATE</th><th>PROVIDER GST / TAX EST.</th><th>EST. DEDUCTIONS</th><th>NET PAYOUT</th></tr></thead><tbody id="rows"><tr><td colspan="5">Enter an invoice amount.</td></tr></tbody></table></div>
+<section class="share-result-card" id="shareResultCard" aria-label="Shareable payout estimate">
+  <div class="share-card-top"><span>REALINR · PAYOUT SNAPSHOT</span><span id="shareCardDate">REFERENCE DATA</span></div>
+  <p class="share-card-conversion" id="shareCardConversion">—</p>
+  <div class="share-card-main"><div><small>ESTIMATED NET INR</small><strong id="shareCardNet">—</strong></div><div><small>MODELLED PROVIDER</small><strong id="shareCardProvider">—</strong></div></div>
+  <p class="share-card-foot" id="shareCardFoot">Illustrative estimate · Frankfurter reference rate · not a provider quote</p>
+  <div class="share-card-actions"><button class="utility-btn" id="shareResultLink" type="button">Share result link</button><button class="utility-btn" id="copyResultLink" type="button">Copy link</button><button class="utility-btn" id="printShareCard" type="button">Print / save card</button></div>
+  <p class="share-card-status" id="shareCardStatus" aria-live="polite"></p>
+</section>
 <p class="note"><strong>Pricing evidence:</strong> Skydo USD tiers and PayPal international commercial receipt fees are modelled from published pages. Skydo transaction-fee GST is included at 18%. Payoneer uses an illustrative 2% withdrawal scenario within its published 1–4% range. Wise and SWIFT are excluded from the ranking until route-specific quotes are supplied. Reference-rate comparisons are not executable quotes. See the <a href="PROVIDER_FEE_REGISTER.md">provider fee register</a> and <a href="PRICING_AND_GST_AUTOMATION.md">daily pricing and GST monitoring policy</a>.</p></section>
 
 </div>
