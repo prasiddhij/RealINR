@@ -26,17 +26,17 @@ Provider-specific defaults remain illustrative and unverified. Public tariff rev
 
 ## Product capabilities
 ### Payout estimator
-- Supports 30 configured invoice currencies, retrieves daily INR snapshots and falls back to validated Frankfurter v2 pair lookups.
+- Supports 30 configured invoice currencies using a validated daily INR-base feed, with dated Frankfurter reference data as a fallback.
 - Compares illustrative assumptions for Wise, Skydo, Payoneer, PayPal and an Indian bank SWIFT transfer.
 - Displays applied rates, indicative GST, estimated costs and net INR payouts.
-- Provides clearly labelled fallback rates when the reference-rate service is unavailable.
+- Never substitutes hard-coded demonstration rates when a source is unavailable; source and observation date are displayed.
 - Includes quick invoice presets, comparison copying and CSV export.
 
 ### Currency intelligence
 - Historical exchange-rate chart using Frankfurter v2 time-series data for selectable currencies and 30-, 90-, 180-day or one-year periods.
 - Period opening, high, low and percentage-change summaries.
-- INR watchlist for selected major currencies.
-- Reference rates are historical market data, not executable provider quotes or forecasts.
+- INR watchlist for selected major currencies, populated from the same validated daily feed as the estimator.
+- Daily reference rates are indicative and may differ from intraday market prices or executable provider quotes. ExchangeRate-API attribution is provided in the website footer.
 
 ### Freelancer tools
 - Reverse payout calculator for estimating the foreign invoice amount needed to reach an INR target.
