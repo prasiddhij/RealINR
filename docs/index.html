@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=provider-evidence-ui-20261220-1"><link rel="stylesheet" href="expansion.css?v=20261211-3"><link rel="stylesheet" href="navigation.css?v=20261211-5"><link rel="stylesheet" href="quant-lab.css?v=20261211-1">
-<link rel="stylesheet" href="execution-lab.css?v=20261211-1"><link rel="stylesheet" href="provider-monitor.css?v=evidence-ui-20261220-1"><link rel="stylesheet" href="payout-reconciliation.css?v=20261219-1"><link rel="stylesheet" href="research-studio.css?v=20261211-1"><link rel="stylesheet" href="empirical-validation.css?v=20261213-1"><link rel="stylesheet" href="tiered-fee-ui.css?v=precision-release-20261217-1"><link rel="stylesheet" href="portfolio-tools.css?v=20261219-1"><!-- Google Analytics 4: REALINR -->
+<link rel="stylesheet" href="execution-lab.css?v=20261211-1"><link rel="stylesheet" href="provider-monitor.css?v=evidence-ui-20261220-1"><link rel="stylesheet" href="payout-reconciliation.css?v=20261219-1"><link rel="stylesheet" href="research-studio.css?v=20261211-1"><link rel="stylesheet" href="empirical-validation.css?v=20261213-1"><link rel="stylesheet" href="tiered-fee-ui.css?v=precision-release-20261220-2"><link rel="stylesheet" href="portfolio-tools.css?v=20261219-1"><!-- Google Analytics 4: REALINR -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-D4NP5RP6ML"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -23,15 +23,21 @@
 <main class="shell">
 <nav class="topbar"><a class="brand" href="./" aria-label="RealINR home"><img class="mark" src="favicon.svg" alt="" width="32" height="32"><span class="brand-name">REALINR</span></a><div class="nav-actions"><span class="nav-note">THE FREELANCER’S EXCHANGE DESK</span><a class="theme-toggle" href="#realinr-expansion">EXPLORE WORKSPACE ↓</a><button id="topicMenuToggle" class="theme-toggle" type="button" aria-expanded="false" aria-controls="topicMegaMenu">TOPICS ▾</button><label class="topic-search-wrap"><span class="sr-only">Search RealINR topics</span><input id="topicSearch" type="search" placeholder="Find a tool…  /" autocomplete="off" aria-label="Search RealINR topics" aria-controls="topicSearchResults" aria-expanded="false"></label><button id="themeToggle" class="theme-toggle" type="button">☼ Light mode</button></div></nav>
 <header class="hero"><p class="eyebrow">● THE FREELANCER'S EXCHANGE DESK</p><h1>Know what lands<br><em>in your account.</em></h1><p class="intro">A considered workspace for cross-border payout estimates, currency analysis and invoice planning.</p></header>
-<section class="panel feature-section" id="precision-release" aria-labelledby="precision-release-title">
-  <div class="section-heading"><div><small>REALINR RELEASE</small><h2 id="precision-release-title">Precision payout engine is now active</h2></div><span class="tag">ENGINE UPDATE</span></div>
-  <p class="muted">The main payout comparison now uses a fixed-point calculation engine with paise-level rounding. Provider fees remain editable illustrative assumptions, while tax and other INR deductions are shown separately.</p>
-  <div class="capability-cards">
-    <article class="capability-card"><span class="capability-index">01 / CALCULATION</span><strong>Consistent precision</strong><small>Fixed-point arithmetic reduces floating-point drift in payout calculations.</small></article>
-    <article class="capability-card"><span class="capability-index">02 / TRANSPARENCY</span><strong>Separated deductions</strong><small>Provider fee components and explicit tax/deduction inputs are modelled independently.</small></article>
-    <article class="capability-card"><span class="capability-index">03 / SCENARIO TOOL</span><strong>Build a fee schedule</strong><small>Open the tiered-fee workbench below to test fixed, percentage and tiered fee rules.</small></article>
+<section class="panel feature-section precision-release" id="precision-release" aria-labelledby="precision-release-title">
+  <div class="precision-release-top">
+    <div class="precision-release-heading">
+      <span class="precision-kicker">REALINR / ENGINE RELEASE</span>
+      <h2 id="precision-release-title">A more precise view of every payout.</h2>
+      <p class="precision-lede">The payout comparison now runs on fixed-point arithmetic, with INR results rounded to the nearest paise. Fees, tax inputs and other deductions remain visible as separate components.</p>
+    </div>
+    <span class="precision-status"><i aria-hidden="true"></i> CALCULATION ENGINE ACTIVE</span>
   </div>
-  <p class="note"><a href="#tiered-fee-workbench">Jump to the tiered-fee workbench ↓</a> · These are modelled scenarios, not verified provider quotes or tax advice.</p>
+  <div class="precision-metrics" aria-label="Engine capabilities">
+    <article class="precision-metric"><span class="precision-number">01</span><span class="precision-label">ARITHMETIC</span><h3>Paise-level output</h3><p>Fixed-point decimal operations avoid binary floating-point drift in the payout model.</p></article>
+    <article class="precision-metric"><span class="precision-number">02</span><span class="precision-label">COST VISIBILITY</span><h3>Every deduction separated</h3><p>Invoice-currency fees, FX markup and explicit INR deductions are modelled independently.</p></article>
+    <article class="precision-metric precision-metric-action"><span class="precision-number">03</span><span class="precision-label">SCENARIO BUILDER</span><h3>Test your own fee rules</h3><p>Compare fixed, percentage and tiered schedules using inputs you supply.</p><a class="precision-link" href="#tiered-fee-workbench">Open fee workbench <span aria-hidden="true">↗</span></a></article>
+  </div>
+  <div class="precision-foot"><p><span class="precision-foot-mark" aria-hidden="true">i</span> Reference-rate estimates only. Provider fee inputs are illustrative until verified against a route- and account-specific quote. Tax inputs are not tax advice.</p><a href="#calculator">View payout comparison ↓</a></div>
 </section>
 
 
