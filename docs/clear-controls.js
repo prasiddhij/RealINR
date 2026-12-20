@@ -7,11 +7,22 @@
   const OUTPUT = /(?:output|result|summary|metric|status|chart|breakdown|rows|net|payout|forecast|diagnostic|projection|tax)/i;
 
   function addClearButtons(root) {
+    const cards = new Set(root.matches && root.matches(CARD) ? [root] : []);
+    root.querySelectorAll(CARD).forEach((card) => cards.add(card));
     root.querySelectorAll("button").forEach((action) => {
       const label = (action.textContent || action.getAttribute("aria-label") || "").trim();
-      if (!ACTION.test(label) || SKIP.test(label)) return;
-      const card = action.closest(CARD);
-      if (!card || card.dataset.realinrClearAdded === "true") return;
+      if (ACTION.test(label) && !SKIP.test(label)) {
+        const card = action.closest(CARD);
+        if (card) cards.add(card);
+      }
+    });
+    cards.forEach((card) => {
+      const hasCalculationAction = Array.from(card.querySelectorAll("button")).some((button) => {
+        const label = (button.textContent || button.getAttribute("aria-label") || "").trim();
+        return ACTION.test(label) && !SKIP.test(label);
+      });
+      const autoCalculationPanel = ["payout-chain", "fee-impact", "fee-configuration"].includes(card.id);
+      if ((!hasCalculationAction && !autoCalculationPanel) || card.dataset.realinrClearAdded === "true") return;
       if (card.id === "calculator" || card.querySelector("#clearCalculation")) return;
 
       card.dataset.realinrClearAdded = "true";
@@ -41,7 +52,12 @@
         });
         clear.focus();
       });
-      action.insertAdjacentElement("afterend", clear);
+      const action = Array.from(card.querySelectorAll("button")).find((button) => {
+        const label = (button.textContent || button.getAttribute("aria-label") || "").trim();
+        return ACTION.test(label) && !SKIP.test(label);
+      });
+      if (action) action.insertAdjacentElement("afterend", clear);
+      else card.appendChild(clear);
     });
   }
 
