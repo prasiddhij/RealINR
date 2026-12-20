@@ -21,11 +21,13 @@ const topics=[
 ["19","Empirical Model Validation","empirical-validation","Walk-forward testing, benchmark errors and confidence intervals"],
 ["20","Evidence & Validation","evidence-centre","Research evidence, provider source audit and model governance"],
 ["21","Provider Data Governance","provider-monitor","Provider source freshness, monitoring history and audit status"],
-["22","Payout Reconciliation","payout-reconciliation","Compare expected and actual net payouts from redacted observations"]
+["22","Payout Reconciliation","payout-reconciliation","Compare expected and actual net payouts from redacted observations"],
+["23","Trace the full payout chain","payout-chain","Model platform, withdrawal, FX and receiving-bank deductions"],
+["24","Export-Invoice Tax Notes","export-tax","Understand GST export classification, LUT and supporting records"]
 ];
 const $=s=>document.querySelector(s),make=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e};
 const sidebar=make("aside","topic-sidebar");sidebar.id="topicSidebar";sidebar.setAttribute("aria-label","Direct topic navigation");
-const head=make("div","topic-sidebar-head");head.append(make("strong","","EXPLORE TOPICS"),make("span","","01—22"));sidebar.append(head);
+const head=make("div","topic-sidebar-head");head.append(make("strong","","EXPLORE TOPICS"),make("span","","01—24"));sidebar.append(head);
 const links=make("nav","topic-links");
 topics.forEach(([n,name,id,desc])=>{const a=make("a","topic-link");a.href="#"+id;a.dataset.target=id;a.title=desc;a.append(make("b","",n),make("span","",name));links.append(a)});
 sidebar.append(links,make("div","topic-sidebar-foot","DIRECT ACCESS · REALINR"));document.body.append(sidebar);
