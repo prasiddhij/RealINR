@@ -5,7 +5,7 @@
   const state = window.RealINRRateData = {
     rates: {}, dates: {}, date: null, retrievedAt: null, source: "Frankfurter", status: "loading"
   };
-  state.ready = fetch(endpoint, { cache: "no-store", headers: { "Accept": "application/json" } })
+  const refresh = () => fetch(endpoint, { cache: "no-store", headers: { "Accept": "application/json" } })
     .then(response => {
       if (!response.ok) throw new Error("Frankfurter HTTP " + response.status);
       const type = response.headers.get("content-type") || "";
@@ -35,14 +35,27 @@
       state.date = Object.values(dates).sort().at(-1) || null;
       state.retrievedAt = new Date().toISOString();
       state.status = "loaded";
+      state.lastError = null;
+      window.dispatchEvent(new CustomEvent("realinr:daily-rates-refreshed", { detail: { retrievedAt: state.retrievedAt, date: state.date } }));
       state.getRate = async code => Number.isFinite(rates[code])
         ? ({ rate: rates[code], date: dates[code], source: "Frankfurter" }) : null;
       return state;
     })
     .catch(error => {
-      state.status = "unavailable";
-      state.error = String(error && error.message || error);
-      state.getRate = async () => null;
+      state.lastError = String(error && error.message || error);
+      if (!Object.keys(state.rates).length) {
+        state.status = "unavailable";
+        state.error = state.lastError;
+        state.getRate = async () => null;
+      }
       return state;
     });
+
+  // Load the newest reference observations on every visit, then refresh every
+  // six hours while open. Recheck on return to the tab after a 30-minute gap.
+  state.ready = refresh();
+  setInterval(() => { refresh(); }, 6 * 60 * 60 * 1000);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && state.retrievedAt && Date.now() - Date.parse(state.retrievedAt) > 30 * 60 * 1000) refresh();
+  });
 })();
