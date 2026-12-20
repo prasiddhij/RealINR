@@ -1,6 +1,6 @@
 "use strict";
 (() => {
-  const snapshotUrl = new URL("rates/latest.json?v=published-daily-snapshot-20261220-3", document.baseURI);
+  const snapshotUrl = new URL("rates/latest.json?v=frankfurter-reference-20261220-1", document.baseURI);
   const state = window.RealINRRateData = {
     rates: {}, date: null, retrievedAt: null, source: null, status: "loading"
   };
@@ -12,7 +12,7 @@
       return response.json();
     })
     .then(data => {
-      if (!["ExchangeRate-API", "Frankfurter"].includes(data.source) ||
+      if (!["Frankfurter"].includes(data.source) ||
           data.base_currency !== "INR" || typeof data.rate_date !== "string" ||
           !data.rates || typeof data.rates !== "object") {
         throw new Error("Invalid daily rate snapshot metadata");
