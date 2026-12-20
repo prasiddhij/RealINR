@@ -17,7 +17,7 @@
       const rates = {}, dates = {};
       for (const row of rows) {
         if (!row || row.base !== "INR" || !currencies.includes(row.quote) ||
-            typeof row.date !== "string" || !/^\\d{4}-\\d{2}-\\d{2}$/.test(row.date)) {
+            typeof row.date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(row.date)) {
           throw new Error("Invalid Frankfurter observation");
         }
         const unitsPerInr = Number(row.rate);
