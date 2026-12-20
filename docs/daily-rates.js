@@ -40,23 +40,24 @@
     })
     .catch(async () => {
       // Recover directly from Frankfurter if the published static snapshot is unavailable.
-      const response = await fetch("https://api.frankfurter.dev/v1/latest?base=INR", {
+      const response = await fetch("https://api.frankfurter.dev/v2/rates?base=INR", {
         cache: "no-store",
         signal: controller.signal
       });
       if (!response.ok) throw new Error("Frankfurter latest-rate request failed");
-      const data = await response.json();
-      if (data.base !== "INR" || typeof data.date !== "string" || !data.rates) {
-        throw new Error("Invalid Frankfurter latest-rate response");
-      }
+      const rows = await response.json();
+      if (!Array.isArray(rows) || !rows.length) throw new Error("Invalid Frankfurter v2 response");
       const rates = {};
-      for (const [code, raw] of Object.entries(data.rates)) {
-        const unitsPerInr = Number(raw);
-        if (/^[A-Z]{3}$/.test(code) && Number.isFinite(unitsPerInr) && unitsPerInr > 0) {
+      let rateDate = null;
+      for (const row of rows) {
+        const code = String(row.quote || "").toUpperCase();
+        const unitsPerInr = Number(row.rate);
+        if (row.base === "INR" && /^[A-Z]{3}$/.test(code) && Number.isFinite(unitsPerInr) && unitsPerInr > 0) {
           rates[code] = 1 / unitsPerInr;
+          if (typeof row.date === "string" && (!rateDate || row.date > rateDate)) rateDate = row.date;
         }
       }
-      return apply(rates, data.date, new Date().toISOString());
+      return apply(rates, rateDate, new Date().toISOString());
     })
     .catch(() => {
       window.RealINRRateData.status = "unavailable";
