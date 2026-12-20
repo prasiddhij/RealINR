@@ -87,7 +87,7 @@ def main() -> None:
 
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     temporary = OUTPUT.with_suffix(".json.tmp")
-    temporary.write_text(json.dumps(snapshot, indent=2) + "\\n", encoding="utf-8")
+    temporary.write_text(json.dumps(snapshot, indent=2) + "\n", encoding="utf-8")
     temporary.replace(OUTPUT)
     print(f"Updated {OUTPUT} for {snapshot['rate_date']} with {len(snapshot['rates'])} currencies")
 
