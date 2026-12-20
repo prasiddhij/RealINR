@@ -29,8 +29,8 @@
       const clear = document.createElement("button");
       clear.type = "button";
       clear.className = "utility-btn realinr-clear-numbers";
-      clear.textContent = "Clear numbers";
-      clear.setAttribute("aria-label", "Clear inputs and calculated results in this section");
+      clear.textContent = "Clear";
+      clear.setAttribute("aria-label", "Clear this calculation");
       clear.addEventListener("click", () => {
         card.querySelectorAll('input:not([type="button"]):not([type="submit"]):not([type="checkbox"]):not([type="radio"]), textarea').forEach((field) => {
           if (field.readOnly || field.disabled) return;
