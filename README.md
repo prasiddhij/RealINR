@@ -1,3 +1,7 @@
+## Support REALINR
+
+If REALINR is useful to you, consider supporting its continued development through [GitHub Sponsors](https://github.com/sponsors/prasiddhij).
+
 # REALINR
 
 **A payout and foreign-exchange research workspace for international freelancers.**
