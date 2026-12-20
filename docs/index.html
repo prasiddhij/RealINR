@@ -19,7 +19,7 @@ html:not(.realinr-layout-normalized) #payout-chain,
 html:not(.realinr-layout-normalized) #export-tax { display: none !important; }
 </style>
 <link rel="stylesheet" href="expansion.css?v=20261211-3"><link rel="stylesheet" href="navigation.css?v=20261211-5"><link rel="stylesheet" href="quant-lab.css?v=20261211-1">
-<link rel="stylesheet" href="execution-lab.css?v=20261211-1"><link rel="stylesheet" href="provider-monitor.css?v=evidence-ui-20261220-1"><link rel="stylesheet" href="payout-reconciliation.css?v=20261219-1"><link rel="stylesheet" href="research-studio.css?v=20261211-1"><link rel="stylesheet" href="empirical-validation.css?v=20261213-1"><link rel="stylesheet" href="tiered-fee-ui.css?v=precision-release-20261220-2"><link rel="stylesheet" href="portfolio-tools.css?v=20261219-1"><!-- Google Analytics 4: REALINR -->
+<link rel="stylesheet" href="execution-lab.css?v=20261211-1"><link rel="stylesheet" href="provider-monitor.css?v=evidence-ui-20261220-1"><link rel="stylesheet" href="calculation-transparency.css?v=20261220-1"><link rel="stylesheet" href="payout-reconciliation.css?v=20261219-1"><link rel="stylesheet" href="research-studio.css?v=20261211-1"><link rel="stylesheet" href="empirical-validation.css?v=20261213-1"><link rel="stylesheet" href="tiered-fee-ui.css?v=precision-release-20261220-2"><link rel="stylesheet" href="portfolio-tools.css?v=20261219-1"><!-- Google Analytics 4: REALINR -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-D4NP5RP6ML"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -60,6 +60,32 @@ html:not(.realinr-layout-normalized) #export-tax { display: none !important; }
     <article class="capability-card"><span class="capability-index">03 / REAL-WORLD RECONCILIATION</span><strong>Actual payout data not yet supplied</strong><small>No real payout dataset is included. Redacted observations and independent review are needed before accuracy or savings claims can be made.</small></article>
   </div>
   <p class="note"><strong>Tax distinction:</strong> GST charged on a provider fee is separate from GST treatment of the freelancer own export invoice. Neither is inferred from the other. See the <a href="PROVIDER_PUBLIC_SOURCE_REVIEW_2026-12-20.md">dated public-source review (20 Dec 2026)</a>, <a href="GST_METHODOLOGY.md">GST methodology</a>, <a href="PROVIDER_FEE_REGISTER.md">provider fee register</a>, <a href="PRICING_AND_GST_AUTOMATION.md">pricing and GST monitoring policy</a> and <a href="VALIDATION_PROTOCOL.md">validation protocol</a>.</p>
+</section>
+
+<section class="panel feature-section calculation-transparency" id="calculation-methodology" aria-labelledby="calculation-methodology-title">
+  <div class="section-heading"><div><small>CALCULATION TRANSPARENCY · ENGINEERING &amp; VALIDATION</small><h2 id="calculation-methodology-title">Understand every payout estimate</h2></div><span class="tag">REPRODUCIBLE MODEL</span></div>
+  <p class="monitor-intro">REALINR separates the exchange-rate reference, fee assumptions and tax inputs. The calculator does not present an illustrative model as a provider quote.</p>
+  <div class="capability-cards calculation-steps">
+    <article class="capability-card"><span class="capability-index">01 / INPUTS</span><strong>Start with an observable reference rate</strong><small>The invoice amount, currency and Frankfurter reference rate form the starting point. The reference rate is not an executable remittance quote.</small></article>
+    <article class="capability-card"><span class="capability-index">02 / DEDUCTIONS</span><strong>Apply each modelled fee separately</strong><small>Foreign-currency fees are deducted before conversion. FX markup adjusts the rate. Explicit INR deductions and tax inputs are applied afterwards.</small></article>
+    <article class="capability-card"><span class="capability-index">03 / ROUNDING</span><strong>Round monetary outputs to paise</strong><small>The browser engine uses fixed-point integer arithmetic and deterministic paise rounding. It does not fetch tariffs or infer tax liability.</small></article>
+  </div>
+  <div class="calculation-example">
+    <div><span class="capability-index">REPRODUCIBLE EXAMPLE</span><h3>USD 1,000 at a reference rate of ₹85.00</h3><p class="monitor-intro">Illustrative inputs only: 1% FX markup, USD 5 fixed fee, 2% invoice fee, ₹100 INR deduction and ₹150.71 explicit tax.</p></div>
+    <div class="table-wrap"><table><tbody>
+      <tr><th scope="row">Reference gross</th><td>₹85,000.00</td></tr>
+      <tr><th scope="row">Fee-adjusted amount</th><td>USD 975.00</td></tr>
+      <tr><th scope="row">Applied rate</th><td>₹84.15 / USD</td></tr>
+      <tr><th scope="row">Modelled gross INR</th><td>₹82,046.25</td></tr>
+      <tr><th scope="row">Explicit tax + INR deduction</th><td>₹250.71</td></tr>
+      <tr class="calculation-net"><th scope="row">Modelled net payout</th><td>₹81,795.54</td></tr>
+    </tbody></table></div>
+  </div>
+  <div class="calculation-proof">
+    <div><strong>What has been tested</strong><p class="monitor-intro">Deterministic browser-engine tests cover fixed and percentage fees, INR deductions, tier boundaries, invalid inputs and payout floors. They verify arithmetic behaviour, not provider tariff accuracy.</p></div>
+    <div class="calculation-links"><a href="CALCULATION_REPRODUCIBILITY.md">Read the calculation protocol ↗</a><a href="https://github.com/prasiddhij/RealINR/actions/workflows/tests.yml" target="_blank" rel="noopener noreferrer">View automated test workflow ↗</a><a href="PROVIDER_SOURCE_OF_TRUTH.md">Read provider approval policy ↗</a></div>
+  </div>
+  <p class="note">The example is a test fixture, not a live provider offer. Current provider defaults remain labelled illustrative and unverified until route-specific evidence is approved. <a href="PROVIDER_FEE_REGISTER.md">Inspect the fee register</a>.</p>
 </section>
 <div class="monitor-audit payout-reconciliation" id="payout-reconciliation">
   <div class="section-heading"><div><small>22 / PAYOUT RECONCILIATION</small><h2>Actual payout reconciliation</h2></div><span class="tag">LOCAL CSV AUDIT</span></div>
