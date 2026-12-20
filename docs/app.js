@@ -46,7 +46,7 @@ async function refreshRate(){
   rate=NaN;live=false;
   $("#rate").textContent="Rate unavailable";
   $("#rateDate").textContent="No Frankfurter reference rate available for "+currency;
-  $("#status").textContent="This currency is not available in Frankfurter's latest response. It is not replaced with a stale or illustrative number.";
+  $("#status").textContent="Frankfurter request failed: "+(window.RealINRRateData?.error||error.message||"unknown error")+". No stale or illustrative rate is used.";
   $("#ideal").textContent="—";
   $("#bestPayout").textContent="—";
   $("#totalCost").textContent="—";
