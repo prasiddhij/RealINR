@@ -9,7 +9,7 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=share-card-20261220-1"><link rel="stylesheet" href="expansion.css?v=20261211-3"><link rel="stylesheet" href="navigation.css?v=20261211-5"><link rel="stylesheet" href="quant-lab.css?v=20261211-1">
+<link rel="stylesheet" href="style.css?v=provider-evidence-ui-20261220-1"><link rel="stylesheet" href="expansion.css?v=20261211-3"><link rel="stylesheet" href="navigation.css?v=20261211-5"><link rel="stylesheet" href="quant-lab.css?v=20261211-1">
 <link rel="stylesheet" href="execution-lab.css?v=20261211-1"><link rel="stylesheet" href="provider-monitor.css?v=20261217-1"><link rel="stylesheet" href="payout-reconciliation.css?v=20261219-1"><link rel="stylesheet" href="research-studio.css?v=20261211-1"><link rel="stylesheet" href="empirical-validation.css?v=20261213-1"><link rel="stylesheet" href="tiered-fee-ui.css?v=precision-release-20261217-1"><link rel="stylesheet" href="portfolio-tools.css?v=20261219-1"><!-- Google Analytics 4: REALINR -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-D4NP5RP6ML"></script>
 <script>
@@ -44,6 +44,28 @@
     <div class="table-wrap"><table><thead><tr><th>CHECKED (IST)</th><th>SOURCES</th><th>UNAVAILABLE</th><th>CHANGED</th><th>REVIEW STATUS</th></tr></thead><tbody id="provider-audit-rows"><tr><td colspan="5">Loading audit history…</td></tr></tbody></table></div>
   </div>
   <p class="note">Open the <a href="pricing-monitor/latest.json">latest source report</a> or <a href="pricing-monitor/history.json">90-run audit history</a>. SWIFT remains quote-required because fees are bank- and route-specific.</p>
+</section>
+<section class="panel feature-section" id="provider-evidence-status" aria-labelledby="provider-evidence-title">
+  <div class="section-heading"><div><small>PROVIDER FEE GOVERNANCE</small><h2 id="provider-evidence-title">What is verified — and what is not</h2></div><span class="tag">EVIDENCE STATUS</span></div>
+  <p class="monitor-intro">A reachable pricing page is not proof that a calculator assumption is correct. All five provider defaults currently remain <strong>unverified</strong>: no dated, corridor-specific tariff evidence has been approved for these model inputs.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>PROVIDER</th><th>MODEL STATUS</th><th>MONITOR OBSERVATION</th><th>OFFICIAL SOURCE</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Wise</strong></td><td>Unverified</td><td>Source reachable; content change flagged for manual review.</td><td><a href="https://wise.com/in/pricing/receive" target="_blank" rel="noopener noreferrer">Receiving fees ↗</a> · <a href="https://wise.com/in/pricing/business/" target="_blank" rel="noopener noreferrer">Business pricing ↗</a></td></tr>
+        <tr><td><strong>Skydo</strong></td><td>Unverified</td><td>Source reachable; calculator assumptions still require route and tier reconciliation.</td><td><a href="https://www.skydo.com/pricing" target="_blank" rel="noopener noreferrer">Pricing ↗</a></td></tr>
+        <tr><td><strong>Payoneer</strong></td><td>Unverified</td><td>Automated source check unavailable; account-specific confirmation required.</td><td><a href="https://www.payoneer.com/en-in/about/pricing/" target="_blank" rel="noopener noreferrer">India pricing ↗</a></td></tr>
+        <tr><td><strong>PayPal</strong></td><td>Unverified</td><td>Source reachable; content change flagged for manual review.</td><td><a href="https://www.paypal.com/in/business/paypal-business-fees" target="_blank" rel="noopener noreferrer">India business fees ↗</a></td></tr>
+        <tr><td><strong>Bank SWIFT</strong></td><td>Quote required</td><td>No universal tariff; bank, route, account and charge option determine fees.</td><td>Obtain a dated bank quote for the exact transfer.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="capability-cards">
+    <article class="capability-card"><span class="capability-index">SOURCE MONITORING</span><strong>Reachability and changes</strong><small>Checks whether selected official pages can be reached and whether page content changed. It does not extract or certify a tariff.</small></article>
+    <article class="capability-card"><span class="capability-index">FEE VERIFICATION</span><strong>Human evidence review</strong><small>Requires a dated source, exact corridor, currency, rail, account scope and fee components before an assumption can be marked verified.</small></article>
+    <article class="capability-card"><span class="capability-index">RECONCILIATION</span><strong>Real payout records</strong><small>No real payout dataset is currently included. Redacted observations and independent review are needed before accuracy claims.</small></article>
+  </div>
+  <p class="note">The monitor never silently changes provider fees or GST rules. See the <a href="PROVIDER_FEE_REGISTER.md">provider fee register</a>, <a href="PRICING_AND_GST_AUTOMATION.md">pricing and GST monitoring policy</a> and <a href="VALIDATION_PROTOCOL.md">validation protocol</a> for the evidence required to promote a model input.</p>
 </section>
 <div class="monitor-audit payout-reconciliation" id="payout-reconciliation">
   <div class="section-heading"><div><small>22 / PAYOUT RECONCILIATION</small><h2>Actual payout reconciliation</h2></div><span class="tag">LOCAL CSV AUDIT</span></div>
