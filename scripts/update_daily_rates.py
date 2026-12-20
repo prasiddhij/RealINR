@@ -22,12 +22,12 @@ def build_snapshot(payload, retrieved_at: str) -> dict:
     if not isinstance(payload, list) or not payload:
         raise ValueError("Frankfurter returned an empty or invalid response")
     raw_rates: dict[str, Decimal] = {}
-    dates: set[str] = set()
+    dates: dict[str, str] = {}
     for row in payload:
         if not isinstance(row, dict) or row.get("base") != "INR":
             raise ValueError("Unexpected Frankfurter base currency")
         date, quote = row.get("date"), row.get("quote")
-        if not isinstance(date, str) or quote not in CURRENCIES:
+        if not isinstance(date, str) or len(date) != 10 or quote not in CURRENCIES:
             raise ValueError("Frankfurter row has an invalid date or quote")
         try:
             value = Decimal(str(row.get("rate")))
@@ -35,32 +35,33 @@ def build_snapshot(payload, retrieved_at: str) -> dict:
                 raise InvalidOperation
         except (InvalidOperation, TypeError, ValueError):
             raise ValueError(f"Invalid Frankfurter rate for {quote}") from None
-        dates.add(date)
-        raw_rates[quote] = value
-    if len(dates) != 1:
-        raise ValueError("Frankfurter response contains mixed observation dates")
-    missing = set(CURRENCIES) - set(raw_rates)
-    if missing:
-        raise ValueError("Frankfurter response is missing currencies: " + ", ".join(sorted(missing)))
+        if quote not in dates or date > dates[quote]:
+            dates[quote] = date
+            raw_rates[quote] = value
+    if not raw_rates:
+        raise ValueError("Frankfurter returned no usable currency observations")
     rates = {code: float(Decimal("1") / value) for code, value in raw_rates.items()}
-    rate_date = next(iter(dates))
-    canonical = json.dumps(rates, sort_keys=True, separators=(",", ":")).encode()
+    latest_date = max(dates.values())
+    canonical = json.dumps(
+        {"rates": rates, "dates": dates}, sort_keys=True, separators=(",", ":")
+    ).encode()
     return {
         "source": "Frankfurter",
         "source_url": FRANKFURTER_API,
         "base_currency": "INR",
         "quote_convention": "INR per one unit of foreign currency",
-        "rate_date": rate_date,
+        "rate_date": latest_date,
+        "rate_dates": dates,
         "source_updated_at": None,
         "retrieved_at_utc": retrieved_at,
         "rates": rates,
         "rates_sha256": hashlib.sha256(canonical).hexdigest(),
-        "limitations": "Frankfurter daily reference rates, not executable bank or payment-provider quotes. The observation date is the latest available reference publication date."
+        "limitations": "Frankfurter daily reference rates, not executable bank or payment-provider quotes. Each currency uses its own latest published observation date; retrieval time is recorded separately."
     }
 
 
 def main() -> None:
-    request = Request(FRANKFURTER_API, headers={"User-Agent": "REALINR-Frankfurter-reference-refresh/3.0"})
+    request = Request(FRANKFURTER_API, headers={"User-Agent": "REALINR-Frankfurter-reference-refresh/4.0"})
     with urlopen(request, timeout=30) as response:
         if response.status != 200:
             raise RuntimeError(f"Frankfurter returned HTTP {response.status}")
@@ -70,7 +71,7 @@ def main() -> None:
     temporary = OUTPUT.with_suffix(".json.tmp")
     temporary.write_text(json.dumps(snapshot, indent=2) + chr(10), encoding="utf-8")
     temporary.replace(OUTPUT)
-    print(f"Published {len(snapshot['rates'])} Frankfurter INR reference rates for {snapshot['rate_date']}")
+    print(f"Published {len(snapshot['rates'])} Frankfurter INR reference rates; latest observation {snapshot['rate_date']}")
 
 
 if __name__ == "__main__":
