@@ -16,6 +16,26 @@ class DailyRateSnapshotTests(unittest.TestCase):
         self.assertEqual(result["base_currency"], "INR")
         self.assertEqual(result["source"], "Frankfurter")
         self.assertEqual(result["rate_date"], "2026-12-18")
+        self.assertEqual(result["rate_dates"]["USD"], "2026-12-18")
+
+    def test_keeps_currency_specific_observation_dates(self):
+        rows = frankfurter_payload()
+        rows[0]["date"] = "2026-12-19"
+        result = build_snapshot(rows, "2026-12-20T03:00:00+00:00")
+        self.assertEqual(result["rate_dates"]["AUD"], "2026-12-19")
+        self.assertEqual(result["rate_dates"]["USD"], "2026-12-18")
+        self.assertEqual(result["rate_date"], "2026-12-19")
+
+    def test_keeps_newest_duplicate_observation_per_currency(self):
+        rows = frankfurter_payload()
+        rows.append({"base": "INR", "quote": "USD", "rate": 0.02, "date": "2026-12-19"})
+        result = build_snapshot(rows, "now")
+        self.assertEqual(result["rate_dates"]["USD"], "2026-12-19")
+        self.assertEqual(result["rates"]["USD"], 50.0)
+
+    def test_allows_partial_currency_coverage(self):
+        result = build_snapshot(frankfurter_payload()[:-1], "now")
+        self.assertNotIn(CURRENCIES[-1], result["rates"])
 
     def test_rejects_wrong_base(self):
         rows = frankfurter_payload()
@@ -23,19 +43,9 @@ class DailyRateSnapshotTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             build_snapshot(rows, "now")
 
-    def test_rejects_missing_currency(self):
-        with self.assertRaises(ValueError):
-            build_snapshot(frankfurter_payload()[:-1], "now")
-
     def test_rejects_invalid_rate(self):
         rows = frankfurter_payload()
         rows[0]["rate"] = 0
-        with self.assertRaises(ValueError):
-            build_snapshot(rows, "now")
-
-    def test_rejects_mixed_dates(self):
-        rows = frankfurter_payload()
-        rows[0]["date"] = "2026-12-17"
         with self.assertRaises(ValueError):
             build_snapshot(rows, "now")
 
