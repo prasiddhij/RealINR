@@ -1,39 +1,44 @@
 "use strict";
 (() => {
-  const snapshotUrl = new URL("rates/latest.json?v=frankfurter-reference-20261220-1", document.baseURI);
+  const currencies = ["AUD","BRL","CAD","CHF","CNY","CZK","DKK","EUR","GBP","HKD","HUF","IDR","ILS","ISK","JPY","KRW","MXN","MYR","NOK","NZD","PHP","PLN","RON","SEK","SGD","THB","TRY","USD","ZAR"];
+  const endpoint = "https://api.frankfurter.dev/v2/rates?base=INR&quotes=" + currencies.join(",");
   const state = window.RealINRRateData = {
-    rates: {}, date: null, retrievedAt: null, source: null, status: "loading"
+    rates: {}, date: null, retrievedAt: null, source: "Frankfurter", status: "loading"
   };
-  state.ready = fetch(snapshotUrl.toString(), { cache: "no-store" })
+  state.ready = fetch(endpoint, { cache: "no-store", headers: { "Accept": "application/json" } })
     .then(response => {
-      if (!response.ok) throw new Error("Daily rate snapshot unavailable: HTTP " + response.status);
+      if (!response.ok) throw new Error("Frankfurter HTTP " + response.status);
       const type = response.headers.get("content-type") || "";
-      if (!type.toLowerCase().includes("json")) throw new Error("Expected JSON daily rate snapshot");
+      if (!type.toLowerCase().includes("json")) throw new Error("Frankfurter did not return JSON");
       return response.json();
     })
-    .then(data => {
-      if (!["Frankfurter"].includes(data.source) ||
-          data.base_currency !== "INR" || typeof data.rate_date !== "string" ||
-          !data.rates || typeof data.rates !== "object") {
-        throw new Error("Invalid daily rate snapshot metadata");
-      }
+    .then(rows => {
+      if (!Array.isArray(rows) || !rows.length) throw new Error("Frankfurter returned no observations");
+      const dates = new Set();
       const rates = {};
-      for (const [code, raw] of Object.entries(data.rates)) {
-        const value = Number(raw);
-        if (/^[A-Z]{3}$/.test(code) && Number.isFinite(value) && value > 0) rates[code] = value;
+      for (const row of rows) {
+        if (!row || row.base !== "INR" || !currencies.includes(row.quote) || typeof row.date !== "string") {
+          throw new Error("Invalid Frankfurter observation");
+        }
+        const unitsPerInr = Number(row.rate);
+        if (!Number.isFinite(unitsPerInr) || unitsPerInr <= 0) throw new Error("Invalid Frankfurter rate");
+        dates.add(row.date);
+        rates[row.quote] = 1 / unitsPerInr;
       }
-      if (!Object.keys(rates).length) throw new Error("Daily rate snapshot contains no valid rates");
+      if (dates.size !== 1) throw new Error("Frankfurter returned inconsistent observation dates");
+      if (currencies.some(code => !Number.isFinite(rates[code]))) {
+        throw new Error("Frankfurter response is missing one or more requested currencies");
+      }
       state.rates = rates;
-      state.date = data.rate_date;
-      state.retrievedAt = data.retrieved_at_utc || null;
-      state.source = data.source;
-      state.sourceUpdatedAt = data.source_updated_at || null;
+      state.date = [...dates][0];
+      state.retrievedAt = new Date().toISOString();
       state.status = "loaded";
-      state.getRate = async code => ({ rate: rates[code] || null, date: state.date, source: state.source });
+      state.getRate = async code => ({ rate: rates[code] || null, date: state.date, source: "Frankfurter" });
       return state;
     })
-    .catch(() => {
+    .catch(error => {
       state.status = "unavailable";
+      state.error = String(error && error.message || error);
       state.getRate = async () => null;
       return state;
     });
