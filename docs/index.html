@@ -11,7 +11,8 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=provider-evidence-ui-20261220-1">
 <style id="layout-stability-guard">
-/* Keep sections that are relocated by layout-order.js out of the initial paint. */
+/* Prevent the pre-normalised document order from flashing before layout-order.js finishes. */
+html:not(.realinr-layout-normalized) body { visibility: hidden; }
 html:not(.realinr-layout-normalized) #provider-monitor,
 html:not(.realinr-layout-normalized) #provider-evidence-status,
 html:not(.realinr-layout-normalized) #payout-reconciliation,
@@ -199,4 +200,4 @@ html:not(.realinr-layout-normalized) #export-tax { display: none !important; }
 </nav>
 </footer>
 </main><script src="daily-rates.js?v=automatic-refresh-6h-20261220-1"></script>
-<script src="tiered-fee-engine.js?v=20261217-2"></script><script src="app.js?v=share-card-20261220-1"></script><script src="portfolio-tools.js?v=20261219-1"></script><script src="provider-monitor.js?v=20261219-evidence-1"></script><script src="tiered-fee-ui.js?v=continuous-topics-20261219-1"></script><script src="expansion.js?v=gst-rates-reference-20261217-1"></script><script src="quant-lab.js?v=spot-sync-20261217-3"></script><script src="execution-lab.js?v=continuous-topics-20261219-1"></script><script src="research-studio.js?v=continuous-topics-20261219-1"></script><script src="empirical-validation.js?v=continuous-topics-20261219-1"></script><script src="navigation.js?v=provider-governance-order-20261220-4"></script><script src="layout-order.js?v=provider-governance-order-20261220-4"></script><script src="payout-reconciliation.js?v=20261219-1"></script><script src="clear-controls.js?v=20261220-1"></script></body></html>
+<script src="tiered-fee-engine.js?v=20261217-2"></script><script src="app.js?v=20261220-stable-layout-2"></script><script src="portfolio-tools.js?v=20261219-1"></script><script src="provider-monitor.js?v=20261219-evidence-1"></script><script src="tiered-fee-ui.js?v=continuous-topics-20261219-1"></script><script src="expansion.js?v=gst-rates-reference-20261217-1"></script><script src="quant-lab.js?v=spot-sync-20261217-3"></script><script src="execution-lab.js?v=continuous-topics-20261219-1"></script><script src="research-studio.js?v=continuous-topics-20261219-1"></script><script src="empirical-validation.js?v=continuous-topics-20261219-1"></script><script src="navigation.js?v=20261220-stable-layout-2"></script><script src="layout-order.js?v=20261220-stable-layout-2"></script><script src="payout-reconciliation.js?v=20261219-1"></script><script src="clear-controls.js?v=20261220-clear-2"></script></body></html>
