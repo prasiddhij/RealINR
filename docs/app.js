@@ -46,7 +46,11 @@ async function refreshRate(){
   $("#rate").textContent="Rate unavailable";
   $("#rateDate").textContent="No validated daily rate available for "+currency;
   $("#status").textContent="This currency is not present in the latest validated daily snapshot. It is not replaced with a stale or illustrative number.";
-  calculate();
+  $("#ideal").textContent="—";
+  $("#bestPayout").textContent="—";
+  $("#totalCost").textContent="—";
+  $("#bestMethod").textContent="Unavailable";
+  $("#rows").replaceChildren();
  }
 }
 function watchlist(){const chosen=["USD","EUR","GBP","AUD","CAD","SGD"];$("#watchlist").innerHTML=chosen.map(c=>'<div><span>'+c+'</span><strong>'+(Number.isFinite(latestRates[c])?fmt(latestRates[c]):"—")+'</strong></div>').join("");}
