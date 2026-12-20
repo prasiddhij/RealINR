@@ -30,14 +30,9 @@ All browser-side tools run locally. No login, server-side database, cloud sync o
 
 ## Reference-rate data
 
-The static application uses two distinct rate sources:
+The static application uses Frankfurter v2 as its sole daily reference-rate source. The scheduled updater requests the latest available INR-base observations from `https://api.frankfurter.dev/v2/rates?base=INR&quotes=...`, validates complete currency coverage and a consistent observation date, then inverts each foreign-currency-units-per-INR observation into INR per one unit of foreign currency. The resulting dated snapshot is published at `docs/rates/latest.json`; the browser loads only that validated snapshot and does not silently switch to another provider.
 
-- **Primary daily conversion feed:** ExchangeRate-API open-access endpoint, `https://open.er-api.com/v6/latest/INR`. The browser requests the INR-base feed once, validates the response metadata and positive rates, then inverts each foreign-currency-units-per-INR observation into INR per one unit of foreign currency. The source refreshes daily and requires visible attribution; the site links to the provider. Rates are fetched in the browser for conversion and are not copied into a separately republished rate dataset.
-- **Reference/history source:** Frankfurter v2. Latest pair: `https://api.frankfurter.dev/v2/rate/{BASE}/{QUOTE}`; historical series: `https://api.frankfurter.dev/v2/rates?from={START}&to={END}&base={CURRENCY}&quotes=INR`; currency catalogue: `https://api.frankfurter.dev/v2/currencies`.
-
-The primary feed supplies the estimator, currency watchlist and batch conversion. The dated Frankfurter snapshot and v2 API are fallback reference sources if the primary feed is unavailable. The interface identifies the source and observation date; it does not silently substitute hard-coded demonstration rates. Missing or unsupported currencies remain unavailable. Historical charts continue to use Frankfurter time-series observations.
-
-Neither source provides executable bank or payment-provider quotes. Daily rates can differ from intraday market prices, card-network rates and the amount ultimately received after fees. See the [ExchangeRate-API open-access documentation](https://www.exchangerate-api.com/docs/free) and [Frankfurter API overview](https://frankfurter.dev/).
+Frankfurter publishes reference data on business days, so weekends and market holidays may retain the most recent available observation date. Unsupported or missing currencies remain unavailable. Historical charts may continue to use Frankfurter time-series observations. These are reference rates, not executable bank or payment-provider quotes. Daily rates can differ from intraday market prices, card-network rates and the amount ultimately received after fees. See the [ExchangeRate-API open-access documentation](https://www.exchangerate-api.com/docs/free) and [Frankfurter API overview](https://frankfurter.dev/).
 
 ## Calculation flow
 
