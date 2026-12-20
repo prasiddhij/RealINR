@@ -1,5 +1,7 @@
 name: Deploy RealINR to GitHub Pages
 
+# Publish the complete docs/ site whenever a site or deployment workflow change lands.
+
 on:
   push:
     branches: [main]
