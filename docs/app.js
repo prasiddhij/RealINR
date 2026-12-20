@@ -70,7 +70,7 @@ async function loadWatch(){
  }catch(_){}
  watchlist();
 }
-$("#calcForm").addEventListener("submit",e=>{e.preventDefault();calculate();});$("#amount").addEventListener("input",calculate);$("#currency").addEventListener("change",refreshRate);document.querySelectorAll("[data-amount]").forEach(b=>b.addEventListener("click",()=>{$("#amount").value=b.dataset.amount;calculate();}));
+$("#calcForm").addEventListener("submit",e=>{e.preventDefault();calculate();});$("#amount").addEventListener("input",calculate);$("#currency").addEventListener("change",refreshRate);window.addEventListener("realinr:daily-rates-refreshed",()=>{refreshRate();loadWatch();});document.querySelectorAll("[data-amount]").forEach(b=>b.addEventListener("click",()=>{$("#amount").value=b.dataset.amount;calculate();}));
 let theme="dark";try{theme=localStorage.getItem("realinr-theme")||"dark";}catch(_){}function applyTheme(t){document.body.classList.toggle("light",t==="light");$("#themeToggle").textContent=t==="light"?"☾ Dark mode":"☼ Light mode";}applyTheme(theme);$("#themeToggle").onclick=()=>{theme=document.body.classList.contains("light")?"dark":"light";applyTheme(theme);try{localStorage.setItem("realinr-theme",theme);}catch(_){}};
 function csvDownload(name,rows){const csv=rows.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n");const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);}
 $("#exportCsv").onclick=()=>csvDownload("realinr-payout-comparison.csv",[["Provider","Applied INR rate","Provider GST / tax estimate INR","Estimated deductions INR","Net payout INR"],...results.map(r=>[r.name,r.applied,r.tax,r.cost,r.net])]);
