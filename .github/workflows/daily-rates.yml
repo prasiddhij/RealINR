@@ -32,12 +32,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main
           token: ${{ secrets.GITHUB_TOKEN }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Fetch and validate latest available reference rates
         run: python scripts/update_daily_rates.py
+      - name: Validate generated snapshot JSON
+        run: python -m json.tool docs/rates/latest.json > /dev/null
       - name: Test daily-rate conversion and validation
         run: python -m unittest discover -s tests -p 'test_daily_rates.py' -v
       - name: Commit updated daily snapshot
