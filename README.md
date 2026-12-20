@@ -338,6 +338,6 @@ The new arithmetic tests are in [`tests/test_financial_engine.py`](tests/test_fi
 
 A GitHub Actions workflow at `.github/workflows/daily-rates.yml` refreshes the published snapshot using **Frankfurter v2 as the sole source**. It validates the INR base, configured currency coverage and a single consistent observation date, converts the rates into INR per one unit of foreign currency, and commits `docs/rates/latest.json` when the data changes. The GitHub Pages application loads this snapshot and does not substitute another provider or hard-coded demonstration rates. Frankfurter publishes daily reference observations on business days, so weekends and market holidays may retain the latest available publication date. These are reference rates, not executable provider quotes.
 
----
+## Author
 
-**Author:** Prasiddhi B
+Prasiddhi B
