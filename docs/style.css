@@ -52,3 +52,16 @@ body.light .capability-card{background:#fff}
 .footer-governance a:hover,.footer-governance a:focus-visible{color:var(--green);border-color:currentColor}
 .footer-governance a:focus-visible{outline:2px solid var(--green);outline-offset:4px;border-radius:2px}
 @media(max-width:600px){.footer-top{flex-direction:column;gap:6px}.footer-governance{gap:12px 16px}}
+
+/* Payout route estimator and export-tax explainer */
+.payout-chain,.export-tax{margin:28px 0}
+.route-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:20px 0}
+.route-grid label{display:flex;flex-direction:column;gap:7px;font-size:.72rem;letter-spacing:.06em;color:var(--muted)}
+.route-grid input,.route-grid select{width:100%;min-width:0;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2,var(--panel));color:var(--text);font:inherit;letter-spacing:normal}
+.route-results{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+.route-results>div{padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2,rgba(128,128,128,.06));min-width:0}
+.route-results small{display:block;color:var(--muted);font-size:.66rem;letter-spacing:.07em;margin-bottom:8px}
+.route-results strong{display:block;overflow-wrap:anywhere;font-size:1.05rem}
+.payout-chain .subhead{margin-top:26px}
+@media(max-width:760px){.route-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.route-results{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.route-grid,.route-results{grid-template-columns:1fr}}
