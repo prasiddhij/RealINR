@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "test:calc": "node --test tests/tiered-fee-engine.test.cjs",
     "test:e2e": "playwright test"
   },
   "devDependencies": {
