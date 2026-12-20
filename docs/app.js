@@ -14,6 +14,21 @@ const providers=[
 {name:"Indian Bank (SWIFT)",markup:0,flat:0,fira:0,evidenceLabel:"Not ranked · bank-specific tariff and FX spread required",rankable:false,feeRules:()=>[]}
 ];
 const $=s=>document.querySelector(s), fmt=n=>"₹"+Number(n).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2}), nfmt=n=>Number(n).toLocaleString("en-IN",{maximumFractionDigits:4});
+ // Privacy-minimised product analytics: no invoice values, currencies, provider choices,
+ // client details, saved records or persistent user identifiers are transmitted.
+ function trackRealINREvent(name, params={}) {
+  if (typeof window.gtag !== "function") return;
+  window.gtag("event", name, params);
+ }
+ try {
+  const key="realinr-visit-ledger-v1";
+  const now=Date.now();
+  const previous=Number(localStorage.getItem(key)||0);
+  const returning=Number.isFinite(previous)&&previous>0&&now-previous<90*24*60*60*1000;
+  localStorage.setItem(key,String(now));
+  trackRealINREvent("realinr_visit",{visit_type:returning?"returning":"first_observed"});
+ } catch (_) {}
+
 async function fetchJson(url,timeoutMs=8000){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),timeoutMs);try{const response=await fetch(url,{signal:controller.signal,cache:"no-store"});if(!response.ok)throw Error("HTTP "+response.status);const type=response.headers.get("content-type")||"";if(!type.toLowerCase().includes("json"))throw Error("Expected JSON response");return await response.json();}finally{clearTimeout(timer);}}
 let rate=NaN,live=false,results=[],ideal=0,latestRates={},providerSourceReport=null,taxSettings={serviceMode:"not_modelled",serviceRate:18,providerFeeRate:0};
 const providerSourceKeys={"Wise":["wise_india_receive","wise_india_business"],"Skydo":["skydo"],"Payoneer":["payoneer_india"],"PayPal":["paypal_india"],"Indian Bank (SWIFT)":[]};
@@ -95,7 +110,7 @@ async function loadWatch(){
  }catch(_){}
  watchlist();
 }
-$("#calcForm").addEventListener("submit",e=>{e.preventDefault();calculate();});$("#amount").addEventListener("input",calculate);$("#currency").addEventListener("change",refreshRate);window.addEventListener("realinr:daily-rates-refreshed",()=>{refreshRate();loadWatch();});document.querySelectorAll("[data-amount]").forEach(b=>b.addEventListener("click",()=>{$("#amount").value=b.dataset.amount;calculate();}));
+$("#calcForm").addEventListener("submit",e=>{e.preventDefault();calculate();trackRealINREvent("realinr_calculation_completed");});$("#amount").addEventListener("input",calculate);$("#currency").addEventListener("change",refreshRate);window.addEventListener("realinr:daily-rates-refreshed",()=>{refreshRate();loadWatch();});document.querySelectorAll("[data-amount]").forEach(b=>b.addEventListener("click",()=>{$("#amount").value=b.dataset.amount;calculate();}));
 let theme="dark";try{theme=localStorage.getItem("realinr-theme")||"dark";}catch(_){}function applyTheme(t){document.body.classList.toggle("light",t==="light");$("#themeToggle").textContent=t==="light"?"☾ Dark mode":"☼ Light mode";}applyTheme(theme);$("#themeToggle").onclick=()=>{theme=document.body.classList.contains("light")?"dark":"light";applyTheme(theme);try{localStorage.setItem("realinr-theme",theme);}catch(_){}};
 function csvDownload(name,rows){const csv=rows.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n");const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);}
 $("#exportCsv").onclick=()=>csvDownload("realinr-payout-comparison.csv",[["Provider","Applied INR rate","Provider GST / tax estimate INR","Estimated deductions INR","Net payout INR"],...results.map(r=>[r.name,r.applied,r.tax,r.cost,r.net])]);
