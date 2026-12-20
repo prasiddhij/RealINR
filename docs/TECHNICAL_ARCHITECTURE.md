@@ -30,15 +30,14 @@ All browser-side tools run locally. No login, server-side database, cloud sync o
 
 ## Reference-rate data
 
-The static application uses the Frankfurter v2 API for live reference-rate retrieval:
+The static application uses two distinct rate sources:
 
-- Latest pair: `https://api.frankfurter.dev/v2/rate/{BASE}/{QUOTE}`
-- Historical series: `https://api.frankfurter.dev/v2/rates?from={START}&to={END}&base={CURRENCY}&quotes=INR`
-- Currency catalogue: `https://api.frankfurter.dev/v2/currencies`
+- **Primary daily conversion feed:** ExchangeRate-API open-access endpoint, `https://open.er-api.com/v6/latest/INR`. The browser requests the INR-base feed once, validates the response metadata and positive rates, then inverts each foreign-currency-units-per-INR observation into INR per one unit of foreign currency. The source refreshes daily and requires visible attribution; the site links to the provider. Rates are fetched in the browser for conversion and are not copied into a separately republished rate dataset.
+- **Reference/history source:** Frankfurter v2. Latest pair: `https://api.frankfurter.dev/v2/rate/{BASE}/{QUOTE}`; historical series: `https://api.frankfurter.dev/v2/rates?from={START}&to={END}&base={CURRENCY}&quotes=INR`; currency catalogue: `https://api.frankfurter.dev/v2/currencies`.
 
-The browser validates the returned base and quote codes, publication date and positive numeric rate before using an observation. The daily static snapshot remains the first lookup path for supported currencies; a direct v2 pair request is used when a currency is not present in that snapshot. Batch conversion resolves each invoice currency independently and excludes unsupported or unavailable rates rather than substituting a stale demonstration value. Historical-chart failures display an availability message rather than inventing data.
+The primary feed supplies the estimator, currency watchlist and batch conversion. The dated Frankfurter snapshot and v2 API are fallback reference sources if the primary feed is unavailable. The interface identifies the source and observation date; it does not silently substitute hard-coded demonstration rates. Missing or unsupported currencies remain unavailable. Historical charts continue to use Frankfurter time-series observations.
 
-Frankfurter provides daily reference observations from central-bank and other published sources. It does not provide executable bank or payment-provider quotes, and its public API has no SLA. Cache observations with their publication date for reproducible reporting. See the [Frankfurter API overview](https://frankfurter.dev/).
+Neither source provides executable bank or payment-provider quotes. Daily rates can differ from intraday market prices, card-network rates and the amount ultimately received after fees. See the [ExchangeRate-API open-access documentation](https://www.exchangerate-api.com/docs/free) and [Frankfurter API overview](https://frankfurter.dev/).
 
 ## Calculation flow
 
@@ -77,7 +76,7 @@ The existing tiered GST calculation is a prototype implementation of supplied as
 
 - Saved calculations use localStorage in the current browser profile. They are not synced or backed up.
 - The invoice draft is assembled in the browser and opened in a new window for printing. It does not submit, email or register an invoice.
-- Batch conversion uses the live rate for the currently selected currency and fallback estimates for other currencies in this version; the output labels this limitation.
+- Batch conversion resolves each invoice currency independently from the validated daily feed or dated reference fallback; unavailable currencies are excluded from the total and identified.
 - No credentials, payment details or financial-account connections are required. Avoid collecting sensitive personal or payment information.
 - Provider overrides and invoice records are browser-local and are not synced or backed up. The tracker does not issue reminders or connect to accounting software.
 - Forecasts assume rates and fee settings remain unchanged; they are planning scenarios, not earnings guarantees.
