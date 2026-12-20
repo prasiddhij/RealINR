@@ -1,6 +1,8 @@
-"""Fetch and validate Frankfurter v2 daily INR reference-rate observations.
+"""Build the published INR reference-rate snapshot from a daily FX feed.
 
-These are published reference observations, not executable remittance quotes.
+Primary: ExchangeRate-API open-access daily INR-base feed.
+Fallback: Frankfurter v2 daily central-bank reference observations.
+Rates are indicative references, not executable payout quotes.
 """
 from __future__ import annotations
 
@@ -18,62 +20,103 @@ CURRENCIES = (
     "TRY", "USD", "ZAR",
 )
 OPTIONAL_CURRENCIES = {"BGN"}
-QUOTES = ",".join(code for code in CURRENCIES if code not in OPTIONAL_CURRENCIES)
-API = f"https://api.frankfurter.dev/v2/rates?base=INR&quotes={QUOTES}"
+PRIMARY_API = "https://open.er-api.com/v6/latest/INR"
+FRANKFURTER_API = "https://api.frankfurter.dev/v2/rates?base=INR&quotes=" + ",".join(
+    code for code in CURRENCIES if code not in OPTIONAL_CURRENCIES
+)
 OUTPUT = Path(__file__).resolve().parents[1] / "docs" / "rates" / "latest.json"
 
 
-def build_snapshot(payload: list[dict], retrieved_at: str) -> dict:
-    if not isinstance(payload, list) or not payload:
-        raise ValueError("Unexpected Frankfurter v2 response: expected rate rows")
-
+def _validated_rates(raw_rates: dict) -> dict[str, float]:
     rates: dict[str, float] = {}
-    dates: set[str] = set()
-    for row in payload:
-        if not isinstance(row, dict) or row.get("base") != "INR":
-            raise ValueError("Unexpected Frankfurter v2 base currency")
-        date = row.get("date")
-        quote = row.get("quote")
-        if not isinstance(date, str) or not isinstance(quote, str):
-            raise ValueError("Frankfurter v2 row is missing date or quote")
-        dates.add(date)
+    for code in CURRENCIES:
+        if code in OPTIONAL_CURRENCIES and code not in raw_rates:
+            continue
         try:
-            units_per_inr = Decimal(str(row.get("rate")))
+            units_per_inr = Decimal(str(raw_rates[code]))
             if not units_per_inr.is_finite() or units_per_inr <= 0:
                 raise InvalidOperation
-            rates[quote] = float(Decimal("1") / units_per_inr)
-        except (InvalidOperation, TypeError, ValueError, ZeroDivisionError):
-            raise ValueError(f"Invalid source rate for {quote}") from None
+            rates[code] = float(Decimal("1") / units_per_inr)
+        except (InvalidOperation, TypeError, ValueError, ZeroDivisionError, KeyError):
+            raise ValueError(f"Missing or invalid source rate for {code}") from None
+    if len(rates) < len(CURRENCIES) - len(OPTIONAL_CURRENCIES):
+        raise ValueError("Insufficient currency coverage")
+    return rates
 
-    if len(dates) != 1:
-        raise ValueError("Frankfurter v2 response contains mixed observation dates")
-    missing = set(CURRENCIES) - OPTIONAL_CURRENCIES - set(rates)
-    if missing:
-        raise ValueError("Missing required source rates: " + ", ".join(sorted(missing)))
-    if any(code not in CURRENCIES for code in rates):
-        raise ValueError("Frankfurter returned an unexpected currency")
+
+def build_snapshot(payload, retrieved_at: str) -> dict:
+    if isinstance(payload, dict):
+        if payload.get("result") != "success" or payload.get("base_code") != "INR":
+            raise ValueError("Unexpected ExchangeRate-API response metadata")
+        raw_rates = payload.get("rates")
+        if not isinstance(raw_rates, dict):
+            raise ValueError("ExchangeRate-API response has no rates object")
+        rates = _validated_rates(raw_rates)
+        timestamp = payload.get("time_last_update_unix")
+        if not isinstance(timestamp, (int, float)) or timestamp <= 0:
+            raise ValueError("ExchangeRate-API response has no valid update timestamp")
+        rate_date = datetime.fromtimestamp(timestamp, timezone.utc).date().isoformat()
+        source = "ExchangeRate-API"
+        source_url = PRIMARY_API
+        source_updated_at = payload.get("time_last_update_utc")
+    elif isinstance(payload, list) and payload:
+        raw_rates: dict[str, float] = {}
+        dates: set[str] = set()
+        for row in payload:
+            if not isinstance(row, dict) or row.get("base") != "INR":
+                raise ValueError("Unexpected Frankfurter v2 base currency")
+            date, quote = row.get("date"), row.get("quote")
+            if not isinstance(date, str) or not isinstance(quote, str):
+                raise ValueError("Frankfurter row is missing date or quote")
+            dates.add(date)
+            try:
+                value = Decimal(str(row.get("rate")))
+                if not value.is_finite() or value <= 0:
+                    raise InvalidOperation
+                raw_rates[quote] = float(value)
+            except (InvalidOperation, TypeError, ValueError):
+                raise ValueError(f"Invalid Frankfurter rate for {quote}") from None
+        if len(dates) != 1:
+            raise ValueError("Frankfurter response contains mixed observation dates")
+        rates = _validated_rates(raw_rates)
+        rate_date = next(iter(dates))
+        source = "Frankfurter"
+        source_url = FRANKFURTER_API
+        source_updated_at = None
+    else:
+        raise ValueError("Unsupported or empty daily FX response")
 
     canonical = json.dumps(rates, sort_keys=True, separators=(",", ":")).encode()
     return {
-        "source": "Frankfurter",
-        "source_url": API,
+        "source": source,
+        "source_url": source_url,
         "base_currency": "INR",
         "quote_convention": "INR per one unit of foreign currency",
-        "rate_date": next(iter(dates)),
+        "rate_date": rate_date,
+        "source_updated_at": source_updated_at,
         "retrieved_at_utc": retrieved_at,
         "rates": rates,
         "rates_sha256": hashlib.sha256(canonical).hexdigest(),
-        "limitations": "Daily ECB reference rates; not live executable provider quotes. Weekend and holiday dates use the latest available publication."
+        "limitations": "Daily indicative reference rates, not executable bank or payment-provider quotes. Dates reflect the provider's last update or latest published reference observation."
     }
 
 
-def main() -> None:
-    request = Request(API, headers={"User-Agent": "REALINR-daily-reference-rate-refresh/2.0"})
+def _fetch_json(url: str):
+    request = Request(url, headers={"User-Agent": "REALINR-daily-reference-rate-refresh/2.0"})
     with urlopen(request, timeout=30) as response:
         if response.status != 200:
-            raise RuntimeError(f"Frankfurter returned HTTP {response.status}")
-        payload = json.loads(response.read().decode("utf-8"))
-    snapshot = build_snapshot(payload, datetime.now(timezone.utc).isoformat())
+            raise RuntimeError(f"Rate source returned HTTP {response.status}")
+        return json.loads(response.read().decode("utf-8"))
+
+
+def main() -> None:
+    retrieved = datetime.now(timezone.utc).isoformat()
+    try:
+        snapshot = build_snapshot(_fetch_json(PRIMARY_API), retrieved)
+        print("Using primary ExchangeRate-API daily feed")
+    except Exception as primary_error:
+        print(f"Primary daily feed unavailable ({primary_error}); trying Frankfurter fallback")
+        snapshot = build_snapshot(_fetch_json(FRANKFURTER_API), retrieved)
 
     if OUTPUT.exists():
         try:
@@ -87,9 +130,9 @@ def main() -> None:
 
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     temporary = OUTPUT.with_suffix(".json.tmp")
-    temporary.write_text(json.dumps(snapshot, indent=2) + "\n", encoding="utf-8")
+    temporary.write_text(json.dumps(snapshot, indent=2) + "\\n", encoding="utf-8")
     temporary.replace(OUTPUT)
-    print(f"Updated {OUTPUT} for {snapshot['rate_date']} with {len(snapshot['rates'])} currencies")
+    print(f"Updated {OUTPUT} from {snapshot['source']} for {snapshot['rate_date']} with {len(snapshot['rates'])} currencies")
 
 
 if __name__ == "__main__":
