@@ -1,50 +1,46 @@
-# Daily provider-pricing and GST monitoring
+# Daily provider-pricing and GST source monitoring
 
-REALINR now checks official source pages every day through GitHub Actions.
+The GitHub Actions workflow `.github/workflows/daily-pricing-tax-monitor.yml` is scheduled daily at 09:15 India Standard Time and can be run manually. It checks official provider pricing and GST source pages and publishes a report at [pricing-monitor/latest.json](pricing-monitor/latest.json).
 
-## Schedule
+## Latest monitor result
 
-- Daily at 09:15 India Standard Time.
-- Manual rerun is available from the GitHub Actions workflow.
+The latest committed report is timestamped **2026-12-20 09:45 UTC**. It records seven source checks:
 
-## Sources checked
+- Reachable: Wise receiving, Wise Business, Skydo, PayPal India and GST Council.
+- Unavailable: Payoneer India (HTTP 403) and CBIC Tax Information Portal (TLS certificate verification failure).
+- Content changes flagged for manual review: Wise receiving, Wise Business, PayPal India and GST Council.
+- No provider fee or GST rule was automatically overwritten.
 
-- Wise India receiving and business pricing pages.
-- Skydo official pricing.
-- Payoneer India pricing.
-- PayPal India merchant fees.
-- CBIC Tax Information Portal.
-- GST Council website.
+A reachable page means only that the monitor retrieved page content. A content hash change does not prove a tariff change. An unavailable page means the current check could not verify reachability; it must not be described as unchanged or fresh. The exact timestamp, hashes, excerpts and errors are recorded in the JSON report.
 
-The monitor stores the latest check time, HTTP content fingerprint, source availability, a short page excerpt and whether a page changed since the previous successful check. The report is published at [pricing-monitor/latest.json](pricing-monitor/latest.json).
+## What monitoring can and cannot establish
 
-## What happens when a source changes?
+The monitor detects source availability and content changes. It does not extract a complete applicable tariff, verify an account's eligibility, identify the effective date of every fee, reconcile a provider quote, or provide legal review of a GST notification.
 
-A changed source is flagged for review. A page fingerprint alone cannot establish a fee amendment: websites can change navigation, layout, marketing copy or unrelated content. Similarly, a GST Council recommendation or a changed portal page is not automatically an effective legal notification.
-
-REALINR must validate the exact tariff or legal notification, fee currency, route, account eligibility, tax base and effective date before changing calculation defaults. This prevents a daily scraper from silently inserting an incorrect fee or tax rate.
+A changed source creates a manual-review requirement. It must not automatically change a calculator input. A reviewer must inspect the primary source, determine whether the changed content affects the exact transaction corridor and record dated evidence in `data/provider_fee_evidence.json` before a provider assumption can be promoted.
 
 ## Current calculator treatment
 
-- **Wise:** excluded from provider ranking until a live, route-specific fee quote is supplied. Conversion fees vary by currency; Wise states GST applies to its fees.
-- **Skydo:** published USD tiers and 18% GST on the transaction fee are modelled. Non-USD tiers remain illustrative.
-- **Payoneer:** a 2% withdrawal scenario is shown only as an illustration within the published 1–4% range; exact account fees vary.
-- **PayPal:** published 4.40% international commercial receipt fee and supported currency fixed fees are modelled. Conversion spread is excluded and must be quoted separately.
-- **Indian Bank (SWIFT):** excluded from ranking until the bank, account tariff, remittance route and charge option are specified.
+The structured evidence register currently marks all five provider defaults **unverified**. Public source URLs are research leads only. In particular:
 
-## Important tax distinction
+- Wise and Indian Bank (SWIFT) remain excluded from a ranked recommendation until a route-specific quote and complete fee scope are available.
+- Skydo's public USD fee schedule is not evidence that the current model's default is correct for every currency or route.
+- Payoneer's page was unavailable to the latest monitor run, so its current tariff could not be checked by that run.
+- PayPal's page was reachable but changed; the latest report requires manual review before any fee claim is updated.
 
-GST is not a daily market rate. REALINR monitors official GST sources daily, but only a published notification/circular with an applicable scope and effective date can justify a tax-rule update. Provider GST, freelancer output GST, withholding and bank deductions remain separate items.
+See [Provider fee assumption register](PROVIDER_FEE_REGISTER.md) for the actual calculator inputs and their evidence status.
 
-## Workflow
+## GST review boundary
+
+GST monitoring is not tax determination. A changed GST Council page is not automatically an effective legal amendment. Any tax-rule change requires review of the applicable notification/circular, jurisdiction, service classification, tax base and effective date. Provider GST, freelancer output GST, withholding and bank deductions must remain separate.
+
+## Workflow and local tests
 
 [Daily provider pricing and GST source monitor](https://github.com/prasiddhij/RealINR/actions/workflows/daily-pricing-tax-monitor.yml)
 
+```bash
+python -m unittest discover -s tests -p 'test_monitor_provider_pricing.py' -v
+python scripts/monitor_provider_pricing.py
+```
 
-## Provider freshness dashboard and audit history
-
-The website now includes a provider-by-provider source freshness panel and a recent monitoring audit table. The monitor retains up to 90 daily snapshots in `docs/pricing-monitor/history.json`, alongside the latest detailed report in `latest.json`.
-
-Each source record distinguishes the time it was checked from its last successful check. If a source is blocked or unavailable, REALINR preserves the prior successful timestamp and marks the current check unavailable; it does not present the old result as fresh. Wise has separate personal receiving and business pricing source checks. Payoneer and PayPal may reject automated requests, in which case the dashboard explicitly reports the limitation. SWIFT is shown as quote-required because there is no single universal tariff.
-
-The dashboard's “source reachable” state is not a verified live quote or proof that a published fee is unchanged for every customer. The current audit log records monitoring outcomes and content changes, not a history of independently approved fee amendments. Provider fee and GST defaults remain protected from automatic overwrites.
+Monitoring evidence is an operational signal, not independent provider-price validation. Keep fee defaults unverified until the evidence and review gates in [Provider evidence and payout reconciliation](PROVIDER_EVIDENCE_RECONCILIATION.md) are satisfied.

@@ -11,7 +11,7 @@ The [open-source readiness checklist](docs/OPEN_SOURCE_READINESS.md) tracks cont
 
 ## Current release and engineering status
 
-The current GitHub Pages release includes the live tiered-fee workbench, API reliability safeguards, browser end-to-end coverage and an evidence-led provider/GST review process.
+The repository contains the GitHub Pages application, deterministic calculation and evidence-register tests, browser-side research tools, and documented release checks. A passing check is evidence only for the behaviour it tests; it does not establish provider-price or tax accuracy. Verify the exact commit and deployment workflow before describing a change as live.
 
 - [Tiered fee modelling engine](docs/TIERED_FEE_ENGINE.md) — fixed, percentage, tiered-fixed and tiered-percentage fee rules.
 - [REALINR 2.0 execution plan](docs/REALINR_2_0_EXECUTION_PLAN.md) — implementation workstreams, acceptance criteria and release gates.
@@ -22,7 +22,7 @@ The current GitHub Pages release includes the live tiered-fee workbench, API rel
 
 The live tiered-fee workbench is loaded by the GitHub Pages interface. It accepts user-supplied fee schedules and keeps tax/deduction inputs separate from provider fees. Outputs are scenario estimates, not verified provider quotes.
 
-Provider-specific defaults remain illustrative and unverified. Public tariff review, account-level reconciliation and independent second-person review are separate evidence gates. GST documentation is a review brief, not a professional tax opinion.
+All provider defaults remain unverified illustrative inputs. Public pricing pages are listed as research leads, not proof that the current calculator values match an applicable corridor, plan or account. No account-level payout observations or completed independent tariff review are currently recorded in the repository. GST documentation is a review brief, not a professional tax opinion.
 
 ## Product capabilities
 ### Payout estimator
@@ -61,10 +61,10 @@ The GitHub Pages interface uses an institutional visual direction: charcoal and 
 ## Data, assumptions and limitations
 
 - **Exchange rates:** Frankfurter supplies reference exchange rates. The site requests latest and historical rates from its public API. These are not guaranteed bank or payment-provider execution rates.
-- **Fallbacks:** static fallback values are demonstration estimates. The interface labels them when live reference-rate retrieval fails.
+- **Fallbacks:** the live application must identify the actual source and observation date for every displayed rate. Do not describe a fallback as live Frankfurter data. Consult the interface and current rate snapshot implementation before claiming that a source failure is handled by a particular fallback.
 - **Provider pricing:** provider markups, flat fees and bank deductions are illustrative prototype assumptions, not verified current tariffs. They can differ by account, currency, corridor, transaction type and date.
 - **GST:** the calculation is an indicative software model based on supplied assumptions. It is not a legal interpretation, tax determination or tax advice. The adjustable GST percentage does not establish the correct treatment of a transaction.
-- **Batch conversion:** the selected currency uses the currently loaded rate; other currencies use labelled fallback estimates in this version.
+- **Batch conversion:** batch results are estimates and must be checked against the displayed source/date and the current implementation. Unsupported or unavailable currency pairs must not be presented as verified live quotes.
 - **Invoice drafts:** the print-ready invoice is a draft utility, not a guarantee of statutory invoice compliance. Add the required supplier, recipient, tax and payment details before issuing.
 - **Local history:** saved calculation records are stored in the current browser's local storage. They are not synced, backed up or protected as a financial records service. Do not enter sensitive personal or payment information.
 
@@ -74,7 +74,6 @@ Use the results for educational comparison and planning only. Confirm current pr
 
 | Area | Tools |
 | GitHub Pages application | HTML5, CSS3, vanilla JavaScript |
-| Cloudflare application | Python 3.12+, Flask-compatible Cloudflare Workers runtime |
 | Exchange-rate data | Frankfurter API |
 | Charts | Lightweight SVG generated in the browser |
 | Local persistence | Browser localStorage |
@@ -93,19 +92,6 @@ python -m http.server 8000 --directory docs
 
 Open http://localhost:8000. An internet connection is required for current and historical reference-rate lookups. If the latest-rate request fails, the payout estimator uses labelled fallback estimates. Historical charts show an availability message if their request fails.
 
-## Run the Cloudflare application locally
-
-The Cloudflare Worker remains a separate deployment target with its own server-rendered calculator.
-
-Requirements: Python 3.12+, Node.js 22 and [uv](https://docs.astral.sh/uv/).
-
-```bash
-uv sync
-uv run pywrangler dev
-```
-
-Open the local URL printed by the command, normally http://localhost:8787.
-
 ## Deploy
 
 ### GitHub Pages
@@ -116,18 +102,6 @@ The workflow at `.github/workflows/deploy-pages.yml` publishes `docs/`.
 2. Set the build and deployment source to **GitHub Actions**.
 3. Push changes under `docs/` to `main`, or run **Deploy RealINR to GitHub Pages** from the Actions tab.
 4. After the workflow succeeds, visit https://prasiddhij.github.io/RealINR/.
-
-### Cloudflare Workers
-
-The workflow at `.github/workflows/deploy-cloudflare.yml` deploys the Python Worker when relevant application files change.
-
-```bash
-npx wrangler login
-uv sync
-uv run pywrangler deploy
-```
-
-For GitHub Actions deployment, configure `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` as repository Actions secrets. Never commit credentials.
 
 ## Repository structure
 
@@ -341,3 +315,19 @@ A GitHub Actions workflow at `.github/workflows/daily-rates.yml` refreshes the p
 ## Author
 
 Prasiddhi B
+
+## Provider evidence status (reviewed 2026-12-20)
+
+The structured register at `data/provider_fee_evidence.json` is the source of truth for the five calculator defaults. **All five entries are unverified.** The presence of a provider URL in the research register does not change that status. A provider can be promoted only after an exact corridor, currency, account/plan, fee component, effective date and official source have been checked and a named reviewer records the evidence in the structured register. The validator checks metadata and consistency with code; it does not authenticate the source or prove the tariff is applicable.
+
+The provider register intentionally distinguishes published public pricing information from the values currently used by the calculator. Where the public tariff and model differ, the model must remain labelled illustrative until the discrepancy is reconciled. Do not call a fee “official”, “verified” or “current” solely because an official pricing page is linked.
+
+## Research evidence and independent review
+
+The USD/INR rolling-origin workflow is a reproducible benchmark experiment, not a provider-fee validation. Its exact input snapshot, hash, forecast rows and metrics should be retained together as a workflow artifact. Results must be reported with the sample period, observation count, horizons, baselines, limitations and commit SHA. No claim of model superiority is supported by the currently documented benchmark: the paired-origin intervals include zero.
+
+Independent review is a separate gate. The repository does not currently record a completed independent review of provider tariffs, GST treatment or research conclusions. A reviewer should reproduce the experiment from the retained input snapshot and inspect methodology and limitations before any stronger claim is published.
+
+## Deployment evidence
+
+The public GitHub Pages URL is listed above. A repository commit is not deployment evidence. Confirm the Pages workflow succeeded for the exact commit and smoke-test the deployed page before describing a change as live. The legacy worker files are not the documented Pages deployment path.

@@ -1,38 +1,68 @@
 # Provider fee assumption register
 
-**Scope:** India-facing international business receipts. All estimates use the invoice currency selected in the calculator and a separate Frankfurter reference rate. A provider's public pricing page is not an account-specific payout quote.
+**Review date:** 2026-12-20  
+**Scope:** Current illustrative defaults in the RealINR calculator. This register is an evidence-control document, not a provider quote.
 
-| Provider | Current model | Evidence / limitation | Ranking |
-|---|---|---|---|
-| Wise | No assumed FX markup or fixed fee. Fee is not included until a route-specific Wise quote is supplied. | Wise says conversion fees vary by currency and charges 18% GST on its fees. Its public Wise Business page lists fixed incoming SWIFT fees for USD, GBP and EUR, but the India receive flow and route can differ. The calculator therefore excludes Wise from the ranked comparison rather than treating the fee as zero. | Excluded pending quote |
-| Skydo | USD 19 up to USD 2,000; USD 29 above USD 2,000 through USD 10,000; 0.3% above USD 10,000. 18% GST is applied to the transaction fee. | Public USD schedule and GST described on Skydo's official pricing page. Non-USD invoices use a clearly labelled illustrative fee input; local transfer and SWIFT routes may have different intermediary charges. | Modelled for USD; illustrative for non-USD |
-| Payoneer | 2% illustrative withdrawal scenario. | Payoneer publishes a 1–4% withdrawal range for foreign-currency balance to local-currency bank withdrawal in India. Exact fee depends on region and volume and is visible in the account. Other receiving fees may apply by currency and method. | Scenario only; not a verified quote |
-| PayPal | 4.40% international commercial receipt fee plus currency-specific fixed fee. No assumed FX spread is added. | Official India fee page lists 4.40% plus a fixed fee by received currency. PayPal conversion is separate and can vary; the calculator's reference rate is not PayPal's executable conversion quote. | Published receipt-fee basis; FX quote excluded |
-| Indian Bank (SWIFT) | No generic bank fee or FX markup assumed. | No bank, account type, charge option (OUR/SHA/BEN), correspondent route or remittance advice was specified. Actual fees and FX spread must come from the selected bank's tariff or a transaction quote. | Excluded pending bank quote |
+## Current calculator defaults
 
-## Official sources checked
+The values below are the values recorded in `data/provider_fee_evidence.json`. They are scenario inputs, not verified tariffs. The fee currency follows the calculator's configured invoice-currency basis unless the interface explicitly says otherwise.
 
-- Wise India receiving fees: https://wise.com/in/pricing/receive
-- Wise India Business pricing: https://wise.com/in/pricing/business/
+| Provider | Markup input | Flat-fee input | Additional INR input | Evidence status |
+|---|---:|---:|---:|---|
+| Wise | 0.60% | 4.14 | ₹0 | Unverified |
+| Skydo | 0% | 19.00 | ₹0 | Unverified |
+| Payoneer | 2.00% | 0 | ₹0 | Unverified |
+| PayPal | 4.00% | 0.30 | ₹0 | Unverified |
+| Indian Bank (SWIFT) | 2.00% | 15.00 | ₹500 | Unverified |
+
+**Important:** these inputs are not a statement of the providers' current pricing. They may not correspond to the same fee type, currency, payment rail, customer segment or transaction corridor. Do not compare or rank them as if they were equivalent verified quotes.
+
+## Public source leads
+
+The following official pages are useful starting points for research. Their inclusion does not mean they were successfully accessed on the review date, that the applicable fee was confirmed, or that the calculator values above match them. The register currently has no recorded access date, exact corridor scope or reviewer for any provider.
+
+- Wise receiving fees: https://wise.com/in/pricing/receive
+- Wise Business pricing: https://wise.com/in/pricing/business/
 - Skydo pricing: https://www.skydo.com/pricing
 - Payoneer India pricing: https://www.payoneer.com/en-in/about/pricing/
-- PayPal India merchant fees: https://www.paypal.com/in/business/paypal-business-fees
+- PayPal India business fees: https://www.paypal.com/in/business/paypal-business-fees
 - CBIC Tax Information Portal: https://taxinformation.cbic.gov.in/
 - GST Council: https://gstcouncil.gov.in/
 
-## Evidence rules
+## Evidence required before promotion
 
-For each exact route, record origin and beneficiary countries, invoice currency, payment rail, account/plan, receiving fee, conversion fee/spread, withdrawal fee, fixed fee, intermediary-bank deductions, fee currency, minimums, maximums, tax basis, eligibility, official source URL and access date. Account-specific pricing must be confirmed from the account's own fee schedule or a dated quote.
+For every provider and exact payment route, capture:
 
-## Daily automation
+1. Origin country and beneficiary country.
+2. Invoice and settlement currencies.
+3. Payment rail and transaction type.
+4. Customer segment, account plan and eligibility conditions.
+5. Receiving, conversion, withdrawal and fixed fees as separate components.
+6. Fee currency, minimums, maximums, thresholds and tier boundaries.
+7. Intermediary-bank deductions and OUR/SHA/BEN charge treatment, where relevant.
+8. Tax treatment and the exact tax base, separately from provider fees.
+9. Official source URL, access date, effective date and a saved source excerpt or evidence file.
+10. Reviewer identity and review date.
 
-REALINR checks the official provider pages and GST source portals every day. See [Daily pricing and GST monitoring policy](PRICING_AND_GST_AUTOMATION.md) and the generated [latest source-monitor report](pricing-monitor/latest.json).
+An account-specific quote must be labelled as such and must not be generalised to other customers or routes.
 
-A page change triggers a review flag. It does not automatically rewrite a calculator assumption: arbitrary webpage changes can be navigation, marketing or layout changes rather than a tariff amendment. Only a validated, dated, currency- and route-matched pricing change should alter the model.
+## Structured source of truth and validation
 
+`data/provider_fee_evidence.json` is the structured status register. The current status for all five providers is `unverified`. The validator can check that the metadata is complete and that the register matches `src/calculations.py`:
 
-## Verification and reconciliation gate
+```bash
+python -m src.provider_evidence
+python -m unittest tests.test_provider_evidence -v
+```
 
-A source monitor reachability result is not an independent pricing verification. The live site now includes a local-only CSV reconciliation workspace and a standardised intake template for redacted actual payout observations. The workspace computes expected-versus-actual net payout variance from supplied records; it does not authenticate source documents, identify reviewers or promote tariff statuses automatically.
+A passing validator proves only that the register is internally consistent and that required metadata fields are present. It does not fetch or authenticate a provider page, verify a fee, or establish that a fee applies to a specific transaction.
 
-**Current data status (2026-12-19):** no real, anonymised payout observations have been supplied to this repository, and no account-specific provider tariff has been independently verified. The sample observation must not be treated as evidence. Until real redacted records and a second-person review are available, all relevant assumptions remain illustrative or public-tariff-reviewed only. See [provider evidence and payout reconciliation protocol](PROVIDER_EVIDENCE_RECONCILIATION.md).
+## Reconciliation and independent review
+
+No real anonymised payout observations or completed independent tariff review are recorded in this repository as of 2026-12-20. The sample observation, if present in any demonstration workflow, is not evidence and must not be used to support accuracy claims.
+
+Before making a provider-accuracy claim, retain redacted source records for multiple transactions where permitted, reconcile expected and actual net payouts by fee component, explain every variance, and obtain a second-person review. Keep personal, account and payment identifiers out of public repository artifacts.
+
+## Monitoring boundary
+
+Automated page reachability or content-change monitoring is not tariff verification. A page can change for reasons unrelated to pricing, and a blocked page is not evidence that a tariff is unchanged. A detected change must create a human review task; it must never silently rewrite calculator defaults. No provider default should be promoted without the evidence requirements above.
