@@ -2,7 +2,8 @@ name: REALINR daily exchange-rate refresh
 
 on:
   schedule:
-    - cron: "30 6 * * *" # Daily midday refresh, 12:00 IST\n    - cron: "0 7 * * *" # Daily early-afternoon retry, 12:30 IST
+    - cron: "30 6 * * *" # Daily midday refresh, 12:00 IST
+    - cron: "0 7 * * *" # Daily early-afternoon retry, 12:30 IST
     - cron: "15 17 * * *" # Daily evening refresh, 22:45 IST
     - cron: "30 19 * * *" # Late-publication retry, 01:00 IST
   workflow_dispatch:
