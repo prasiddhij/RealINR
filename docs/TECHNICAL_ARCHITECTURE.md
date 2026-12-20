@@ -30,17 +30,15 @@ All browser-side tools run locally. No login, server-side database, cloud sync o
 
 ## Reference-rate data
 
-The static application requests latest rates from:
+The static application uses the Frankfurter v2 API for live reference-rate retrieval:
 
-`https://api.frankfurter.dev/v1/latest?base={CURRENCY}&symbols=INR`
+- Latest pair: `https://api.frankfurter.dev/v2/rate/{BASE}/{QUOTE}`
+- Historical series: `https://api.frankfurter.dev/v2/rates?from={START}&to={END}&base={CURRENCY}&quotes=INR`
+- Currency catalogue: `https://api.frankfurter.dev/v2/currencies`
 
-Historical series are requested using the Frankfurter v1 date-range endpoint:
+The browser validates the returned base and quote codes, publication date and positive numeric rate before using an observation. The daily static snapshot remains the first lookup path for supported currencies; a direct v2 pair request is used when a currency is not present in that snapshot. Batch conversion resolves each invoice currency independently and excludes unsupported or unavailable rates rather than substituting a stale demonstration value. Historical-chart failures display an availability message rather than inventing data.
 
-`https://api.frankfurter.dev/v1/{START}..{END}?base={CURRENCY}&symbols=INR`
-
-The v1 API is documented as deprecated in favour of v2 but remains available. The application currently uses v1 response shapes to avoid changing the existing latest-rate integration. The response must contain a positive numeric INR rate. If the latest-rate request fails, the application falls back to its static demonstration rate and labels it. Historical-chart failures display an availability message rather than inventing data.
-
-Frankfurter rates are reference data, not bank or payment-provider execution quotes. See the [Frankfurter v1 documentation](https://frankfurter.dev/v1/) and [current API overview](https://frankfurter.dev/).
+Frankfurter provides daily reference observations from central-bank and other published sources. It does not provide executable bank or payment-provider quotes, and its public API has no SLA. Cache observations with their publication date for reproducible reporting. See the [Frankfurter API overview](https://frankfurter.dev/).
 
 ## Calculation flow
 
