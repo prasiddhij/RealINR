@@ -4,7 +4,7 @@
   "base_currency": "INR",
   "quote_convention": "INR per one unit of foreign currency",
   "rate_date": "2026-12-20",
-  "retrieved_at_utc": "2026-12-20T08:32:29.192484+00:00",
+  "retrieved_at_utc": "2026-12-20T08:32:53.299057+00:00",
   "rates": {
     "AUD": 59.48132286462051,
     "BRL": 16.21060822202049,
@@ -38,4 +38,4 @@
   },
   "rates_sha256": "ecd1dca4b40190e9059e5533b656ef91f388291aef020bb6c669984637d9d560",
   "limitations": "Daily ECB reference rates; not live executable provider quotes. Weekend and holiday dates use the latest available publication."
-}\n
+}
