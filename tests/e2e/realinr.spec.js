@@ -51,7 +51,7 @@ test('provider pricing is clearly labelled illustrative', async ({ page }) => {
 
 test('reference-rate freshness is shown separately from publication date', async ({ page }) => {
   await page.waitForFunction(() => document.querySelector('#rate')?.textContent?.includes('→'), null, { timeout: 15000 });
-  await expect(page.locator('#rateDate')).toContainText('Daily Frankfurter reference rate');
+  await expect(page.locator('#rateDate')).toContainText(/\\d{4}-\\d{2}-\\d{2}/);
   await expect(page.locator('#rateDate')).not.toContainText('Last checked:');
 });
 
