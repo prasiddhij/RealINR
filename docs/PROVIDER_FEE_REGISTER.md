@@ -29,6 +29,14 @@ The following official pages are useful starting points for research. Their incl
 - CBIC Tax Information Portal: https://taxinformation.cbic.gov.in/
 - GST Council: https://gstcouncil.gov.in/
 
+## Latest dated public-source review
+
+A public-source desk review was completed on 2026-12-20. It records source URLs, review date, currency/amount scope where published, account eligibility, fee components, explicit GST statements and unresolved route-specific gaps. See [Provider public-source review (20 Dec 2026)](PROVIDER_PUBLIC_SOURCE_REVIEW_2026-12-20.md).
+
+The review does **not** promote any calculator default. Wise receiving is business-only; Skydo publishes USD amount tiers; Payoneer displays account/volume-dependent withdrawal and receiving-account charges; PayPal’s India fee page says it was last updated 28 March 2024; and named HDFC/SBI inward-remittance tariffs differ. These public schedules are not equivalent and do not establish the exact fee for the calculator route.
+
+`data/provider_fee_evidence.json` intentionally remains unchanged: all five statuses are `unverified`, and its source metadata fields remain empty because public page review alone does not satisfy the validator’s route-specific verified-evidence gate. No markup, flat fee or INR deduction was changed.
+
 ## Evidence required before promotion
 
 For every provider and exact payment route, capture:
