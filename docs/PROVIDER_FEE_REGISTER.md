@@ -1,6 +1,6 @@
 # Provider fee assumption register
 
-**Review date:** 2026-12-20  
+**Review date:** 2026-12-21  
 **Scope:** Current illustrative defaults in the RealINR calculator. This register is an evidence-control document, not a provider quote.
 
 ## Current calculator defaults
@@ -19,9 +19,10 @@ The values below are the values recorded in `data/provider_fee_evidence.json`. T
 
 ## Public source leads
 
-The following official pages are useful starting points for research. Their inclusion does not mean they were successfully accessed on the review date, that the applicable fee was confirmed, or that the calculator values above match them. The register currently has no recorded access date, exact corridor scope or reviewer for any provider.
+The following official pages were rechecked on 2026-12-21. The dated review records the exact public terms observed, applicable currency/amount scope, account context, explicit tax statements and unresolved route-specific gaps. Public-page access does not establish an account quote or validate the calculator defaults.
 
-- Wise receiving fees: https://wise.com/in/pricing/receive
+- Wise India business receiving fees: https://wise.com/in/pricing/business/receive
+- Wise India business receiving workflow and e-FIRC fee: https://wise.com/help/articles/71lNXW0Ls3gEFhUH8PtodV/receiving-payments-for-indian-businesses
 - Wise Business pricing: https://wise.com/in/pricing/business/
 - Skydo pricing: https://www.skydo.com/pricing
 - Payoneer India pricing: https://www.payoneer.com/en-in/about/pricing/
@@ -31,11 +32,11 @@ The following official pages are useful starting points for research. Their incl
 
 ## Latest dated public-source review
 
-A public-source desk review was completed on 2026-12-20. It records source URLs, review date, currency/amount scope where published, account eligibility, fee components, explicit GST statements and unresolved route-specific gaps. See [Provider public-source review (20 Dec 2026)](PROVIDER_PUBLIC_SOURCE_REVIEW_2026-12-20.md).
+A public-source desk review was completed on 2026-12-21. A newly documented India-specific Wise business receiving charge is an equivalent of USD 2 in the requested currency for the INR transfer/e-FIRC process. This is separate from the currency-dependent Wise conversion fee and must not be treated as a generic USD 2 receiving fee across all Wise products. See [Provider public-source review (21 Dec 2026)](PROVIDER_PUBLIC_SOURCE_REVIEW_2026-12-21.md).
 
-The review does **not** promote any calculator default. Wise receiving is business-only; Skydo publishes USD amount tiers; Payoneer displays account/volume-dependent withdrawal and receiving-account charges; PayPal’s India fee page says it was last updated 28 March 2024; and named HDFC/SBI inward-remittance tariffs differ. These public schedules are not equivalent and do not establish the exact fee for the calculator route.
+The review does **not** promote any calculator default. Wise's India-business help page documents a USD-equivalent 2 fee for the INR transfer/e-FIRC process, alongside currency-dependent conversion pricing and 18% GST on Wise fees. Skydo publishes USD amount tiers; Payoneer distinguishes receiving-account charges from India withdrawal charges; PayPal's India merchant-fee page still states a last-updated date of 28 March 2024; and HDFC/SBI publish different inward-remittance terms. These fee events and public schedules are not equivalent and do not establish the exact fee for the calculator route.
 
-`data/provider_fee_evidence.json` intentionally remains unchanged: all five statuses are `unverified`, and its source metadata fields remain empty because public page review alone does not satisfy the validator’s route-specific verified-evidence gate. No markup, flat fee or INR deduction was changed.
+`data/provider_fee_evidence.json` intentionally remains unchanged: all five statuses are `unverified`, and its source metadata fields remain empty because public page review alone does not satisfy the validator's route-specific verified-evidence gate. No markup, flat fee or INR deduction was changed. The Wise USD-equivalent e-FIRC transfer charge is documented as a source observation only; it has not been inserted into the calculator's flat-fee field.
 
 ## Evidence required before promotion
 
