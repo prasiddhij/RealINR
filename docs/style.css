@@ -103,7 +103,7 @@ body.light .precision-metric{background:rgba(255,255,255,.78);border-color:#dce5
 
 /* REALINR supplementary workspace: visible, responsive controls and results. */
 .expansion .exp-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 16px}
-.expansion .exp-tab{border:1px solid var(--line);border-radius:7px;background:transparent;color:var(--muted);padding:10px 13px;font:600 11px inherit;cursor:pointer}
+.expansion .exp-tab{border:1px solid var(--line);border-radius:7px;background:transparent;color:var(--muted);padding:10px 13px;font:600 11px "DM Sans",Arial,sans-serif;cursor:pointer}
 .expansion .exp-tab.active,.expansion .exp-tab[aria-selected="true"]{background:var(--green);border-color:var(--green);color:#172215}
 .expansion .exp-tab:focus-visible,.expansion button:focus-visible{outline:2px solid var(--green);outline-offset:3px}
 .expansion .exp-panel[hidden]{display:none!important}
