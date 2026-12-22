@@ -108,6 +108,7 @@ The project maintains a structured evidence register and dated public-source rev
 - [Calculation reproducibility protocol](docs/CALCULATION_REPRODUCIBILITY.md)
 - [Returning-user measurement protocol](docs/RETENTION_MEASUREMENT.md)
 - [Public-source review — 20 December 2026](docs/PROVIDER_PUBLIC_SOURCE_REVIEW_2026-12-20.md)
+- [Public-source review — 22 December 2026](docs/PROVIDER_PUBLIC_SOURCE_REVIEW_2026-12-22.md)
 - [Structured evidence data](data/provider_fee_evidence.json)
 - [Account-level reconciliation requirements](docs/ACCOUNT_LEVEL_RECONCILIATION.md)
 
