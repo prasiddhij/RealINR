@@ -1,7 +1,7 @@
 """Provider tariff evidence governance for RealINR.
 
-This validates provenance metadata; it does not verify that a provider's price is
-accurate or current. No provider is marked verified by default.
+This enforces provenance and independent-reconciliation metadata. It cannot authenticate
+source records or establish that a human review actually occurred. No provider is marked verified by default.
 """
 from __future__ import annotations
 
@@ -46,7 +46,30 @@ def validate_evidence_register(path: str | Path) -> dict:
         if not isinstance(scope, str) or len(scope.strip()) < 12:
             raise ValueError(f"{key}: verified evidence requires a meaningful corridor and account scope.")
         if not isinstance(entry.get("reviewer"), str) or not entry["reviewer"].strip():
-            raise ValueError(f"{key}: verified evidence requires a reviewer.")
+            raise ValueError(f"{key}: verified evidence requires a primary reviewer.")
+        reconciliation = entry.get("reconciliation")
+        if not isinstance(reconciliation, dict):
+            raise ValueError(f"{key}: verified evidence requires independent real-payout reconciliation.")
+        if reconciliation.get("result") != "pass":
+            raise ValueError(f"{key}: reconciliation must have a passing result.")
+        count = reconciliation.get("real_observation_count")
+        if not isinstance(count, int) or count < 1:
+            raise ValueError(f"{key}: at least one real payout observation is required.")
+        if reconciliation.get("reconciled_observation_count") != count:
+            raise ValueError(f"{key}: every real payout observation must be reconciled.")
+        independent = reconciliation.get("independent_reviewer")
+        if not isinstance(independent, str) or not independent.strip() or independent.strip() == entry["reviewer"].strip():
+            raise ValueError(f"{key}: a different independent reviewer is required.")
+        try:
+            date.fromisoformat(reconciliation.get("reconciled_on", ""))
+        except (TypeError, ValueError):
+            raise ValueError(f"{key}: reconciliation requires reconciled_on in YYYY-MM-DD format.") from None
+        reference = reconciliation.get("evidence_reference")
+        if not isinstance(reference, str) or len(reference.strip()) < 8:
+            raise ValueError(f"{key}: a durable redacted evidence reference is required.")
+        explanation = reconciliation.get("variance_explanation")
+        if not isinstance(explanation, str) or len(explanation.strip()) < 12:
+            raise ValueError(f"{key}: reconciliation variance explanation is required.")
     return payload
 
 
