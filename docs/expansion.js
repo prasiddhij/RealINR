@@ -13,7 +13,55 @@ el.innerHTML='<div class="section-heading"><div><small>14 / REALINR INTELLIGENCE
 '<div class="exp-panel" data-panel="freelancer"><div class="exp-grid"><article class="exp-card"><small>CLIENT OPERATIONS</small><h3>Invoice register</h3><label>CLIENT / PROJECT<input id="deskClient" maxlength="80"></label><label>REFERENCE<input id="deskRef" maxlength="40"></label><label>AMOUNT<input id="deskAmount" type="number" min=".01" value="1000"></label><label>CURRENCY<select id="deskCurrency">'+Object.keys(fallback).map(c=>'<option>'+c+'</option>').join("")+'</select></label><label>DUE DATE<input id="deskDue" type="date"></label><label>STATUS<select id="deskStatus"><option>Outstanding</option><option>Paid</option></select></label><button class="primary" id="deskAdd">Add invoice record</button><p id="deskFeedback"></p></article><article class="exp-card"><small>RECEIVABLES</small><h3>Payment register</h3><div id="deskSummary"></div><div class="table-wrap"><table><thead><tr><th>CLIENT / REF</th><th>AMOUNT</th><th>STATUS</th><th></th></tr></thead><tbody id="deskRows"></tbody></table></div><button class="utility-btn" id="deskClear">Clear register</button></article></div></div>'+
 '<div class="exp-panel" data-panel="infrastructure"><div class="exp-grid"><article class="exp-card"><small>CLIENT-SIDE DIAGNOSTICS</small><h3>System health</h3><div id="healthList"></div><button class="secondary" id="healthRun">Run diagnostics</button></article><article class="exp-card"><small>ARCHITECTURE</small><h3>Deployment boundaries</h3><p>GitHub Pages hosts this browser workspace. Rates come from Frankfurter. Records are stored locally. The Cloudflare Worker is a separate deployment target.</p></article></div></div>';
 const anchor=$(".dashboard-grid");if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(el,anchor.nextSibling);else{const main=$("main.shell");if(main)main.appendChild(el)}
-el.querySelectorAll(".exp-tab").forEach(b=>b.onclick=()=>{el.querySelectorAll(".exp-tab,.exp-panel").forEach(x=>x.classList.remove("active"));b.classList.add("active");el.querySelector('[data-panel="'+b.dataset.tab+'"]').classList.add("active")});
+// Delegate tab interaction from the workspace so dynamically inserted or re-rendered
+// controls remain functional. Resolve panels by exact data value rather than a
+// constructed selector, and keep keyboard/assistive-technology state in sync.
+const workspaceTabs=el.querySelector(".exp-tabs");
+function activateWorkspaceTab(button){
+  if(!button || !workspaceTabs.contains(button)) return;
+  const key=button.dataset.tab;
+  const panel=Array.from(el.querySelectorAll(".exp-panel")).find(item=>item.dataset.panel===key);
+  if(!panel) return;
+  el.querySelectorAll(".exp-tab").forEach(tab=>{
+    const selected=tab===button;
+    tab.classList.toggle("active",selected);
+    tab.setAttribute("aria-selected",String(selected));
+    tab.setAttribute("tabindex",selected?"0":"-1");
+  });
+  el.querySelectorAll(".exp-panel").forEach(item=>{
+    const selected=item===panel;
+    item.classList.toggle("active",selected);
+    item.hidden=!selected;
+  });
+}
+el.querySelectorAll(".exp-tab").forEach((button,index)=>{
+  button.type="button";
+  button.setAttribute("role","tab");
+  button.setAttribute("aria-controls","realinr-panel-"+button.dataset.tab);
+  button.setAttribute("aria-selected",String(index===0));
+  button.setAttribute("tabindex",index===0?"0":"-1");
+});
+el.querySelectorAll(".exp-panel").forEach(panel=>{
+  panel.id="realinr-panel-"+panel.dataset.panel;
+  panel.setAttribute("role","tabpanel");
+  panel.hidden=!panel.classList.contains("active");
+});
+workspaceTabs.setAttribute("role","tablist");
+workspaceTabs.addEventListener("click",event=>{
+  const button=event.target.closest(".exp-tab");
+  if(button) activateWorkspaceTab(button);
+});
+workspaceTabs.addEventListener("keydown",event=>{
+  if(!["ArrowLeft","ArrowRight","Home","End"].includes(event.key)) return;
+  const tabs=Array.from(el.querySelectorAll(".exp-tab"));
+  const currentIndex=tabs.indexOf(document.activeElement);
+  if(currentIndex<0) return;
+  event.preventDefault();
+  const next=event.key==="Home"?0:event.key==="End"?tabs.length-1:
+    (currentIndex+(event.key==="ArrowRight"?1:-1)+tabs.length)%tabs.length;
+  tabs[next].focus();
+  activateWorkspaceTab(tabs[next]);
+});
 async function getRate(c){try{const r=await fetch("https://api.frankfurter.dev/v1/latest?base="+c+"&symbols=INR");if(!r.ok)throw Error();const d=await r.json();fx=Number(d.rates.INR);if(!Number.isFinite(fx)||fx<=0)throw Error();live=true;const status=$("#exRateStatus");if(status)status.textContent="Frankfurter reference · "+d.date}catch(_){fx=fallback[c]||fallback.USD;live=false;const status=$("#exRateStatus");if(status)status.textContent="Fallback estimate · live lookup unavailable"}const rate=$("#exRate");if(rate)rate.textContent="1 "+c+" = "+money(fx);const labRate=$("#labRate");if(labRate)labRate.textContent="1 "+c+" = "+money(fx);const labStatus=$("#labRateStatus");if(labStatus)labStatus.textContent=live?"Frankfurter reference · "+d.date:"Fallback estimate · live lookup unavailable";return fx}
 async function refresh(){const c=$("#exCurrency").value;await getRate(c);$("#exWatch").innerHTML=Object.keys(fallback).map(k=>'<div class="exp-row"><span>'+k+'</span><b>'+money(fallback[k])+'</b></div>').join("")}
 
