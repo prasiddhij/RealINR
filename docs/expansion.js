@@ -70,7 +70,7 @@ async function getRate(c){
   const data=await response.json();
   fx=Number(data.rates&&data.rates.INR);
   if(!Number.isFinite(fx)||fx<=0)throw Error("Invalid reference rate");
-  rateDate=data.date||"";live=true;
+  rateDate=data.date||"";fxDate=rateDate;live=true;
  }catch(_){fx=NaN;live=false;}
  const statusText=live?"Frankfurter reference"+(rateDate?" · "+rateDate:"") :"Unavailable · no fallback rate used";
  ["exRateStatus","labRateStatus"].forEach(id=>{const node=$("#"+id);if(node)node.textContent=statusText;});
