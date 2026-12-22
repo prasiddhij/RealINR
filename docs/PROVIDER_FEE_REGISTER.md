@@ -1,6 +1,6 @@
 # Provider fee assumption register
 
-**Review date:** 2026-12-20  
+**Review date:** 2026-12-22  
 **Scope:** Current illustrative defaults in the RealINR calculator. This register is an evidence-control document, not a provider quote.
 
 ## Current calculator defaults
@@ -37,6 +37,18 @@ The review does **not** promote any calculator default. Wise receiving is busine
 
 `data/provider_fee_evidence.json` intentionally remains unchanged: all five statuses are `unverified`, and its source metadata fields remain empty because public page review alone does not satisfy the validator’s route-specific verified-evidence gate. No markup, flat fee or INR deduction was changed.
 
+## Mandatory release standard: independent real-world reconciliation
+
+A provider must remain `unverified` until all of the following are retained in the evidence register and independently reviewed:
+
+- Dated, applicable official tariff or account-specific quote for the exact route, account tier, currencies, amount band and payment rail.
+- At least one genuine, redacted payout observation with component-level expected-versus-actual fee reconciliation and the final credited amount. Synthetic examples and public marketing prices do not count.
+- A recorded reconciliation result, observation count, reconciliation date and variance explanation. Every material variance must be resolved or explicitly bounded before approval.
+- A named primary reviewer and a different independent reviewer who confirms the source records and arithmetic.
+- A durable evidence reference that can be audited without exposing personal, account, payment or tax identifiers.
+
+The software validator enforces the presence of these independent-reconciliation fields before it accepts `verified` or `account_quote`. It cannot authenticate records or decide whether a human review is genuine; the independent reviewer remains accountable. No real payout evidence has been supplied to this repository, so all five providers remain unverified.
+
 ## Evidence required before promotion
 
 For every provider and exact payment route, capture:
@@ -67,7 +79,7 @@ A passing validator proves only that the register is internally consistent and t
 
 ## Reconciliation and independent review
 
-No real anonymised payout observations or completed independent tariff review are recorded in this repository as of 2026-12-20. The sample observation, if present in any demonstration workflow, is not evidence and must not be used to support accuracy claims.
+No real anonymised payout observations or completed independent tariff review are recorded in this repository as of 2026-12-22. The sample observation, if present in any demonstration workflow, is not evidence and must not be used to support accuracy claims.
 
 Before making a provider-accuracy claim, retain redacted source records for multiple transactions where permitted, reconcile expected and actual net payouts by fee component, explain every variance, and obtain a second-person review. Keep personal, account and payment identifiers out of public repository artifacts.
 
