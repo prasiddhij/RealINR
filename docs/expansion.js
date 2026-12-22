@@ -71,7 +71,7 @@ async function getRate(c){
   fx=Number(data.rates&&data.rates.INR);
   if(!Number.isFinite(fx)||fx<=0)throw Error("Invalid reference rate");
   rateDate=data.date||"";live=true;
- }catch(_){fx=fallback[c]||fallback.USD;live=false;}
+ }catch(_){fx=NaN;live=false;}
  const statusText=live?"Frankfurter reference"+(rateDate?" · "+rateDate:""):"Fallback estimate · live lookup unavailable";
  ["exRateStatus","labRateStatus"].forEach(id=>{const node=$("#"+id);if(node)node.textContent=statusText;});
  ["exRate","labRate"].forEach(id=>{const node=$("#"+id);if(node)node.textContent="1 "+c+" = "+money(fx);});
