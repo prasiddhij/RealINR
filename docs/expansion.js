@@ -72,7 +72,7 @@ async function getRate(c){
   if(!Number.isFinite(fx)||fx<=0)throw Error("Invalid reference rate");
   rateDate=data.date||"";live=true;
  }catch(_){fx=NaN;live=false;}
- const statusText=live?"Frankfurter reference"+(rateDate?" · "+rateDate:""):"Fallback estimate · live lookup unavailable";
+ const statusText=live?"Frankfurter reference"+(rateDate?" · "+rateDate:"") :"Unavailable · no fallback rate used";
  ["exRateStatus","labRateStatus"].forEach(id=>{const node=$("#"+id);if(node)node.textContent=statusText;});
  ["exRate","labRate"].forEach(id=>{const node=$("#"+id);if(node)node.textContent="1 "+c+" = "+money(fx);});
  return fx;
@@ -89,5 +89,5 @@ $("#deskClear").onclick=()=>{if(confirm("Clear all locally stored invoice record
 $("#reportCsv").onclick=()=>{csv("realinr-invoices.csv",[["Client","Reference","Amount","Currency","Due date","Status"],...invoices.map(x=>[x.client,x.ref,x.amount,x.currency,x.due,x.status])]);$("#reportStatus").textContent="CSV generated locally."};
 $("#reportPrint").onclick=()=>{const w=window.open("","_blank");if(!w){$("#reportStatus").textContent="Allow pop-ups to print.";return}w.document.write("<title>RealINR report</title><h1>RealINR invoice summary</h1><pre>"+esc(JSON.stringify(invoices,null,2))+"</pre>");w.document.close();w.print()};
 function health(){const checks=[["Runtime",typeof fetch==="function"?"Available":"Unavailable"],["Browser storage",write("health",Date.now())?"Available":"Restricted"],["Existing calculator",$("#calcForm")?"Found":"Not detected"],["Theme control",$("#themeToggle")?"Found":"Not detected"],["Expansion modules",el.querySelectorAll(".exp-panel").length+" loaded"]];$("#healthList").innerHTML=checks.map(x=>'<div class="exp-row"><span>'+x[0]+'</span><b>'+x[1]+'</b></div>').join("")}
-$("#healthRun").onclick=health;render();health();window.RealINRExpansion={version:"2.0",modules:8};
+$("#healthRun").onclick=health;render();health();window.RealINRExpansion={version:"2.1",modules:8};
 })();
