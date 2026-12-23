@@ -1,6 +1,6 @@
 # Provider fee assumption register
 
-**Review date:** 2026-12-22  
+**Review date:** 2026-12-23  
 **Scope:** Current illustrative defaults in the RealINR calculator. This register is an evidence-control document, not a provider quote.
 
 ## Current calculator defaults
@@ -33,9 +33,9 @@ The following official pages were rechecked on 2026-12-22. The dated review reco
 
 ## Latest dated public-source review
 
-A public-source desk review was completed on 2026-12-22. A newly documented India-specific Wise business receiving charge is an equivalent of USD 2.50 in the requested currency for the INR transfer/e-FIRC process. This is separate from the currency-dependent Wise conversion fee and must not be treated as a generic USD 2 receiving fee across all Wise products. See [Provider public-source review (21 Dec 2026)](PROVIDER_PUBLIC_SOURCE_REVIEW_2026-12-22.md).
+A public-source desk review was completed on 2026-12-23. The current Wise Help Centre result states an amount equivalent to USD 2 in the requested currency for the INR transfer/e-FIRC process. This conflicts with the USD 2.50 amount recorded in the 22 December review and with Wise's India Business pricing page, which describes e-FIRC as free. Treat the applicable fee as unresolved; do not select any of these values as a calculator input. See [Provider public-source review (23 Dec 2026)](PROVIDER_PUBLIC_SOURCE_REVIEW_2026-12-23.md) and the [22 Dec review](PROVIDER_PUBLIC_SOURCE_REVIEW_2026-12-22.md) for the dated comparison.
 
-The review does **not** promote any calculator default. Wise's India-business help page documents a USD-equivalent 2.50 fee for the INR transfer/e-FIRC process, alongside currency-dependent conversion pricing and 18% GST on Wise fees. Skydo publishes USD amount tiers; Payoneer distinguishes receiving-account charges from India withdrawal charges; PayPal's India merchant-fee page still states a last-updated date of 28 March 2024; and HDFC/SBI publish different inward-remittance terms. These fee events and public schedules are not equivalent and do not establish the exact fee for the calculator route.
+The review does **not** promote any calculator default. Wise's current India-business help page result documents a USD-equivalent 2 fee for the INR transfer/e-FIRC process, while the 22 Dec review had recorded USD 2.50 and Wise's India Business pricing page says e-FIRC is free. The conflict is unresolved. Wise's conversion pricing remains currency-dependent and its pricing page states 18% GST on Wise fees. Skydo publishes USD amount tiers; Payoneer distinguishes receiving-account charges from India withdrawal charges; PayPal's India merchant-fee page still states a last-updated date of 28 March 2024; and HDFC/SBI publish different inward-remittance terms. These fee events and public schedules are not equivalent and do not establish the exact fee for the calculator route.
 
 `data/provider_fee_evidence.json` intentionally remains unchanged: all five statuses are `unverified`, and its source metadata fields remain empty because public page review alone does not satisfy the validator's route-specific verified-evidence gate. No markup, flat fee or INR deduction was changed. The Wise USD-equivalent e-FIRC transfer charge is documented as a source observation only; it has not been inserted into the calculator's flat-fee field.
 
@@ -69,7 +69,7 @@ A passing validator proves only that the register is internally consistent and t
 
 ## Reconciliation and independent review
 
-No real anonymised payout observations or completed independent tariff review are recorded in this repository as of 2026-12-22. The sample observation, if present in any demonstration workflow, is not evidence and must not be used to support accuracy claims.
+No real anonymised payout observations or completed independent tariff review are recorded in this repository as of 2026-12-23. The sample observation, if present in any demonstration workflow, is not evidence and must not be used to support accuracy claims.
 
 Before making a provider-accuracy claim, retain redacted source records for multiple transactions where permitted, reconcile expected and actual net payouts by fee component, explain every variance, and obtain a second-person review. Keep personal, account and payment identifiers out of public repository artifacts.
 
