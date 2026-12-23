@@ -36,13 +36,13 @@
     "ZAR": "2026-12-23"
   },
   "source_updated_at": null,
-  "retrieved_at_utc": "2026-12-23T21:57:29.013997+00:00",
+  "retrieved_at_utc": "2026-12-23T23:49:09.788921+00:00",
   "rates": {
     "AUD": 60.15761294591831,
-    "BRL": 16.36929120969062,
+    "BRL": 16.369559167771612,
     "CAD": 64.49116471043467,
-    "CHF": 107.07784559374666,
-    "CNY": 13.829919648166845,
+    "CHF": 107.07899217252567,
+    "CNY": 13.830110917489558,
     "CZK": 4.05038681194054,
     "DKK": 13.249069252884984,
     "EUR": 99.07856930545923,
@@ -68,6 +68,6 @@
     "USD": 92.66123054114159,
     "ZAR": 5.21294896522963
   },
-  "rates_sha256": "85b1121e59ed8bdd7d12680f44ac381df371ba78673a940902eac7d6e05d34d6",
+  "rates_sha256": "4e1a78df0a15486ac800c64fb7a76eadf4c7689f8a8a562c76152ced592f08d7",
   "limitations": "Frankfurter daily reference rates, not executable bank or payment-provider quotes. Each currency uses its own latest published observation date; retrieval time is recorded separately."
 }
