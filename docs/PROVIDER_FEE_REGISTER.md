@@ -1,6 +1,6 @@
 # Provider fee assumption register
 
-**Review date:** 2026-12-23  
+**Review date:** 2026-12-24  
 **Scope:** Current illustrative defaults in the RealINR calculator. This register is an evidence-control document, not a provider quote.
 
 ## Current calculator defaults
@@ -19,7 +19,7 @@ The values below are the values recorded in `data/provider_fee_evidence.json`. T
 
 ## Public source leads
 
-The following official pages were rechecked on 2026-12-22. The dated review records the exact public terms observed, applicable currency/amount scope, account context, explicit tax statements and unresolved route-specific gaps. Public-page access does not establish an account quote or validate the calculator defaults.
+The following official pages were rechecked through 2026-12-24. The dated review records the exact public terms observed, applicable currency/amount scope, account context, explicit tax statements and unresolved route-specific gaps. Public-page access does not establish an account quote or validate the calculator defaults.
 
 - Wise India business receiving fees: https://wise.com/in/pricing/business/receive
 - Wise India business receiving workflow and e-FIRC fee: https://wise.com/help/articles/71lNXW0Ls3gEFhUH8PtodV/receiving-payments-for-indian-businesses
@@ -33,7 +33,7 @@ The following official pages were rechecked on 2026-12-22. The dated review reco
 
 ## Latest dated public-source review
 
-A public-source desk review was completed on 2026-12-23. The current Wise Help Centre result states an amount equivalent to USD 2 in the requested currency for the INR transfer/e-FIRC process. This conflicts with the USD 2.50 amount recorded in the 22 December review and with Wise's India Business pricing page, which describes e-FIRC as free. Treat the applicable fee as unresolved; do not select any of these values as a calculator input. See [Provider public-source review (23 Dec 2026)](PROVIDER_PUBLIC_SOURCE_REVIEW_2026-12-23.md) and the [22 Dec review](PROVIDER_PUBLIC_SOURCE_REVIEW_2026-12-22.md) for the dated comparison.
+A public-source desk review was completed on 2026-12-24. The current Wise Help Centre result states an amount equivalent to USD 2 in the requested currency for the INR transfer/e-FIRC process. This conflicts with the USD 2.50 amount recorded in the 22 December review and with Wise's India Business pricing page, which describes e-FIRC as free. Treat the applicable fee as unresolved; do not select any of these values as a calculator input. See [Provider public-source review (24 Dec 2026)](PROVIDER_PUBLIC_SOURCE_REVIEW_2026-12-24.md), the [23 Dec review](PROVIDER_PUBLIC_SOURCE_REVIEW_2026-12-23.md) and the [22 Dec review](PROVIDER_PUBLIC_SOURCE_REVIEW_2026-12-22.md) for the dated comparison.
 
 The review does **not** promote any calculator default. Wise's current India-business help page result documents a USD-equivalent 2 fee for the INR transfer/e-FIRC process, while the 22 Dec review had recorded USD 2.50 and Wise's India Business pricing page says e-FIRC is free. The conflict is unresolved. Wise's conversion pricing remains currency-dependent and its pricing page states 18% GST on Wise fees. Skydo publishes USD amount tiers; Payoneer distinguishes receiving-account charges from India withdrawal charges; PayPal's India merchant-fee page still states a last-updated date of 28 March 2024; and HDFC/SBI publish different inward-remittance terms. These fee events and public schedules are not equivalent and do not establish the exact fee for the calculator route.
 
@@ -76,3 +76,14 @@ Before making a provider-accuracy claim, retain redacted source records for mult
 ## Monitoring boundary
 
 Automated page reachability or content-change monitoring is not tariff verification. A page can change for reasons unrelated to pricing, and a blocked page is not evidence that a tariff is unchanged. A detected change must create a human review task; it must never silently rewrite calculator defaults. No provider default should be promoted without the evidence requirements above.
+
+
+## 24 December 2026 source update
+
+The 24 December review adds current HDFC schedule detail: inward remittance is listed as no charge, inward FIRC is ₹200, and the bank separately publishes GST treatment for foreign-exchange charges, including 18% on commissions/fees/charges and an amount-of-currency-exchanged schedule. HDFC explicitly excludes originating/correspondent-bank charges from its listed charges except under its Full Value facility. These items are separate fee events, not a universal inward-transfer price.
+
+The SBI FX Services schedule dated 12 November 2026 adds export-related IRM reporting charges for Export Bill Collection - Realisation: Export Credit Customer NIL; Non-Export Credit Customer ₹50 per IRM up to ₹10 lakh and ₹500 above ₹10 lakh, with GST/TCS and actual out-of-pocket expenses additionally wherever applicable. This is an export-related IRM reporting/documentation line, not a general incoming SWIFT tariff. The prior SBI retail inward-remittance schedule is a separate service.
+
+Payoneer's current public pages continue to distinguish India foreign-currency-to-INR withdrawals (1–4%, account/volume-dependent) from receiving-account charges. Its general receiving-account page says non-local-currency receipts may incur a variable fee, with possible minimums and country exemptions; it does not establish a precise India-specific receiving fee. Wise continues to state USD-equivalent 2 for the e-FIRC transfer in Help Centre while its India pricing page says e-FIRC is free; unresolved. Skydo and PayPal public pricing observations remain as in the 23 December review.
+
+All calculator assumptions remain unverified. The structured evidence JSON is intentionally unchanged because no exact account- and route-specific quote or matched payout evidence was obtained. See [24 December source review](PROVIDER_PUBLIC_SOURCE_REVIEW_2026-12-24.md).
