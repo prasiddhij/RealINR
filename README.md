@@ -11,6 +11,8 @@ REALINR helps users explore how an overseas invoice might translate into an esti
   <a href="https://github.com/prasiddhij/RealINR/issues">Report an issue</a>
   ·
   <a href="CONTRIBUTING.md">Contribute</a>
+  ·
+  <a href="TECHNICAL_CASE_STUDY.md">Technical case study</a>
 </p>
 
 > **Important:** REALINR is a research and planning tool. Its provider fee defaults are illustrative and unverified. Outputs are estimates, not provider quotes, guaranteed payouts, tax determinations or financial advice.
