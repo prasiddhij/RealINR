@@ -8,6 +8,10 @@ const appSource = fs.readFileSync(path.join(__dirname, "../docs/app.js"), "utf8"
 const currencyMatch = appSource.match(/const currencies=\[([^\]]+)\]/);
 assert.ok(currencyMatch, "Could not read supported currency list from docs/app.js");
 const supportedCurrencies = [...currencyMatch[1].matchAll(/"([A-Z]{3})"/g)].map(match => match[1]);
+const expansionSource = fs.readFileSync(path.join(__dirname, "../docs/expansion.js"), "utf8");
+const workspaceCurrencyMatch = expansionSource.match(/const supportedCurrencies=\[([^\]]+)\]/);
+assert.ok(workspaceCurrencyMatch, "Could not read supplementary workspace currency list");
+const workspaceCurrencies = [...workspaceCurrencyMatch[1].matchAll(/"([A-Z]{3})"/g)].map(match => match[1]);
 const rateScript = fs.readFileSync(path.join(__dirname, "../scripts/update_daily_rates.py"), "utf8");
 const rateMatch = rateScript.match(/CURRENCIES = \(([\s\S]*?)\n\)/);
 assert.ok(rateMatch, "Could not read published FX currency list from scripts/update_daily_rates.py");
@@ -17,6 +21,7 @@ test("every UI-supported currency can be calculated by the shared payout engine"
   assert.ok(supportedCurrencies.length > 0);
   assert.equal(new Set(supportedCurrencies).size, supportedCurrencies.length);
   assert.deepEqual([...supportedCurrencies].sort(), [...rateCurrencies].sort(), "UI currencies must exactly match currencies with a scheduled Frankfurter rate feed");
+  assert.deepEqual([...workspaceCurrencies].sort(), [...rateCurrencies].sort(), "Supplementary workspace currencies must match the scheduled Frankfurter rate feed");
   for (const currency of supportedCurrencies) {
     const result = calculateTieredPayout("100.00", "1.25", {
       invoice_currency: currency,

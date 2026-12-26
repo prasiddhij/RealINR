@@ -39,7 +39,7 @@ Any rate used in a result must include its source, observation date and a statem
 
 ### Forecast assumptions
 
-The forecast's 2% cost deduction is a modelling placeholder, not an observed provider charge. It must be user-visible, editable, validated from 0% through 100%, and repeated in every forecast result and export. Results must state that tax, operating expenses, payment delays and other deductions are excluded unless separately modelled.
+The forecast must not silently apply a fixed cost deduction. The current workspace requires the user to enter an explicit 0–100% illustrative cost assumption before running a projection, then displays the gross reference value, modelled deduction, net scenario, rate source and observation date. This is not an observed provider charge. Results state that tax, operating expenses, payment delays and other deductions are excluded unless separately modelled.
 
 ### Test matrix
 
