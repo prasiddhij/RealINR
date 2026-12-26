@@ -43,7 +43,7 @@ This roadmap extends existing modules rather than duplicating them. It is a plan
 
 - [x] Preserve unit, empirical-validation, frontend syntax and monitoring workflows.
 - [ ] Add dependency vulnerability scanning.
-- [ ] Add browser end-to-end tests for core user journeys.
+- [x] Add browser end-to-end tests for core user journeys, including supplementary workspace tabs, currency coverage, forecast assumptions and local-record rendering.
 - [x] Publish the live payout-engine integration sequence and its validation boundaries.
 - [ ] Publish additional benchmark methodology and measured results only after reproducible evaluation.
 - [ ] Verify deployment workflow runs and deployed smoke checks after each release.
