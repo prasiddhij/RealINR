@@ -33,9 +33,15 @@ class DailyRateSnapshotTests(unittest.TestCase):
         self.assertEqual(result["rate_dates"]["USD"], "2026-12-19")
         self.assertEqual(result["rates"]["USD"], 50.0)
 
-    def test_allows_partial_currency_coverage(self):
-        result = build_snapshot(frankfurter_payload()[:-1], "now")
-        self.assertNotIn(CURRENCIES[-1], result["rates"])
+    def test_rejects_partial_currency_coverage(self):
+        with self.assertRaisesRegex(ValueError, "missing required currencies"):
+            build_snapshot(frankfurter_payload()[:-1], "now")
+
+    def test_rejects_invalid_observation_date(self):
+        rows = frankfurter_payload()
+        rows[0]["date"] = "not-a-date"
+        with self.assertRaisesRegex(ValueError, "Invalid Frankfurter observation date"):
+            build_snapshot(rows, "now")
 
     def test_rejects_wrong_base(self):
         rows = frankfurter_payload()
