@@ -1,6 +1,6 @@
 # Provider fee assumption register
 
-**Review date:** 2026-12-22  
+**Review date:** 2026-12-26  
 **Scope:** Current illustrative defaults in the RealINR calculator. This register is an evidence-control document, not a provider quote.
 
 ## Current calculator defaults
@@ -31,7 +31,7 @@ The following official pages are useful starting points for research. Their incl
 
 ## Latest dated public-source review
 
-A public-source desk review was completed on 2026-12-20. It records source URLs, review date, currency/amount scope where published, account eligibility, fee components, explicit GST statements and unresolved route-specific gaps. See [Provider public-source review (20 Dec 2026)](PROVIDER_PUBLIC_SOURCE_REVIEW_2026-12-20.md).
+A further public-source desk check was completed on 2026-12-26. It remains a single-review exercise, not independent certification. It records source URLs, review date, currency/amount scope where published, account eligibility, fee components, explicit GST statements and unresolved route-specific gaps. See [Provider public-source review (26 Dec 2026)](PROVIDER_PUBLIC_SOURCE_REVIEW_2026-12-26.md) for the latest single-review desk check. The [20 Dec 2026 review](PROVIDER_PUBLIC_SOURCE_REVIEW_2026-12-20.md) is retained as historical evidence.
 
 The review does **not** promote any calculator default. Wise receiving is business-only; Skydo publishes USD amount tiers; Payoneer displays account/volume-dependent withdrawal and receiving-account charges; PayPal’s India fee page says it was last updated 28 March 2024; and named HDFC/SBI inward-remittance tariffs differ. These public schedules are not equivalent and do not establish the exact fee for the calculator route.
 
