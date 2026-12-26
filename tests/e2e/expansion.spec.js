@@ -33,6 +33,7 @@ test("research, forecast and invoice workspace expose every scheduled currency",
 });
 
 test("forecast requires an explicit cost assumption and does not apply a hidden default", async ({ page }) => {
+  await page.locator('.exp-tab[data-tab="analytics"]').click();
   await page.locator("#projAmount").fill("1200");
   await page.locator("#projCount").fill("4");
   await page.locator("#projCostRate").fill("");
@@ -41,6 +42,7 @@ test("forecast requires an explicit cost assumption and does not apply a hidden 
 });
 
 test("forecast output includes the user-entered assumption and rate provenance", async ({ page }) => {
+  await page.locator('.exp-tab[data-tab="analytics"]').click();
   await page.route("https://api.frankfurter.dev/v1/latest?base=USD&symbols=INR", route => route.fulfill({
     status: 200,
     contentType: "application/json",
@@ -57,6 +59,7 @@ test("forecast output includes the user-entered assumption and rate provenance",
 });
 
 test("forecast refuses a rate response without a valid observation date", async ({ page }) => {
+  await page.locator('.exp-tab[data-tab="analytics"]').click();
   await page.route("https://api.frankfurter.dev/v1/latest?base=USD&symbols=INR", route => route.fulfill({
     status: 200,
     contentType: "application/json",
