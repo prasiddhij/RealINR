@@ -270,6 +270,8 @@ For deeper implementation details, see [Technical Architecture](docs/TECHNICAL_A
 
 ### Reliability and evidence release gates
 
+The current supplementary-workspace hardening, browser test coverage and remaining external evidence requirements are tracked in [Product Reliability Plan](docs/PRODUCT_RELIABILITY_PLAN.md).
+
 The implementation and acceptance criteria for account-level provider-fee reconciliation, explicit rate provenance, forecast assumptions and supplementary-workspace integration testing are documented in [Supplementary Workspace Reliability](docs/SUPPLEMENTARY_WORKSPACE_RELIABILITY.md). Passing software tests does not verify provider tariffs or actual payout accuracy; redacted account evidence and independent review are required.
 
 ## Contributing
