@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import json
-from datetime import datetime, timezone
+from datetime import date as date_type, datetime, timezone
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from urllib.request import Request, urlopen
@@ -27,8 +27,14 @@ def build_snapshot(payload, retrieved_at: str) -> dict:
         if not isinstance(row, dict) or row.get("base") != "INR":
             raise ValueError("Unexpected Frankfurter base currency")
         date, quote = row.get("date"), row.get("quote")
-        if not isinstance(date, str) or len(date) != 10 or quote not in CURRENCIES:
+        if not isinstance(date, str) or quote not in CURRENCIES:
             raise ValueError("Frankfurter row has an invalid date or quote")
+        try:
+            observation_date = date_type.fromisoformat(date)
+        except (TypeError, ValueError):
+            raise ValueError(f"Invalid Frankfurter observation date for {quote}") from None
+        if observation_date > datetime.now(timezone.utc).date():
+            raise ValueError(f"Frankfurter observation date is in the future for {quote}")
         try:
             value = Decimal(str(row.get("rate")))
             if not value.is_finite() or value <= 0:
@@ -38,6 +44,9 @@ def build_snapshot(payload, retrieved_at: str) -> dict:
         if quote not in dates or date > dates[quote]:
             dates[quote] = date
             raw_rates[quote] = value
+    missing = sorted(set(CURRENCIES) - set(raw_rates))
+    if missing:
+        raise ValueError("Frankfurter response is missing required currencies: " + ", ".join(missing))
     if not raw_rates:
         raise ValueError("Frankfurter returned no usable currency observations")
     rates = {code: float(Decimal("1") / value) for code, value in raw_rates.items()}
