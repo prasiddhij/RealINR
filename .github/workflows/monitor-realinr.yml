@@ -23,7 +23,7 @@ jobs:
         run: python scripts/monitor_realinr.py | tee realinr-monitor-report.json
       - name: Archive monitoring report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: realinr-monitor-${{ github.run_id }}
           path: realinr-monitor-report.json
