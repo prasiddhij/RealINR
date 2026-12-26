@@ -18,6 +18,9 @@ test.describe('supplementary workspace reliability', () => {
     await page.route('https://api.frankfurter.dev/**', route => route.abort());
     await page.goto('/');
     await page.locator('[data-tab="analytics"]').click();
+    await page.locator('#projAmount').fill('1200');
+    await page.locator('#projCount').fill('4');
+    await page.locator('#projCostRate').fill('2');
     await page.locator('#projRun').click();
     await expect(page.locator('#projOutput')).toContainText('Projection unavailable');
     await expect(page.locator('#projOutput')).toContainText('No fallback rate is used');
@@ -31,7 +34,7 @@ test.describe('supplementary workspace reliability', () => {
     await expect(assumption).toBeVisible();
     await assumption.fill('101');
     await page.locator('#projRun').click();
-    await expect(page.locator('#projOutput')).toContainText('cost assumption from 0 to 100%');
+    await expect(page.locator('#projOutput')).toContainText('Enter an explicit illustrative cost assumption from 0% to 100%');
   });
 
   test('report CSV export can be initiated from the reporting tab', async ({ page }) => {
