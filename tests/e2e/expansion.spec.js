@@ -40,6 +40,36 @@ test("forecast requires an explicit cost assumption and does not apply a hidden 
   await expect(page.locator("#projOutput")).toContainText("Enter an explicit illustrative cost assumption");
 });
 
+test("forecast output includes the user-entered assumption and rate provenance", async ({ page }) => {
+  await page.route("https://api.frankfurter.dev/v1/latest?base=USD&symbols=INR", route => route.fulfill({
+    status: 200,
+    contentType: "application/json",
+    body: JSON.stringify({ date: "2026-12-25", rates: { INR: 90 } })
+  }));
+  await page.locator("#projAmount").fill("1200");
+  await page.locator("#projCount").fill("4");
+  await page.locator("#projCostRate").fill("2");
+  await page.locator("#projCurrency").selectOption("USD");
+  await page.locator("#projRun").click();
+  await expect(page.locator("#projOutput")).toContainText("4,23,360");
+  await expect(page.locator("#projOutput")).toContainText("2026-12-25");
+  await expect(page.locator("#projOutput")).toContainText("2.00%");
+});
+
+test("forecast refuses a rate response without a valid observation date", async ({ page }) => {
+  await page.route("https://api.frankfurter.dev/v1/latest?base=USD&symbols=INR", route => route.fulfill({
+    status: 200,
+    contentType: "application/json",
+    body: JSON.stringify({ rates: { INR: 90 } })
+  }));
+  await page.locator("#projAmount").fill("1200");
+  await page.locator("#projCount").fill("4");
+  await page.locator("#projCostRate").fill("2");
+  await page.locator("#projCurrency").selectOption("USD");
+  await page.locator("#projRun").click();
+  await expect(page.locator("#projOutput")).toContainText("Projection unavailable");
+});
+
 test("locally stored invoice text is rendered as text, not executable markup", async ({ page }) => {
   await page.addInitScript(() => {
     localStorage.setItem("realinr-v2-invoices", JSON.stringify([{
