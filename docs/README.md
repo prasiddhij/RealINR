@@ -11,6 +11,7 @@ This directory is the documentation index for REALINR. Start here, then follow t
 | Install and run locally | [Installation guide](INSTALLATION.md) |
 | Understand payout arithmetic | [Calculation reproducibility](CALCULATION_REPRODUCIBILITY.md), [tiered fee engine](TIERED_FEE_ENGINE.md) |
 | Understand FX data | [FX rate methodology](FX_RATE_METHODOLOGY.md) |
+| Report real-world adoption responsibly | [Adoption evidence scorecard](ADOPTION_EVIDENCE.md), [returning-user measurement](RETENTION_MEASUREMENT.md) |
 | Review provider pricing evidence | [Provider fee register](PROVIDER_FEE_REGISTER.md), [source-of-truth policy](PROVIDER_SOURCE_OF_TRUTH.md) |
 | Understand GST assumptions | [GST methodology](GST_METHODOLOGY.md) |
 | Run and interpret tests | [Testing guide](TESTING.md), [validation protocol](VALIDATION_PROTOCOL.md) |
@@ -68,6 +69,7 @@ This directory is the documentation index for REALINR. Start here, then follow t
 - [Known limitations](KNOWN_LIMITATIONS.md)
 - [Transparency report](TRANSPARENCY_REPORT.md)
 - [Retention measurement](RETENTION_MEASUREMENT.md)
+- [Adoption evidence scorecard](ADOPTION_EVIDENCE.md)
 - [Community contribution roadmap](COMMUNITY_CONTRIBUTION_ROADMAP.md)
 
 ## Governance and security
