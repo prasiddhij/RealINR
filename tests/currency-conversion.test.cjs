@@ -9,7 +9,7 @@ const currencyMatch = appSource.match(/const currencies=\[([^\]]+)\]/);
 assert.ok(currencyMatch, "Could not read supported currency list from docs/app.js");
 const supportedCurrencies = [...currencyMatch[1].matchAll(/"([A-Z]{3})"/g)].map(match => match[1]);
 const expansionSource = fs.readFileSync(path.join(__dirname, "../docs/expansion.js"), "utf8");
-const workspaceCurrencyMatch = expansionSource.match(/const supportedCurrencies=\\[([^\\]]+)\\]/);
+const workspaceCurrencyMatch = expansionSource.match(/const supportedCurrencies=\[([^\]]+)\]/);
 assert.ok(workspaceCurrencyMatch, "Could not read supplementary workspace currency list");
 const workspaceCurrencies = [...workspaceCurrencyMatch[1].matchAll(/"([A-Z]{3})"/g)].map(match => match[1]);
 const rateScript = fs.readFileSync(path.join(__dirname, "../scripts/update_daily_rates.py"), "utf8");
