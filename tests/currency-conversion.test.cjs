@@ -9,7 +9,7 @@ const currencyMatch = appSource.match(/const currencies=\[([^\]]+)\]/);
 assert.ok(currencyMatch, "Could not read supported currency list from docs/app.js");
 const supportedCurrencies = [...currencyMatch[1].matchAll(/"([A-Z]{3})"/g)].map(match => match[1]);
 const rateScript = fs.readFileSync(path.join(__dirname, "../scripts/update_daily_rates.py"), "utf8");
-const rateMatch = rateScript.match(/CURRENCIES = \(([\\s\\S]*?)\n\)/);
+const rateMatch = rateScript.match(/CURRENCIES = \(([\s\S]*?)\n\)/);
 assert.ok(rateMatch, "Could not read published FX currency list from scripts/update_daily_rates.py");
 const rateCurrencies = [...rateMatch[1].matchAll(/"([A-Z]{3})"/g)].map(match => match[1]);
 
