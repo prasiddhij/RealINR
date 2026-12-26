@@ -10,7 +10,7 @@ This matrix separates software controls from external evidence. Passing tests or
 |---|---|---|
 | Independently verified fees for every provider | Structured register, evidence validator, source policy and account-level reconciliation pack | **Blocked:** Wise, Skydo, Payoneer, PayPal and Indian Bank/SWIFT remain `unverified`. No genuine redacted payout observations or completed independent reviews are recorded. |
 | Reproducible payout comparisons | Fixed-point browser engine, explicit fee/tax inputs, paise rounding, fee-component output and reproducibility protocol | **Implemented for documented scenarios:** deterministic fixtures exist in `tests/tiered-fee-engine.test.cjs`. |
-| Automated calculation and currency-conversion tests | Node calculation tests and Python tests/rate-snapshot validation | **Partially evidenced:** representative fee and rate tests exist. Full coverage must be mapped to every currency pair and conversion path used by the live Pages app, then run in CI. |
+| Automated calculation and currency-conversion tests | Node calculation tests, a UI-to-Frankfurter currency coverage test, Python tests/rate-snapshot validation and a new pull-request CI workflow | **Implemented in CI configuration; run status pending:** each selectable currency is checked against the scheduled FX feed and exercised through the payout engine. The CI result must pass before release. |
 | Evidence of actual users relying on the product | GA4 visit/calculation event instrumentation and retention protocol | **Blocked:** instrumentation is documented, but no aggregate analytics export, cohort report or voluntary user feedback is stored as evidence. |
 
 ## Provider verification gate
@@ -51,9 +51,9 @@ A deterministic result proves repeatability for recorded inputs, not that the in
 
 ## Calculation and currency-conversion test gate
 
-Keep tests deterministic and network-independent. Cover every invoice currency and conversion direction used by the live Pages app, decimal precision and paise rounding, invalid/stale/missing rates, fallback labelling, fee tiers below/at/above boundaries, fixed and percentage fees, INR deductions, and repeatability.
+Keep tests deterministic and network-independent. `tests/currency-conversion.test.cjs` reads the selectable currency list from `docs/app.js`, checks it exactly matches the scheduled Frankfurter currency set in `scripts/update_daily_rates.py`, and exercises each currency through the fixed-point payout engine. The UI no longer offers BGN because the scheduled reference-rate feed does not provide it. The suite also checks deterministic repeatability and rejects unconverted foreign-currency fees. Existing rate snapshot tests cover quote inversion, per-currency observation dates, partial coverage, wrong bases and invalid rates. Expand further for each future fee/currency path as it is added.
 
-Before claiming complete currency coverage, map the app's supported-currency list to explicit tests and ensure CI runs both Python and Node suites on pull requests. Record the CI run URL and commit SHA for each release.
+The `.github/workflows/reliability-ci.yml` workflow runs the full Python suite and both Node calculation suites on pull requests and pushes to main. Record the CI run URL and commit SHA for each release.
 
 Run the Python suite with:
 
