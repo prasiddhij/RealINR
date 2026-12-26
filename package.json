@@ -4,7 +4,9 @@
   "private": true,
   "scripts": {
     "test:calc": "node --test tests/tiered-fee-engine.test.cjs",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "test:workspace": "playwright test tests/e2e/expansion.spec.js",
+    "test:all": "npm run test:calc && npm run test:e2e"
   },
   "devDependencies": {
     "@playwright/test": "^1.58.0"
