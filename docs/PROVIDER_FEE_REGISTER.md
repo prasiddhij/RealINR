@@ -1,6 +1,6 @@
 # Provider fee assumption register
 
-**Review date:** 2026-12-26  
+**Review date:** 2026-12-27  
 **Scope:** Current illustrative defaults in the RealINR calculator. This register is an evidence-control document, not a provider quote.
 
 ## Current calculator defaults
@@ -31,9 +31,9 @@ The following official pages are useful starting points for research. Their incl
 
 ## Latest dated public-source review
 
-A further public-source desk check was completed on 2026-12-26. It remains a single-review exercise, not independent certification. It records source URLs, review date, currency/amount scope where published, account eligibility, fee components, explicit GST statements and unresolved route-specific gaps. See [Provider public-source review (26 Dec 2026)](PROVIDER_PUBLIC_SOURCE_REVIEW_2026-12-26.md) for the latest single-review desk check. The [20 Dec 2026 review](PROVIDER_PUBLIC_SOURCE_REVIEW_2026-12-20.md) is retained as historical evidence.
+A further public-source desk check was completed on 2026-12-27. It records official source URLs, access date, applicable currency/corridor, amount limits or tiers, account scope, fee components, explicit GST statements and unresolved gaps. See [Provider public-source review (27 Dec 2026)](PROVIDER_PUBLIC_SOURCE_REVIEW_2026-12-27.md). The [26 Dec 2026 review](PROVIDER_PUBLIC_SOURCE_REVIEW_2026-12-26.md) and earlier reviews remain historical evidence.
 
-The review does **not** promote any calculator default. Wise receiving is business-only; Skydo publishes USD amount tiers; Payoneer displays account/volume-dependent withdrawal and receiving-account charges; PayPal’s India fee page says it was last updated 28 March 2024; and named HDFC/SBI inward-remittance tariffs differ. These public schedules are not equivalent and do not establish the exact fee for the calculator route.
+The 27 Dec review adds Wise India Business payment limits and the USD-equivalent 2 e-FIRC statement, preserves the conflict with Wise's free-eFIRC pricing page and earlier USD 2.50 observation, and distinguishes the USD 4.14 client-side wire-fee comparison from a Wise fee. It also records the newer SBI FX Services schedule dated 12 Nov 2026: ₹50 per retail inward transaction up to and above USD 25,000, while flagging that the retail rows do not state GST and a separate June tariff says ₹50 + GST. HDFC's current page separately lists no inward charge, ₹200 per FIRC and its GST bases. Skydo, Payoneer and PayPal observations were rechecked. These public schedules are not equivalent and do not establish the exact fee for the calculator route.
 
 `data/provider_fee_evidence.json` intentionally remains unchanged: all five statuses are `unverified`, and its source metadata fields remain empty because public page review alone does not satisfy the validator’s route-specific verified-evidence gate. No markup, flat fee or INR deduction was changed.
 
