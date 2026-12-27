@@ -1,6 +1,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { calculateTieredPayout } = require("../docs/tiered-fee-engine.js");
+const { calculate: calculateIndianForexGST } = require("../docs/indian-forex-gst.js");
 
 test("fixed, percentage and INR fees reconcile with Python fixture", () => {
   const result = calculateTieredPayout("1000", "85", {
@@ -97,4 +98,24 @@ test("live provider assumptions use the fixed-point engine with explicit tax", (
     assert.equal(Number(result.total_cost_inr) >= 0, true);
     assert.equal(Number(result.explicit_tax_inr), Number(illustrativeTax.toFixed(2)));
   }
+});
+
+
+test("public GST helper matches Python forex tier for 1,000 USD at 85 with 2% markup", () => {
+  const options = { invoice_currency: "USD", fx_markup: "0.02", fee_rules: [] };
+  const beforeTax = calculateTieredPayout("1000", "85", options);
+  const gst = calculateIndianForexGST(Number(beforeTax.gross_inr), 18);
+  const result = calculateTieredPayout("1000", "85", {
+    ...options,
+    tax_inr: gst.toFixed(2)
+  });
+  assert.equal(beforeTax.gross_inr, "83300.00");
+  assert.equal(gst, 149.94);
+  assert.equal(result.net_inr, "83150.06");
+});
+
+test("Indian forex GST helper preserves Python tier boundaries", () => {
+  assert.equal(calculateIndianForexGST(0), 45);
+  assert.equal(calculateIndianForexGST(100000), 180);
+  assert.equal(calculateIndianForexGST(1000000), 990);
 });
