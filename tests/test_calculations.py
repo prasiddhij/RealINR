@@ -40,6 +40,12 @@ class CalculationTests(unittest.TestCase):
         self.assertEqual(calculate_indian_forex_gst(100_000), 180.0)
         self.assertEqual(calculate_indian_forex_gst(1_000_000), 990.0)
 
+    def test_two_percent_markup_example_matches_forex_gst_tier(self):
+        assumptions = {"demo": {"name": "Demo", "markup": 0.02, "flat_fee": 0, "fira_inr": 0}}
+        _, results = calculate_payouts(1000, 85, assumptions)
+        self.assertEqual(results[0]["gst"], 149.94)
+        self.assertEqual(results[0]["final_inr"], 83150.06)
+
     def test_payout_order_and_non_negative_results(self):
         ideal, results = calculate_payouts(1000, 84.5)
         self.assertEqual(ideal, 84500.0)
