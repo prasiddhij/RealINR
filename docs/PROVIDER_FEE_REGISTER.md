@@ -21,13 +21,15 @@ The values below are the values recorded in `data/provider_fee_evidence.json`. T
 
 The following official pages are useful starting points for research. Their inclusion does not mean they were successfully accessed on the review date, that the applicable fee was confirmed, or that the calculator values above match them. The register currently has no recorded access date, exact corridor scope or reviewer for any provider.
 
-- Wise receiving fees: https://wise.com/in/pricing/receive
-- Wise Business pricing: https://wise.com/in/pricing/business/
+- Wise India Business guide: https://wise.com/in/blog/how-to-open-wise-business-account
+- Wise India Business pricing: https://wise.com/in/pricing/business/receive
+- Wise generic SWIFT receiving fees (route applicability must be checked): https://wise.com/help/articles/3EsxRDF4uNpQncdgH480os/fees-for-receiving-money-by-swift
 - Skydo pricing: https://www.skydo.com/pricing
 - Payoneer India pricing: https://www.payoneer.com/en-in/about/pricing/
 - PayPal India business fees: https://www.paypal.com/in/business/paypal-business-fees
-- CBIC Tax Information Portal: https://taxinformation.cbic.gov.in/
-- GST Council: https://gstcouncil.gov.in/
+- HDFC Bank remittance fees: https://www.hdfc.bank.in/remittance/fees-and-charges
+- SBI FX Services schedule (12 Nov 2026): https://sbi.bank.in/documents/16012/1557541/FX%2BServices_12112026.pdf/54060051-2914-f5b1-07a0-46fd4cdb33e8?download=true&version=1.1
+- SBI retail inward tariff (as at 2 Jun 2026): https://sbi.bank.in/documents/16012/22770835/18092026_CHARGES%2BFOR%2BRETAIL%2B%2BREMITTANCE%2BTRANSACTIONS.pdf
 
 ## Latest dated public-source review
 
