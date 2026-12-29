@@ -39,7 +39,7 @@ This checklist tracks maintainability and contributor experience. It is not a cl
 
 ## Community and external validation
 
-- [ ] Document a small set of beginner-friendly issues with acceptance criteria.
+- [x] Publish three scoped starter issues with acceptance criteria: [#41](https://github.com/prasiddhij/RealINR/issues/41), [#42](https://github.com/prasiddhij/RealINR/issues/42) and [#43](https://github.com/prasiddhij/RealINR/issues/43).
 - [ ] Obtain external code review from developers who are not repository owners.
 - [ ] Record contributor feedback and resolve onboarding friction.
 - [ ] Interview intended users and publish aggregated, privacy-safe findings.
