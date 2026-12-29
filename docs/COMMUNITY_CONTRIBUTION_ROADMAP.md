@@ -12,6 +12,14 @@
 | Data provenance | Review one official source's scope and effective date | Exact URL, access date, corridor, currency, account scope and reviewer recorded; no tariff promotion without evidence |
 | Frontend maintenance | Fix one isolated responsive or navigation issue | Small PR, before/after evidence and no unrelated redesign |
 
+## Published starter issues
+
+- [#41: Keyboard-accessibility coverage for the payout estimator](https://github.com/prasiddhij/RealINR/issues/41)
+- [#42: Future-dated and malformed FX observation tests](https://github.com/prasiddhij/RealINR/issues/42)
+- [#43: Shared payout-engine reconciliation fixtures](https://github.com/prasiddhij/RealINR/issues/43)
+
+These issues are invitations, not assigned work. Contributors should comment before starting and follow the privacy and evidence boundaries in `CONTRIBUTING.md`.
+
 ## Maintainer pathway
 
 1. Contributors begin with a scoped issue and a reproducible local setup.
@@ -31,7 +39,7 @@
 
 ## Outreach checklist
 
-- [ ] Publish 3–5 starter issues with precise acceptance criteria.
+- [x] Publish three starter issues with precise acceptance criteria: [keyboard accessibility](https://github.com/prasiddhij/RealINR/issues/41), [FX snapshot validation](https://github.com/prasiddhij/RealINR/issues/42) and [payout-engine reconciliation](https://github.com/prasiddhij/RealINR/issues/43).
 - [ ] Invite feedback from independent developers and intended users without implying endorsement.
 - [ ] Ask a non-owner to review a focused test or documentation PR.
 - [ ] Record onboarding friction and fix the contributor guide.
