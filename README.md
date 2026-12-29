@@ -276,6 +276,16 @@ The current supplementary-workspace hardening, browser test coverage and remaini
 
 The implementation and acceptance criteria for account-level provider-fee reconciliation, explicit rate provenance, forecast assumptions and supplementary-workspace integration testing are documented in [Supplementary Workspace Reliability](docs/SUPPLEMENTARY_WORKSPACE_RELIABILITY.md). Passing software tests does not verify provider tariffs or actual payout accuracy; redacted account evidence and independent review are required.
 
+## First contributions
+
+New to REALINR? Start with one small, independently reviewable task. Read [CONTRIBUTING.md](CONTRIBUTING.md), choose an open issue and describe your proposed approach before making a larger change.
+
+- [Keyboard accessibility coverage for the payout estimator](https://github.com/prasiddhij/RealINR/issues/41)
+- [FX snapshot validation tests](https://github.com/prasiddhij/RealINR/issues/42)
+- [Payout-engine reconciliation fixtures](https://github.com/prasiddhij/RealINR/issues/43)
+
+You can also browse all [good first issues](https://github.com/prasiddhij/RealINR/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
+
 ## Contributing
 
 Contributions are welcome. Before opening a pull request:
