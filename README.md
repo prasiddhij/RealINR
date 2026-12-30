@@ -12,6 +12,8 @@ REALINR helps users explore how an overseas invoice might translate into an esti
   ·
   <a href="CONTRIBUTING.md">Contribute</a>
   ·
+  <a href="https://github.com/prasiddhij/RealINR/issues/new?template=product-feedback.yml">Share product feedback</a>
+  ·
   <a href="TECHNICAL_CASE_STUDY.md">Technical case study</a>
   ·
   <a href="docs/README.md">Documentation index</a>
