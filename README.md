@@ -108,9 +108,12 @@ The fee currency and applicability depend on the implementation and scenario inp
 The project maintains a structured evidence register and dated public-source review:
 
 - [Provider fee register](docs/PROVIDER_FEE_REGISTER.md)
+- [Latest public-source review — 30 December 2026](docs/PROVIDER_PUBLIC_SOURCE_REVIEW_2026-12-30.md)
+- [Financial arithmetic audit — 30 December 2026](docs/FINANCIAL_ARITHMETIC_AUDIT_2026-12-30.md)
 - [Provider source-of-truth and approval policy](docs/PROVIDER_SOURCE_OF_TRUTH.md)
 - [Calculation reproducibility protocol](docs/CALCULATION_REPRODUCIBILITY.md)
 - [Returning-user measurement protocol](docs/RETENTION_MEASUREMENT.md)
+- [User feedback and return-use pilot](docs/USER_FEEDBACK_AND_RETURN_USE.md)
 - [Public-source review — 20 December 2026](docs/PROVIDER_PUBLIC_SOURCE_REVIEW_2026-12-20.md)
 - [Public-source review — 22 December 2026](docs/PROVIDER_PUBLIC_SOURCE_REVIEW_2026-12-22.md)
 - [Structured evidence data](data/provider_fee_evidence.json)
