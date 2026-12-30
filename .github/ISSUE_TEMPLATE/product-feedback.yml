@@ -1,0 +1,61 @@
+name: Product feedback
+description: Share optional feedback about a REALINR task or repeat visit.
+title: "[Feedback]: "
+labels: ["feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for trying REALINR. Please use synthetic examples only.
+        Do not include names, email addresses, client details, invoice amounts from real work, account numbers, bank details, tax IDs, screenshots, credentials or payout records. This issue is public.
+  - type: dropdown
+    id: visit_type
+    attributes:
+      label: Is this your first visit?
+      options:
+        - First visit
+        - I have returned before
+        - Prefer not to say
+    validations:
+      required: true
+  - type: dropdown
+    id: task
+    attributes:
+      label: What were you trying to do?
+      options:
+        - Estimate an INR payout
+        - Compare fee assumptions
+        - Explore exchange-rate history
+        - Run a forecast or scenario
+        - Manage a sample invoice
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What worked or did not work?
+      description: Describe the feature and the outcome. Use synthetic values only.
+      placeholder: I tried the sample payout estimator and...
+    validations:
+      required: true
+  - type: textarea
+    id: return_reason
+    attributes:
+      label: If you returned, what brought you back?
+      description: Optional. If this is your first visit, you can leave it blank.
+    validations:
+      required: false
+  - type: textarea
+    id: improvement
+    attributes:
+      label: What would make the next visit more useful?
+      validations:
+        required: false
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Publication
+      options:
+        - label: I understand this issue is public. I have not included personal or financial information.
+          required: true
