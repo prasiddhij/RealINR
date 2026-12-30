@@ -141,6 +141,7 @@ test("report export produces a local CSV download", async ({ page }) => {
   await page.locator("#deskAmount").fill("100");
   await page.locator("#deskAdd").click();
   const downloadPromise = page.waitForEvent("download");
+  await page.locator('.exp-tab[data-tab="reporting"]').click();
   await page.locator("#reportCsv").click();
   const download = await downloadPromise;
   expect(download.suggestedFilename()).toBe("realinr-invoices.csv");
