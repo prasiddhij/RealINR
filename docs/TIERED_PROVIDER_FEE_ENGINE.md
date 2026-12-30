@@ -2,7 +2,7 @@
 
 ## Status
 
-The additive Decimal-based engine is implemented in `src/tiered_fees.py`. It is not yet wired into the production Pages calculator or Cloudflare Worker. Existing calculator defaults and user experience remain unchanged until the legacy and new engines are reconciled.
+The additive Decimal-based engine is implemented in `src/tiered_fees.py`. It is not yet wired into the production Pages calculator. Existing calculator defaults and user experience remain unchanged until the legacy and new engines are reconciled.
 
 ## Schedule contract
 
@@ -47,4 +47,4 @@ python -m unittest discover -s tests -v
 
 ## Integration gate
 
-Before replacing legacy calculations, add provider-specific schedule fixtures sourced from dated evidence, reconcile identical test vectors against the current frontend and Worker, add currency-specific minor-unit handling, and obtain an independent review. Do not show a provider ranking from mixed or incomplete schedules.
+Before replacing legacy calculations, add provider-specific schedule fixtures sourced from dated evidence, reconcile identical test vectors against the current frontend, add currency-specific minor-unit handling, and obtain an independent review. Do not show a provider ranking from mixed or incomplete schedules.

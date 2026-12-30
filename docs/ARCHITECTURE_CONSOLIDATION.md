@@ -24,7 +24,7 @@ The consolidation objective is a smaller set of explicit contracts, not a monoli
 ## Consolidation rules
 
 1. All new browser payout calculations must call the shared tiered-fee engine. Do not reimplement flat, percentage or tier arithmetic in page modules.
-2. New Python payout integrations must use the Decimal engine. Keep `src/calculations.py` as a compatibility adapter until the Worker and tests are migrated together.
+2. New Python payout integrations must use the Decimal engine. Keep `src/calculations.py` as a compatibility adapter until it and its tests are migrated together.
 3. Provider source parsing must never live in UI components. Ingestion produces a reviewable evidence record; only an approved record can update published assumptions.
 4. FX simulation, historical FX evaluation and realised payout reconciliation remain separate pipelines. Their datasets and metrics answer different questions and must not be combined.
 5. Currency parsing, date validation and provenance handling should move into small shared utilities only when at least two callers have identical semantics. Avoid premature abstractions.
@@ -41,7 +41,6 @@ The consolidation objective is a smaller set of explicit contracts, not a monoli
 ### Phase B — safe calculation consolidation
 - [ ] Route every browser payout path through `tiered-fee-engine.js`.
 - [ ] Add Python compatibility tests comparing legacy supported cases with `financial_engine.py`.
-- [ ] Migrate the Worker only after parity, rounding and fee-order tests pass.
 - [ ] Remove duplicate implementations only after call-site and deployment checks.
 
 ### Phase C — data and research contracts
@@ -52,7 +51,7 @@ The consolidation objective is a smaller set of explicit contracts, not a monoli
 ### Phase D — release and observability
 - [ ] Add contract tests for all public data inputs and exports.
 - [ ] Publish a module ownership map and deprecation notes.
-- [ ] Verify GitHub Pages and Worker independently after each migration.
+- [ ] Verify GitHub Pages after each migration.
 
 ## Non-goals
 
@@ -64,4 +63,4 @@ The consolidation objective is a smaller set of explicit contracts, not a monoli
 
 ## Acceptance criteria
 
-The consolidation is complete only when each payout route has one canonical calculation implementation per runtime, duplicated helpers have been removed, parity tests cover fee order and rounding, evidence metadata has a single owner, and both deployment targets pass their own tests.
+The consolidation is complete only when each payout route has one canonical calculation implementation per runtime, duplicated helpers have been removed, parity tests cover fee order and rounding, evidence metadata has a single owner, and the GitHub Pages deployment passes its tests.

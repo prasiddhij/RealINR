@@ -29,8 +29,6 @@ npm install
 npx playwright install chromium
 ```
 
-Some Cloudflare Worker workflows require the optional Workers dependencies listed in `pyproject.toml`. Follow the relevant Cloudflare documentation when working on that deployment surface.
-
 ## Run checks before submitting
 
 Run the full Python test suite and evidence-register validation:

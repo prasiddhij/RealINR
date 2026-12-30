@@ -12,18 +12,6 @@ The Pages workflow publishes the `docs/` directory.
 
 The live site may lag behind an unmerged branch or a failed deployment.
 
-## Cloudflare Worker
-
-The Worker is deployed separately. Local commands:
-
-```bash
-npx wrangler login
-uv sync
-uv run pywrangler deploy
-```
-
-For automated deployment, configure the required Cloudflare account and API token as repository Actions secrets. Never commit credentials to the repository.
-
 ## Monitoring
 
 The scheduled monitoring workflow checks the deployed Pages site and the configured reference-rate endpoint for basic availability, response structure and latency. Its reports are operational smoke checks, not an SLA or a validation of provider prices.

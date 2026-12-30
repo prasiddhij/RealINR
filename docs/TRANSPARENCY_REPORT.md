@@ -22,7 +22,7 @@ The product is a planning and research tool. It is not a bank, payment processor
 | Payout reconciliation | Templates and requirements are documented | A representative, independently reconciled payout dataset |
 | Independent review | Review process and request are documented | Approval by an independent reviewer unless a signed/dated record is published |
 | User adoption | Analytics/retention measurement methodology is documented | Verified active users, completed payouts or dependency without supporting evidence |
-| Deployment | Separate Pages and Worker targets are documented | A successful production deployment for every commit or target |
+| Deployment | The GitHub Pages deployment target is documented | A successful production deployment for every commit |
 
 ## Provider evidence status
 

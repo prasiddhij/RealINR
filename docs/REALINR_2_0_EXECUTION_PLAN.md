@@ -2,7 +2,7 @@
 
 **Status:** Foundation plan created; implementation is not complete.
 **Product direction:** Cross-border payout intelligence for planning and research.
-**Compatibility rule:** Extend the existing GitHub Pages application and preserve the separate Cloudflare Worker unless a measured requirement justifies changing either deployment.
+**Compatibility rule:** Extend the existing GitHub Pages application and preserve its deployment unless a measured requirement justifies changing it.
 
 This plan is deliberately evidence-led. A feature is not complete because a page or chart exists: it is complete only when its inputs, assumptions, tests, limitations and user-facing labels are documented.
 
@@ -16,7 +16,7 @@ This plan is deliberately evidence-led. A feature is not complete because a page
 - Structured provider-fee evidence register; current defaults remain unverified.
 - Decimal-based calculation primitive, Python regression tests and data dictionary.
 - Daily reference-rate refresh, operational monitoring, dependency audit and deployment workflows.
-- Separate Cloudflare Worker deployment and existing compatibility behaviour.
+- Existing compatibility behaviour.
 
 ## 2. Release principles
 
@@ -116,7 +116,6 @@ This plan is deliberately evidence-led. A feature is not complete because a page
 - Review third-party GitHub Actions versions and permissions; pin actions to immutable commit SHAs where practical.
 - Add a documented release checklist and rollback procedure.
 - Verify the deployed Pages URL and key assets after deployment.
-- Keep Cloudflare deployment independently tested; do not assume Pages changes update the Worker.
 - Review analytics collection and disclose the site's analytics and browser-local storage behaviour.
 
 ### Acceptance criteria
@@ -148,7 +147,7 @@ This plan is deliberately evidence-led. A feature is not complete because a page
 - [ ] Daily-rate data schema and freshness behaviour are verified.
 - [ ] Empirical reports include source, date range, sample size and dataset hash.
 - [ ] Provider assumptions remain unverified unless scope-specific evidence is reviewed.
-- [ ] Pages and Worker deployments are tested separately.
+- [ ] Pages deployment is verified.
 - [ ] Deployed-site smoke checks pass.
 - [ ] Release notes disclose changes, known limitations and rollback steps.
 

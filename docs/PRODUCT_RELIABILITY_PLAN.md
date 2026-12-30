@@ -48,4 +48,4 @@ The GST controls are configurable scenarios, not tax determinations. Any claim o
 
 ### Deployment
 
-Merge only after required GitHub Actions checks pass. Verify the Pages deployment and production Vercel deployment against the merged commit. The Cloudflare Worker is a separate deployment target and is not changed or deployed by a GitHub Pages release.
+Merge only after required GitHub Actions checks pass. Verify the Pages deployment and production Vercel deployment against the merged commit.

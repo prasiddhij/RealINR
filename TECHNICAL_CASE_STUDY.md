@@ -49,7 +49,7 @@ These fields matter because two prices that look similar may apply to different 
 
 The GitHub Pages application uses Frankfurter reference-rate data, including a published snapshot maintained by a scheduled GitHub Actions workflow. Reference rates provide a common analytical input; they are not executable provider rates or guaranteed bank settlement rates.
 
-REALINR's documentation also distinguishes the static Pages application from its separate Worker target and describes the rate updater, calculation modules and automated tests. A successful test of calculation logic does not validate an external provider's tariff.
+REALINR's documentation also describes the rate updater, calculation modules and automated tests. A successful test of calculation logic does not validate an external provider's tariff.
 
 ## Reproducibility and testing boundaries
 

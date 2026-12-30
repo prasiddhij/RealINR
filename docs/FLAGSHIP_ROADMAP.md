@@ -5,12 +5,11 @@ This roadmap extends existing modules rather than duplicating them. It is a plan
 ## Existing capabilities to preserve
 
 - GitHub Pages analytical dashboard and dark/light themes.
-- Separate Cloudflare Worker application.
 - Shared legacy payout calculator and provider evidence register.
 - Historical FX analytics, seeded risk simulation and execution analysis.
 - CSV-driven Research Studio and empirical USD/INR rolling-origin workflow.
 - Security policy, security advisory process, architecture documentation and operational monitoring.
-- Existing GitHub Pages and Cloudflare deployment workflows.
+- Existing GitHub Pages deployment workflow.
 
 ## Workstreams
 

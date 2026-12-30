@@ -27,7 +27,7 @@ This page records important interpretation boundaries. It should be updated when
 
 ## Calculation engines
 
-- The browser Pages estimator, Python compatibility calculator, Decimal calculation primitive and Worker are separate code paths with different roles.
+- The browser Pages estimator, Python compatibility calculator and Decimal calculation primitive are separate code paths with different roles.
 - The Decimal engine is not automatically the live Pages calculation path.
 - Do not assume cross-engine parity unless explicit parity tests cover the same inputs, fee semantics and rounding.
 - Rounding conventions and supported currency minor units must be checked for the specific calculation path.
@@ -48,7 +48,6 @@ This page records important interpretation boundaries. It should be updated when
 
 ## Deployment
 
-- GitHub Pages and Cloudflare Worker are separate targets.
 - A successful CI run, merged pull request or preview deployment is not proof that the intended production target is live.
 - Confirm the deployed commit and smoke-test the public URL after each release.
 

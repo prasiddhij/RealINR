@@ -17,7 +17,7 @@ If private reporting is not enabled or available, contact the repository maintai
 A useful report includes, where safe:
 
 - A concise description of the affected component and the potential impact.
-- The affected version, commit, deployment surface (GitHub Pages or Cloudflare Worker), and relevant environment.
+- The affected version, commit, deployment surface (GitHub Pages), and relevant environment.
 - Reproduction steps or a minimal proof of concept that does not access, alter or expose another person's data.
 - Any logs, screenshots or request samples with tokens, personal information and financial data removed.
 - Your suggested severity and whether the issue may be actively exploited.
@@ -29,7 +29,6 @@ Do not access, modify, delete or retain data that is not yours. Do not perform d
 Please report security issues in code and configuration maintained in this repository, including:
 
 - The GitHub Pages application and its client-side JavaScript, HTML and CSS.
-- The Cloudflare Worker application and its server-side code.
 - Repository workflows, build and deployment configuration.
 - Dependencies and application integrations, where the issue creates a demonstrable risk to REALINR users or maintainers.
 

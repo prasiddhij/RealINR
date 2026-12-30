@@ -2,7 +2,7 @@
 
 ## Public API status
 
-REALINR is primarily a static browser application. This repository documentation does not define a supported, versioned public REST API for third-party consumers. Do not assume internal JavaScript functions, Worker routes or upstream data endpoints are stable public contracts.
+REALINR is primarily a static browser application. This repository documentation does not define a supported, versioned public REST API for third-party consumers. Do not assume internal JavaScript functions or upstream data endpoints are stable public contracts.
 
 Before integrating another application, confirm the exact deployment target, route, authentication requirements, request/response schema, rate limits, versioning and support policy from the implementation and current deployment configuration.
 

@@ -35,7 +35,7 @@ This review must be completed by a person other than the author who prepared the
 - [ ] Tax is explicit and not represented as a tax determination.
 - [ ] INR deductions are separate and no negative payout is possible.
 - [ ] Tests cover boundaries, invalid schedules and realistic invoice examples.
-- [ ] Legacy frontend and Worker outputs reconciled before integration.
+- [ ] Legacy frontend outputs reconciled before integration.
 
 ## Findings
 

@@ -22,7 +22,6 @@ Use GitHub's official Security Advisory record for the canonical GHSA identifier
 Advisories may cover vulnerabilities in:
 
 - The GitHub Pages client application.
-- The Cloudflare Worker application.
 - Build, CI and deployment workflows.
 - Dependencies and integrations where a demonstrable vulnerability affects REALINR.
 
@@ -37,7 +36,7 @@ Use this structure when preparing a verified advisory. Replace every placeholder
 - **Status:** Draft / Published / Withdrawn
 - **Severity:** To be assessed
 - **CWE:** To be identified
-- **Affected component:** Pages / Worker / CI-CD / Dependency
+- **Affected component:** Pages / CI-CD / Dependency
 - **Affected versions:** To be verified
 - **Patched versions:** To be verified
 - **Reported:** YYYY-MM-DD

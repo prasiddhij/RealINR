@@ -29,7 +29,7 @@ This tracker distinguishes committed code from live-product integration. A commi
 - [ ] Expand the provider evidence schema to model account, corridor, rail, fee currency, tiers and source snapshots.
 - [ ] Add end-to-end browser tests and accessibility checks.
 - [ ] Add visible source freshness and provenance labels to every rate-dependent module.
-- [ ] Verify Pages and Cloudflare deployments independently.
+- [ ] Verify Pages deployment independently.
 - [ ] Publish a versioned release only after all release gates pass.
 
 ## Important product boundary

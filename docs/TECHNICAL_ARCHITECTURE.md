@@ -2,11 +2,10 @@
 
 ## Deployment targets
 
-RealINR currently has two distinct applications:
+RealINR currently has these application and calculation components:
 
 1. **GitHub Pages** serves the interactive static application in `docs/index.html`, `docs/style.css` and `docs/app.js`. This is the expanded institutional dashboard.
-2. **Cloudflare Workers** runs the Python Flask-compatible application in `src/worker.py`. It remains a separate, simpler calculator deployment and does not automatically inherit the GitHub Pages dashboard features.
-3. **Shared Python calculation core** lives in `src/calculations.py`. It validates amounts, rates and provider assumptions, calculates the prototype GST estimate and sorts payout estimates. Tests live in `tests/test_calculations.py`.
+2. **Shared Python calculation core** lives in `src/calculations.py`. It validates amounts, rates and provider assumptions, calculates the prototype GST estimate and sorts payout estimates. Tests live in `tests/test_calculations.py`.
 
 ## GitHub Pages application modules
 
@@ -84,7 +83,6 @@ The existing tiered GST calculation is a prototype implementation of supplied as
 - Do not silently present fallback rates as live.
 - Browser pop-up settings may prevent the invoice draft from opening.
 - Browser storage may be disabled or unavailable; the UI must not claim a record was saved when persistence fails.
-- The static application and Cloudflare Worker are separate implementations. A GitHub Pages deployment does not deploy the Cloudflare Worker.
 
 ## Test strategy
 
@@ -98,14 +96,14 @@ The existing tests cover amount/rate validation, provider assumption shape, GST 
 
 ## Deployment
 
-GitHub Pages publishes the `docs/` directory through `.github/workflows/deploy-pages.yml`. Cloudflare separately deploys `src/worker.py` and its configured assets through Wrangler / pywrangler.
+GitHub Pages publishes the `docs/` directory through `.github/workflows/deploy-pages.yml`.
 
 
 ## Advanced GitHub Pages expansion
 
 The additional workspace is mounted into the existing `docs/index.html` and implemented as a separate `docs/expansion.js` module with `docs/expansion.css`. It adds eight client-side modules: reference-rate intelligence, illustrative payout optimisation, GST scenario arithmetic, historical currency research and daily-return correlation, receipt scenario modelling, CSV/print reporting, a browser-local freelancer invoice register and client-side diagnostics.
 
-The expansion deliberately does not alter the original calculator's calculation path or the separate Cloudflare Worker. Its provider assumptions are demonstrative; tax calculations are mathematical scenarios only; historical correlations are descriptive rather than predictive; and locally stored invoice records are not synced or backed up.
+The expansion deliberately does not alter the original calculator's calculation path. Its provider assumptions are demonstrative; tax calculations are mathematical scenarios only; historical correlations are descriptive rather than predictive; and locally stored invoice records are not synced or backed up.
 
 Frontend syntax and asset-link checks run through `.github/workflows/validate-pages.yml` on changes to `docs/**`. The existing Python calculation suite remains the validation path for the shared Python calculation core.
 
@@ -123,7 +121,7 @@ A seeded pseudo-random generator makes a run reproducible. The interface reports
 
 The standalone frontend module `docs/execution-lab.js` adds an educational transaction-cost analysis scenario. It defines benchmark notional as order size multiplied by the supplied mid rate. Modelled variable shortfall in basis points is half the full spread plus a square-root size-impact term and a user-entered latency allowance; a fixed INR fee is added after the variable component. The module reports net proceeds and a deterministic size-sensitivity table, with CSV export.
 
-This is not a limit-order-book simulation, calibrated market-impact estimator or executable quote. It omits queue position, depth, routing, rebates, nonlinear impact, volatility and market-specific conventions. Inputs are hypothetical. The module is added as separate CSS and JavaScript assets and does not replace existing calculator logic or the separate Cloudflare Worker.
+This is not a limit-order-book simulation, calibrated market-impact estimator or executable quote. It omits queue position, depth, routing, rebates, nonlinear impact, volatility and market-specific conventions. Inputs are hypothetical. The module is added as separate CSS and JavaScript assets and does not replace existing calculator logic.
 
 
 ## Quantitative Research Studio
@@ -162,7 +160,7 @@ The monitor's unit tests mock HTTP responses to verify status, content marker, r
 
 ## Precision financial calculation core
 
-A new isolated module, `src/financial_engine.py`, provides Decimal-based payout arithmetic with explicit invoice-currency fees, markup, INR deductions and caller-supplied tax amounts. It returns intermediate values for auditability and rounds INR outputs to paise using ROUND_HALF_UP. This module is not yet wired into the existing Worker or browser payout path; integration is gated on reconciliation against documented scenarios and review of currency-specific rounding requirements. It does not determine tax liability or supply provider prices.
+A new isolated module, `src/financial_engine.py`, provides Decimal-based payout arithmetic with explicit invoice-currency fees, markup, INR deductions and caller-supplied tax amounts. It returns intermediate values for auditability and rounds INR outputs to paise using ROUND_HALF_UP. This module is not yet wired into the existing browser payout path; integration is gated on reconciliation against documented scenarios and review of currency-specific rounding requirements. It does not determine tax liability or supply provider prices.
 
 The contract and boundaries are documented in `docs/FINANCIAL_ENGINE.md`. Its dedicated tests are in `tests/test_financial_engine.py`. The staged implementation and release gates are tracked in `docs/FLAGSHIP_ROADMAP.md`. A dependency audit workflow has been added separately from the deterministic calculation and empirical research workflows.
 

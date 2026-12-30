@@ -26,7 +26,7 @@ No. The research laboratories are educational and analytical prototypes. Simulat
 
 ## Why does the live website not show a recent code change?
 
-The live site is updated only after the relevant change reaches the configured deployment branch and the GitHub Pages workflow succeeds. Cloudflare Worker deployment is separate.
+The live site is updated only after the relevant change reaches the configured deployment branch and the GitHub Pages workflow succeeds.
 
 ## Where can I report a security issue?
 

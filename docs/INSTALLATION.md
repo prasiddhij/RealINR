@@ -2,7 +2,7 @@
 
 ## Scope
 
-REALINR has multiple deployment and execution surfaces. The primary public interface is a static GitHub Pages application served from `docs/`. The repository also contains Python calculation and research code and a separate Cloudflare Worker target. Running the Pages site locally does not start or deploy the Worker.
+REALINR has multiple deployment and execution surfaces. The primary public interface is a static GitHub Pages application served from `docs/`. The repository also contains Python calculation and research code.
 
 ## Requirements
 
@@ -44,8 +44,6 @@ python -m venv .venv
 python -m pip install --upgrade pip
 python -m pip install -e .
 ```
-
-Optional Worker dependencies and deployment requirements are defined by the repository's Python project configuration and Cloudflare documentation. Do not assume the Pages preview requires Worker credentials.
 
 ## Set up JavaScript and browser tests
 

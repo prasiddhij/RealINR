@@ -126,26 +126,23 @@ The GST component is an indicative scenario calculation based on supplied assump
 
 REALINR does not replace advice from a qualified tax professional. Review the [GST methodology](docs/GST_METHODOLOGY.md) and [professional review brief](docs/GST_PROFESSIONAL_REVIEW.md) for scope and unresolved questions.
 
-The repository also contains a Decimal-based calculation primitive in `src/financial_engine.py`. It is separately tested and documented; it is not automatically the calculation path used by the live browser application or Worker. See [Financial Engine](docs/FINANCIAL_ENGINE.md).
+The repository also contains a Decimal-based calculation primitive in `src/financial_engine.py`. It is separately tested and documented; it is not automatically the calculation path used by the live browser application. See [Financial Engine](docs/FINANCIAL_ENGINE.md).
 
 ---
 
 ## Architecture
 
-REALINR currently contains two distinct application targets and shared research/testing infrastructure.
+REALINR currently contains a static application target and shared research/testing infrastructure.
 
 | Component | Location | Role |
 |---|---|---|
 | GitHub Pages application | `docs/` | Static browser-based dashboard and tools |
 | Python calculation core | `src/calculations.py` | Validated prototype payout calculations |
-| Cloudflare Worker application | `src/worker.py` | Separate Python Worker deployment |
 | Precision calculation primitive | `src/financial_engine.py` | Isolated Decimal arithmetic with dedicated tests |
 | Rate updater | `scripts/update_daily_rates.py` | Validates and publishes the daily reference snapshot |
 | Research and monitoring scripts | `scripts/` | Empirical validation and operational smoke checks |
 | Tests | `tests/` | Python regression and calculation tests |
 | Browser E2E tests | Playwright configuration and test files | Browser-level application checks |
-
-The GitHub Pages application and Cloudflare Worker are separate deployment targets. Publishing Pages does not deploy the Worker, and Worker changes do not automatically update the Pages application.
 
 ### Technology
 
@@ -157,7 +154,6 @@ The GitHub Pages application and Cloudflare Worker are separate deployment targe
 - Python unittest
 - Playwright for browser end-to-end testing
 - GitHub Actions for validation, scheduled data refresh, monitoring and deployment
-- Wrangler / pywrangler for the separate Worker deployment
 
 ---
 
@@ -238,10 +234,6 @@ The Pages workflow publishes the `docs/` directory when relevant changes are pus
 
 A merged commit is not, by itself, evidence of a successful deployment.
 
-### Cloudflare Worker
-
-The Worker is a separate deployment target configured through the repository's Wrangler files. Follow the current Worker configuration and deployment instructions before deploying it. A GitHub Pages workflow does not publish the Worker.
-
 ---
 
 ## Repository guide
@@ -258,7 +250,6 @@ The Worker is a separate deployment target configured through the repository's W
 | `docs/rates/latest.json` | Published reference-rate snapshot |
 | `src/calculations.py` | Python payout calculation core |
 | `src/financial_engine.py` | Isolated Decimal calculation primitive |
-| `src/worker.py` | Separate Worker application |
 | `data/provider_fee_evidence.json` | Structured provider evidence status |
 | `scripts/` | Data refresh, validation and monitoring scripts |
 | `tests/` | Automated tests |

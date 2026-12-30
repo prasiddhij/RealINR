@@ -29,17 +29,6 @@ From the repository root:
 python -m unittest discover -s tests -v
 ```
 
-## Cloudflare Worker development
-
-The Worker is a separate deployment target. Its documented local workflow uses Python 3.12+, Node.js 22 and uv:
-
-```bash
-uv sync
-uv run pywrangler dev
-```
-
-Use the local URL printed by the development command, normally port 8787.
-
 ## Troubleshooting
 
 - If reference-rate requests fail, check network access and the upstream API status. The payout estimator may display labelled fallback estimates.

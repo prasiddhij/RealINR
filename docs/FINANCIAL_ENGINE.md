@@ -2,7 +2,7 @@
 
 ## Purpose
 
-`src/financial_engine.py` provides a deterministic Decimal-based payout calculation primitive. It is intentionally separate from the existing compatibility calculator in `src/calculations.py`, so the current Cloudflare Worker and GitHub Pages application are not silently changed by a new arithmetic implementation.
+`src/financial_engine.py` provides a deterministic Decimal-based payout calculation primitive. It is intentionally separate from the existing compatibility calculator in `src/calculations.py`, so the current GitHub Pages application is not silently changed by a new arithmetic implementation.
 
 ## Calculation contract
 
