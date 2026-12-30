@@ -1,7 +1,12 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { calculateTieredPayout } = require("../docs/tiered-fee-engine.js");
-const { calculate: calculateIndianForexGST } = require("../docs/indian-forex-gst.js");
+const {
+  calculate: calculateIndianForexGST,
+  providerFeeBasis,
+  providerFeeTax,
+  sumInr
+} = require("../docs/indian-forex-gst.js");
 
 test("fixed, percentage and INR fees reconcile with Python fixture", () => {
   const result = calculateTieredPayout("1000", "85", {
@@ -142,4 +147,41 @@ test("Indian forex GST helper accepts any finite numeric rate the settings UI ca
   assert.equal(calculateIndianForexGST("29025.00", 1e-7), 0);
   assert.equal(calculateIndianForexGST(83729.24999999999, 18), 150.71);
   assert.throws(() => calculateIndianForexGST("29025.00", "1e-7"), TypeError);
+});
+
+test("provider fee tax keeps the exact basis and rounds only the tax to paise", () => {
+  // 0.20 USD at 91.234 is exactly 18.2468 INR; 18% = 3.284424 -> 3.28,
+  // matching the old float result because no paise boundary is crossed.
+  assert.equal(providerFeeBasis("0.20", 91.234, "0.00"), "18.2468");
+  assert.equal(providerFeeTax("18.2468", 18), 3.28);
+  assert.equal((0.20 * 91.234 * 18 / 100).toFixed(2), "3.28");
+  // Brute-forced divergence: 4.14 USD at 87.5 is exactly 362.25 INR.
+  // Exact: 18% = 65.205 -> HALF_UP 65.21.
+  // Float: (4.14 * 87.5) * 18 / 100 = 65.20499999999999 -> 65.20.
+  assert.equal(providerFeeBasis("4.14", 87.5, "0.00"), "362.25");
+  assert.equal(providerFeeTax("362.25", 18), 65.21);
+  assert.equal((4.14 * 87.5 * 18 / 100).toFixed(2), "65.20");
+  assert.equal(providerFeeBasis("4.14", 91.234, "500.00"), "877.70876");
+  assert.equal(providerFeeTax("877.70876", 18), 157.99);
+  assert.equal(sumInr(149.94, 3.29), "153.23");
+  assert.equal(sumInr(0.1, 0.2), "0.30");
+});
+
+test("zero-rate provider fee tax leaves the combined tax unchanged", () => {
+  const basis = providerFeeBasis("4.14", 91.234, "0.00");
+  assert.equal(basis, "377.70876");
+  assert.equal(providerFeeTax(basis), 0);
+  assert.equal(providerFeeTax(basis, 0), 0);
+  const service = calculateIndianForexGST("29025.00", 18);
+  assert.equal(sumInr(service, providerFeeTax(basis, 0)), service.toFixed(2));
+});
+
+test("provider fee tax accepts numeric rates beyond 8 decimal places and exponents", () => {
+  assert.equal(providerFeeTax("18.25", 18.123456789), 3.31);
+  assert.equal(providerFeeTax("18.25", 1e-7), 0);
+  assert.equal(providerFeeTax("18.25", 1e2), 18.25);
+  assert.throws(() => providerFeeTax("18.25", "1e-7"), TypeError);
+  assert.throws(() => providerFeeTax("18.25", 101), TypeError);
+  assert.throws(() => providerFeeTax("18.25", -1), TypeError);
+  assert.throws(() => providerFeeBasis("-1", 91.234, "0.00"), TypeError);
 });
