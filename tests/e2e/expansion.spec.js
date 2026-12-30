@@ -89,3 +89,67 @@ test("locally stored invoice text is rendered as text, not executable markup", a
   await expect(page.locator("#deskRows")).toContainText('<img src=x onerror="window.__realinr_xss=1">');
   expect(await page.evaluate(() => window.__realinr_xss)).toBeUndefined();
 });
+
+
+test("standalone GST scenario calculates inclusive and exclusive examples", async ({ page }) => {
+  await page.locator('.exp-tab[data-tab="tax"]').click();
+  await page.locator("#taxValue").fill("1000");
+  await page.locator("#taxRate").fill("18");
+  await page.locator("#taxMode").selectOption("exclusive");
+  await page.locator("#taxRun").click();
+  await expect(page.locator("#taxOutput")).toContainText("180");
+  await expect(page.locator("#taxBreakdown")).toContainText("1,180");
+  await page.locator("#taxMode").selectOption("inclusive");
+  await page.locator("#taxRun").click();
+  await expect(page.locator("#taxOutput")).toContainText("152.54");
+  await expect(page.locator("#taxBreakdown")).toContainText("1,000");
+});
+
+test("tax assumptions persist locally and remain explicit", async ({ page }) => {
+  await page.locator('.exp-tab[data-tab="tax"]').click();
+  await page.locator("#gstServiceMode").selectOption("taxable");
+  await page.locator("#gstServiceRate").fill("18");
+  await page.locator("#gstProviderFeeRate").fill("18");
+  await page.locator("#gstSave").click();
+  await expect(page.locator("#gstConfigNote")).toContainText("Saved in this browser");
+  await page.reload();
+  await page.locator("#realinr-expansion").waitFor();
+  await page.locator('.exp-tab[data-tab="tax"]').click();
+  await expect(page.locator("#gstServiceMode")).toHaveValue("taxable");
+  await expect(page.locator("#gstProviderFeeRate")).toHaveValue("18");
+});
+
+test("invoice records survive reload and can be removed", async ({ page }) => {
+  await page.locator('.exp-tab[data-tab="freelancer"]').click();
+  await page.locator("#deskClient").fill("Synthetic client");
+  await page.locator("#deskRef").fill("DEMO-001");
+  await page.locator("#deskAmount").fill("250");
+  await page.locator("#deskCurrency").selectOption("USD");
+  await page.locator("#deskAdd").click();
+  await expect(page.locator("#deskRows")).toContainText("Synthetic client");
+  await page.reload();
+  await page.locator("#realinr-expansion").waitFor();
+  await expect(page.locator("#deskRows")).toContainText("Synthetic client");
+  await page.locator("#deskRows [data-del]").first().click();
+  await expect(page.locator("#deskRows")).not.toContainText("Synthetic client");
+});
+
+test("report export produces a local CSV download", async ({ page }) => {
+  await page.locator('.exp-tab[data-tab="freelancer"]').click();
+  await page.locator("#deskClient").fill("Synthetic report client");
+  await page.locator("#deskRef").fill("REPORT-001");
+  await page.locator("#deskAmount").fill("100");
+  await page.locator("#deskAdd").click();
+  const downloadPromise = page.waitForEvent("download");
+  await page.locator("#reportCsv").click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toBe("realinr-invoices.csv");
+  await expect(page.locator("#reportStatus")).toContainText("CSV generated locally");
+});
+
+test("research module reports unavailable data without inventing observations", async ({ page }) => {
+  await page.locator('.exp-tab[data-tab="research"]').click();
+  await page.route("https://api.frankfurter.dev/v1/**", route => route.abort());
+  await page.locator("#researchRun").click();
+  await expect(page.locator("#researchOutput")).toContainText("Failed");
+});
