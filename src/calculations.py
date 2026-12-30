@@ -2,7 +2,11 @@
 
 Provider values are demo assumptions, not verified live tariffs. Keep provenance
 and review dates in docs/TECHNICAL_ARCHITECTURE.md before changing them.
+
+Arithmetic uses Decimal with ROUND_HALF_UP paise rounding; results are returned
+as floats holding exact paise values to keep the legacy return types.
 """
+from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 from math import isfinite
 
 PLATFORMS = {
@@ -13,6 +17,17 @@ PLATFORMS = {
     "swift": {"name": "Indian Bank (SWIFT)", "markup": 0.020, "flat_fee": 15.00, "fira_inr": 500},
 }
 MAX_AMOUNT = 100_000_000
+PAISE = Decimal("0.01")
+ZERO = Decimal("0")
+GST_RATE = Decimal("0.18")
+
+
+def _dec(value):
+    return value if isinstance(value, Decimal) else Decimal(str(value))
+
+
+def _paise(value):
+    return value.quantize(PAISE, rounding=ROUND_HALF_UP)
 
 
 def validate_amount(value):
@@ -50,36 +65,46 @@ def validate_provider_assumptions(platforms=None):
     return True
 
 
-def calculate_indian_forex_gst(gross_inr):
-    gross = max(0.0, float(gross_inr))
+def _forex_gst(gross_inr):
+    gross = max(ZERO, gross_inr)
     if gross <= 100_000:
-        taxable_value = max(250, 0.01 * gross)
+        taxable_value = max(Decimal(250), Decimal("0.01") * gross)
     elif gross <= 1_000_000:
-        taxable_value = 1_000 + 0.005 * (gross - 100_000)
+        taxable_value = 1_000 + Decimal("0.005") * (gross - 100_000)
     else:
-        taxable_value = min(60_000, 5_500 + 0.001 * (gross - 1_000_000))
-    return round(taxable_value * 0.18, 2)
+        taxable_value = min(Decimal(60_000), 5_500 + Decimal("0.001") * (gross - 1_000_000))
+    return _paise(taxable_value * GST_RATE)
+
+
+def calculate_indian_forex_gst(gross_inr):
+    try:
+        gross = _dec(gross_inr)
+    except (InvalidOperation, TypeError, ValueError):
+        raise ValueError("Gross INR must be numeric.") from None
+    if not gross.is_finite():
+        raise ValueError("Gross INR must be finite.")
+    return float(_forex_gst(gross))
 
 
 def calculate_payouts(amount, mid_rate, platforms=None):
-    amount = validate_amount(amount)
-    mid_rate = validate_rate(mid_rate)
+    amount = _dec(validate_amount(amount))
+    mid_rate = _dec(validate_rate(mid_rate))
     assumptions = platforms or PLATFORMS
     validate_provider_assumptions(assumptions)
-    ideal_inr = round(amount * mid_rate, 2)
+    ideal_inr = _paise(amount * mid_rate)
     results = []
     for platform in assumptions.values():
-        net_foreign = max(0.0, amount - platform["flat_fee"])
-        effective_rate = mid_rate * (1 - platform["markup"])
+        net_foreign = max(ZERO, amount - _dec(platform["flat_fee"]))
+        effective_rate = mid_rate * (1 - _dec(platform["markup"]))
         gross_inr = net_foreign * effective_rate
-        gst_inr = calculate_indian_forex_gst(gross_inr)
-        final_inr = round(max(0.0, gross_inr - gst_inr - platform["fira_inr"]), 2)
+        gst_inr = _forex_gst(gross_inr)
+        final_inr = _paise(max(ZERO, gross_inr - gst_inr - _dec(platform["fira_inr"])))
         results.append({
-            "name": platform["name"], "effective_rate": effective_rate,
-            "gst": gst_inr, "lost": round(max(0.0, ideal_inr - final_inr), 2),
-            "final_inr": final_inr,
+            "name": platform["name"], "effective_rate": float(effective_rate),
+            "gst": float(gst_inr), "lost": float(max(ZERO, ideal_inr - final_inr)),
+            "final_inr": float(final_inr),
         })
-    return ideal_inr, sorted(results, key=lambda item: item["final_inr"], reverse=True)
+    return float(ideal_inr), sorted(results, key=lambda item: item["final_inr"], reverse=True)
 
 
 validate_provider_assumptions()

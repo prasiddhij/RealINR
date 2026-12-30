@@ -40,6 +40,25 @@ class CalculationTests(unittest.TestCase):
         self.assertEqual(calculate_indian_forex_gst(100_000), 180.0)
         self.assertEqual(calculate_indian_forex_gst(1_000_000), 990.0)
 
+    def test_gst_rounds_exact_half_paise_up(self):
+        # 29,025.00 -> 290.25 taxable -> 52.245 GST; float arithmetic gave 52.24.
+        cases = {29_025: 52.25, 161_950: 235.76, 247_250: 312.53, 2_356_250: 1234.13}
+        for gross, expected in cases.items():
+            with self.subTest(gross=gross):
+                self.assertEqual(calculate_indian_forex_gst(gross), expected)
+                self.assertEqual(calculate_indian_forex_gst(f"{gross}.00"), expected)
+
+    def test_gst_rejects_non_numeric_and_non_finite_gross(self):
+        for value in (None, "abc", math.nan, math.inf):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                calculate_indian_forex_gst(value)
+
+    def test_payout_uses_half_up_gst_at_paise_boundary(self):
+        assumptions = {"demo": {"name": "Demo", "markup": 0, "flat_fee": 0, "fira_inr": 0}}
+        _, results = calculate_payouts(29_025, 1, assumptions)
+        self.assertEqual(results[0]["gst"], 52.25)
+        self.assertEqual(results[0]["final_inr"], 28972.75)
+
     def test_two_percent_markup_example_matches_forex_gst_tier(self):
         assumptions = {"demo": {"name": "Demo", "markup": 0.02, "flat_fee": 0, "fira_inr": 0}}
         _, results = calculate_payouts(1000, 85, assumptions)

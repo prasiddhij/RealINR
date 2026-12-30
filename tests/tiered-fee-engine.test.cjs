@@ -104,7 +104,7 @@ test("live provider assumptions use the fixed-point engine with explicit tax", (
 test("public GST helper matches Python forex tier for 1,000 USD at 85 with 2% markup", () => {
   const options = { invoice_currency: "USD", fx_markup: "0.02", fee_rules: [] };
   const beforeTax = calculateTieredPayout("1000", "85", options);
-  const gst = calculateIndianForexGST(Number(beforeTax.gross_inr), 18);
+  const gst = calculateIndianForexGST(beforeTax.gross_inr, 18);
   const result = calculateTieredPayout("1000", "85", {
     ...options,
     tax_inr: gst.toFixed(2)
@@ -118,4 +118,28 @@ test("Indian forex GST helper preserves Python tier boundaries", () => {
   assert.equal(calculateIndianForexGST(0), 45);
   assert.equal(calculateIndianForexGST(100000), 180);
   assert.equal(calculateIndianForexGST(1000000), 990);
+});
+
+test("Indian forex GST helper rounds exact half paise up, matching Python", () => {
+  // 29,025.00 -> 290.25 taxable -> 52.245 GST; float arithmetic gave 52.24 in Python.
+  const cases = { "29025.00": 52.25, "161950.00": 235.76, "247250.00": 312.53, "2356250.00": 1234.13 };
+  for (const [gross, expected] of Object.entries(cases)) {
+    assert.equal(calculateIndianForexGST(gross), expected);
+    assert.equal(calculateIndianForexGST(Number(gross)), expected);
+  }
+});
+
+test("Indian forex GST helper rejects non-decimal inputs and out-of-range rates", () => {
+  assert.throws(() => calculateIndianForexGST(Number.NaN), TypeError);
+  assert.throws(() => calculateIndianForexGST("1000", 101), TypeError);
+  assert.throws(() => calculateIndianForexGST("1000", -1), TypeError);
+  assert.equal(calculateIndianForexGST("-5"), 45);
+  assert.equal(calculateIndianForexGST("100000", 0), 0);
+});
+
+test("Indian forex GST helper accepts any finite numeric rate the settings UI can store", () => {
+  assert.equal(calculateIndianForexGST("29025.00", 18.123456789), 52.6);
+  assert.equal(calculateIndianForexGST("29025.00", 1e-7), 0);
+  assert.equal(calculateIndianForexGST(83729.24999999999, 18), 150.71);
+  assert.throws(() => calculateIndianForexGST("29025.00", "1e-7"), TypeError);
 });
