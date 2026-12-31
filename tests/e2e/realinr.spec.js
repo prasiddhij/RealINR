@@ -86,3 +86,35 @@ test('quote-dependent Wise and SWIFT rows are not ranked as verified offers', as
   await expect(rows.filter({ hasText: 'Indian Bank (SWIFT)' })).toContainText('Not ranked');
   await expect(page.locator('th').filter({ hasText: 'PROVIDER GST / TAX EST.' })).toBeVisible();
 });
+
+test('monthly invoice portfolio converts batch lines with dated reference rates', async ({ page }) => {
+  const snapshot = require('../../docs/rates/latest.json');
+  const rows = Object.entries(snapshot.rates).map(([quote, inrRate]) => ({
+    base: 'INR',
+    quote,
+    date: snapshot.rate_dates[quote],
+    rate: 1 / inrRate
+  }));
+  await page.route('https://api.frankfurter.dev/**', route => {
+    const url = new URL(route.request().url());
+    if (url.pathname.startsWith('/v2/rates')) {
+      return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(rows) });
+    }
+    const base = url.searchParams.get('base');
+    if (base && Number.isFinite(snapshot.rates[base])) {
+      return route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({ base, date: snapshot.rate_dates[base], rates: { INR: snapshot.rates[base] } })
+      });
+    }
+    return route.abort();
+  });
+  await page.reload();
+  await page.waitForFunction(() => document.querySelector('#rate')?.textContent?.includes('→'), null, { timeout: 15000 });
+  await page.locator('#batchInput').fill('1200,USD\n850,EUR');
+  await page.locator('#batchBtn').click();
+  await expect(page.locator('#batchOutput')).toContainText('2 of 2 invoice lines converted.');
+  await expect(page.locator('#batchBreakdown')).toContainText('USD');
+  await expect(page.locator('#batchBreakdown')).toContainText('EUR');
+});
