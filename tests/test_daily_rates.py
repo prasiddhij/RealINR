@@ -1,4 +1,7 @@
 import unittest
+from datetime import datetime, timezone
+from unittest.mock import patch
+
 from scripts.update_daily_rates import build_snapshot, CURRENCIES
 
 
@@ -42,6 +45,37 @@ class DailyRateSnapshotTests(unittest.TestCase):
         rows[0]["date"] = "not-a-date"
         with self.assertRaisesRegex(ValueError, "Invalid Frankfurter observation date"):
             build_snapshot(rows, "now")
+
+    @patch("scripts.update_daily_rates.datetime")
+    def test_accepts_today_but_rejects_tomorrow_utc(self, clock):
+        now = datetime(2026, 12, 31, 23, 59, tzinfo=timezone.utc)
+        clock.now.return_value = now
+        rows = frankfurter_payload()
+        rows[0]["date"] = "2026-12-31"
+        result = build_snapshot(rows, now.isoformat())
+        self.assertEqual(result["rate_dates"][rows[0]["quote"]], "2026-12-31")
+
+        rows[0]["date"] = "2027-01-01"
+        with self.assertRaisesRegex(ValueError, "observation date is in the future"):
+            build_snapshot(rows, now.isoformat())
+
+    def test_rejects_non_object_row_even_with_complete_coverage(self):
+        rows = frankfurter_payload()
+        rows.append(None)
+        with self.assertRaisesRegex(ValueError, "Unexpected Frankfurter base currency"):
+            build_snapshot(rows, "now")
+
+    def test_rejects_invalid_observation_field_types(self):
+        for field, value, message in (
+            ("date", 20261218, "invalid date or quote"),
+            ("quote", ["AUD"], "invalid date or quote"),
+            ("rate", None, "Invalid Frankfurter rate"),
+        ):
+            with self.subTest(field=field, value=value):
+                rows = frankfurter_payload()
+                rows[0][field] = value
+                with self.assertRaisesRegex(ValueError, message):
+                    build_snapshot(rows, "now")
 
     def test_rejects_wrong_base(self):
         rows = frankfurter_payload()
