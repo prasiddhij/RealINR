@@ -8,6 +8,7 @@ on:
       - "docs/**"
       - "data/**"
       - "tests/**"
+      - "scripts/**"
       - "pyproject.toml"
       - "package.json"
       - ".github/workflows/tests.yml"
@@ -17,6 +18,7 @@ on:
       - "docs/**"
       - "data/**"
       - "tests/**"
+      - "scripts/**"
       - "package.json"
       - "pyproject.toml"
       - ".github/workflows/tests.yml"
@@ -24,6 +26,10 @@ on:
 
 permissions:
   contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   calculation-tests:
