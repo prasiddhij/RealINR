@@ -28,7 +28,7 @@ Run:
 
 ```bash
 python -m unittest discover -s tests -v
-python scripts/fx_multi_pair_validation.py --start 2015-01-01 --output-dir artifacts/multi_pair_validation
+python -m scripts.fx_multi_pair_validation --start 2015-01-01 --output-dir artifacts/multi_pair_validation
 ```
 
 Default pairs: USD/INR, EUR/INR, GBP/INR, AUD/INR, CAD/INR, SGD/INR and AED/INR. The pipeline downloads each available reference series independently, saves the raw CSV and SHA-256, evaluates 1/5/20-observation rolling-origin forecasts against a random-walk baseline, and reports calendar-year and prior-volatility-tercile diagnostics. Unsupported or insufficient series are recorded as unavailable rather than replaced with synthetic data.
