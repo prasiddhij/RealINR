@@ -26,8 +26,6 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
@@ -59,6 +57,15 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: docs
+
+  deploy:
+    needs: refresh
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Publish updated Pages site
         id: deployment
         uses: actions/deploy-pages@v4
