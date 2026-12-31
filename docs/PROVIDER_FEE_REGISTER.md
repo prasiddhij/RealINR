@@ -1,6 +1,6 @@
 # Provider fee assumption register
 
-**Review date:** 2026-12-30  
+**Review date:** 2026-12-31  
 **Scope:** Current illustrative defaults in the RealINR calculator. This register is an evidence-control document, not a provider quote.
 
 ## Current calculator defaults
@@ -31,11 +31,17 @@ The following official pages are useful starting points for research. Their incl
 
 ## Latest dated public-source review
 
-A further public-source desk check was completed on 2026-12-30. It remains a single-review exercise, not independent certification. See [Provider public-source review (30 Dec 2026)](PROVIDER_PUBLIC_SOURCE_REVIEW_2026-12-30.md) for the latest observations. The [26 Dec 2026 review](PROVIDER_PUBLIC_SOURCE_REVIEW_2026-12-26.md) and earlier reviews are retained as historical evidence.
+A public-source desk check was completed on 2026-12-31. It remains a single-review exercise, not independent certification. See [Provider public-source review (31 Dec 2026)](PROVIDER_PUBLIC_SOURCE_REVIEW_2026-12-31.md) for the latest observations. Earlier dated reviews are retained as historical evidence.
 
-The 30 Dec 2026 review does **not** promote any calculator default. Public schedules differ by route, account, fee currency and transaction class; they do not establish the exact fee for a specific payout. The older 26 Dec summary is retained as historical context.
+The 31 Dec 2026 review does **not** promote any calculator default. Public schedules differ by route, account, fee currency and transaction class; they do not establish the exact fee for a specific payout. The 30 Dec review is retained as historical context.
 
-`data/provider_fee_evidence.json` intentionally remains unchanged: all five statuses are `unverified`, and its source metadata fields remain empty because public page review alone does not satisfy the validator’s route-specific verified-evidence gate. No markup, flat fee or INR deduction was changed.
+`data/provider_fee_evidence.json` intentionally remains unchanged: all five statuses are `unverified`, and its source metadata fields remain empty because public page review alone does not satisfy the validator’s route-specific verified-evidence gate. No markup, flat fee or INR deduction was changed. The 31 Dec review corrects the Wise USD 6.11 interpretation, distinguishes Payoneer receiving/card/withdrawal fees, and records the current SBI and HDFC tax wording without promoting any model input.
+
+## Dated source observations — 31 December 2026
+
+The [31 Dec 2026 review](PROVIDER_PUBLIC_SOURCE_REVIEW_2026-12-31.md) records source URL, access/review date, corridor/currency, amount tier where published, account scope, fee components, explicit GST wording and unresolved gaps for Wise, Skydo, Payoneer, PayPal, HDFC Bank and SBI.
+
+Key correction: Wise's USD 4.14 statement is a client-side wire-fee saving when the payer uses Wise, not a receiving fee charged to the Indian beneficiary. The current India Business guide and Help Centre state an additional USD 2-equivalent e-FIRC charge, while the receiving pricing page says eFIRC is free. The conflict remains open. Payoneer's card request, receiving-account and India withdrawal fees are recorded separately. SBI's revised framework describes ₹50 retail inward commission and IRM GST slabs; the exact tax base and route/account scope remain subject to confirmation.
 
 ## Mandatory release standard: independent real-world reconciliation
 
