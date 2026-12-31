@@ -130,6 +130,7 @@ test("invoice records survive reload and can be removed", async ({ page }) => {
   await page.reload();
   await page.locator("#realinr-expansion").waitFor();
   await expect(page.locator("#deskRows")).toContainText("Synthetic client");
+  await page.locator('.exp-tab[data-tab="freelancer"]').click();
   await page.locator("#deskRows [data-del]").first().click();
   await expect(page.locator("#deskRows")).not.toContainText("Synthetic client");
 });
