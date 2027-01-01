@@ -81,7 +81,7 @@ A passing validator proves only that the register is internally consistent and t
 
 ## Reconciliation and independent review
 
-No real anonymised payout observations or completed independent tariff review are recorded in this repository as of 2026-12-22. The sample observation, if present in any demonstration workflow, is not evidence and must not be used to support accuracy claims.
+No real anonymised payout observations or completed independent tariff review are recorded in this repository as of 2027-01-01. The sample observation, if present in any demonstration workflow, is not evidence and must not be used to support accuracy claims.
 
 Before making a provider-accuracy claim, retain redacted source records for multiple transactions where permitted, reconcile expected and actual net payouts by fee component, explain every variance, and obtain a second-person review. Keep personal, account and payment identifiers out of public repository artifacts.
 
