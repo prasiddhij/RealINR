@@ -1,6 +1,6 @@
 # Provider fee assumption register
 
-**Review date:** 2026-12-30  
+**Review date:** 2027-01-01  
 **Scope:** Current illustrative defaults in the RealINR calculator. This register is an evidence-control document, not a provider quote.
 
 ## Current calculator defaults
@@ -17,23 +17,25 @@ The values below are the values recorded in `data/provider_fee_evidence.json`. T
 
 **Important:** these inputs are not a statement of the providers' current pricing. They may not correspond to the same fee type, currency, payment rail, customer segment or transaction corridor. Do not compare or rank them as if they were equivalent verified quotes.
 
-## Public source leads
+## Official public-source observations — accessed 2027-01-01
 
-The following official pages are useful starting points for research. Their inclusion does not mean they were successfully accessed on the review date, that the applicable fee was confirmed, or that the calculator values above match them. The register currently has no recorded access date, exact corridor scope or reviewer for any provider.
+These are public tariff observations, not account quotes or approvals. Detailed corridor, amount tier, account scope, fee components, tax statements and gaps are recorded in [Provider public-source review (1 Jan 2027)](PROVIDER_PUBLIC_SOURCE_REVIEW_2027-01-01.md).
 
-- Wise receiving fees: https://wise.com/in/pricing/receive
-- Wise Business pricing: https://wise.com/in/pricing/business/
-- Skydo pricing: https://www.skydo.com/pricing
-- Payoneer India pricing: https://www.payoneer.com/en-in/about/pricing/
-- PayPal India business fees: https://www.paypal.com/in/business/paypal-business-fees
-- CBIC Tax Information Portal: https://taxinformation.cbic.gov.in/
-- GST Council: https://gstcouncil.gov.in/
+- Wise India receiving: https://wise.com/in/pricing/receive — conversion fee varies by currency; Wise states 18% GST on Wise fees.
+- Wise India Business receiving: https://wise.com/in/pricing/business/receive — page describes free eFIRC; this conflicts with the India Business guide's USD 2-equivalent eFIRC statement.
+- Wise India Business pricing: https://wise.com/in/pricing/business/ — lists USD 6.11 for receiving USD wire/SWIFT; this is not the USD 4.14 client wire fee avoidance statement.
+- Wise India Business guide: https://wise.com/in/blog/how-to-open-wise-business-account — USD 5 minimum, INR 2.5 million maximum/equivalent, conversion fee and USD 2-equivalent eFIRC fee; 18% GST on Wise fees.
+- Skydo: https://www.skydo.com/pricing — USD 19 / USD 29 / 0.3% amount tiers and 18% GST on transaction fees.
+- Payoneer India: https://www.payoneer.com/en-in/about/pricing/ — 1–4% India foreign-currency-to-INR withdrawal range; account-specific exact fee.
+- PayPal India: https://www.paypal.com/in/business/paypal-business-fees — 4.40% plus currency-specific fixed fee for international commercial receipts; page says last updated 2024-03-28.
+- HDFC Bank: https://www.hdfc.bank.in/remittance/fees-and-charges — no inward charge, ₹200 per FIRC and published GST treatment.
+- SBI retail inward IRC framework: https://sbi.bank.in/documents/53471/53742/Comprehensive%2BFramework%2B--%2BCross-Border%2BTransactions%2B2026%2B-%2BRevised.pdf/84317666-b5e4-0e8a-c902-8221622df01e?t=1793451526593 — ₹50 commission and IRM GST slabs for the specified retail inward route.
 
 ## Latest dated public-source review
 
-A further public-source desk check was completed on 2026-12-30. It remains a single-review exercise, not independent certification. See [Provider public-source review (30 Dec 2026)](PROVIDER_PUBLIC_SOURCE_REVIEW_2026-12-30.md) for the latest observations. The [26 Dec 2026 review](PROVIDER_PUBLIC_SOURCE_REVIEW_2026-12-26.md) and earlier reviews are retained as historical evidence.
+A public-source desk check was completed on 2027-01-01. See [Provider public-source review (1 Jan 2027)](PROVIDER_PUBLIC_SOURCE_REVIEW_2027-01-01.md). Earlier dated reviews are retained as historical evidence.
 
-The 30 Dec 2026 review does **not** promote any calculator default. Public schedules differ by route, account, fee currency and transaction class; they do not establish the exact fee for a specific payout. The older 26 Dec summary is retained as historical context.
+The 1 Jan 2027 review corrects the Wise fee-event distinction and records the unresolved eFIRC inconsistency, refreshes the Skydo, Payoneer, PayPal and HDFC observations, and rechecks the SBI retail inward schedule. It does **not** promote any calculator default.
 
 `data/provider_fee_evidence.json` intentionally remains unchanged: all five statuses are `unverified`, and its source metadata fields remain empty because public page review alone does not satisfy the validator’s route-specific verified-evidence gate. No markup, flat fee or INR deduction was changed.
 
@@ -79,7 +81,7 @@ A passing validator proves only that the register is internally consistent and t
 
 ## Reconciliation and independent review
 
-No real anonymised payout observations or completed independent tariff review are recorded in this repository as of 2026-12-22. The sample observation, if present in any demonstration workflow, is not evidence and must not be used to support accuracy claims.
+No real anonymised payout observations or completed independent tariff review are recorded in this repository as of 2027-01-01. The sample observation, if present in any demonstration workflow, is not evidence and must not be used to support accuracy claims.
 
 Before making a provider-accuracy claim, retain redacted source records for multiple transactions where permitted, reconcile expected and actual net payouts by fee component, explain every variance, and obtain a second-person review. Keep personal, account and payment identifiers out of public repository artifacts.
 
