@@ -1,10 +1,22 @@
+import json
 import unittest
 from decimal import Decimal
+from pathlib import Path
 
 from src.tiered_fee_engine import calculate_tiered_payout
 
 
 class TieredFeeEngineTests(unittest.TestCase):
+    def test_fx_markup_rounding(self):
+        fixture = Path(__file__).parent / "fixtures" / "fx_markup_rounding.json"
+        for case in json.loads(fixture.read_text(encoding="utf-8")):
+            with self.subTest(case=case["name"]):
+                result = calculate_tiered_payout(
+                    case["invoice_amount"], case["reference_rate"], **case["options"]
+                )
+                for field, expected in case["expected"].items():
+                    self.assertEqual(result[field], Decimal(expected), field)
+
     def test_fixed_and_percentage_fees_are_separated_by_currency(self):
         result = calculate_tiered_payout(
             "1000", "85", invoice_currency="USD", fx_markup="0.01",

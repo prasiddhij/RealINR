@@ -7,6 +7,16 @@ const {
   providerFeeTax,
   sumInr
 } = require("../docs/indian-forex-gst.js");
+const markupCases = require("./fixtures/fx_markup_rounding.json");
+
+for (const { name, invoice_amount, reference_rate, options, expected } of markupCases) {
+  test("FX markup rounding: " + name, () => {
+    const result = calculateTieredPayout(invoice_amount, reference_rate, options);
+    for (const [field, value] of Object.entries(expected)) {
+      assert.equal(result[field], value, field);
+    }
+  });
+}
 
 test("fixed, percentage and INR fees reconcile with Python fixture", () => {
   const result = calculateTieredPayout("1000", "85", {

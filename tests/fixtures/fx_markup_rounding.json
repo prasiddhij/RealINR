@@ -1,0 +1,31 @@
+[
+  {
+    "name": "just below half a paisa",
+    "invoice_amount": "7500",
+    "reference_rate": "85.00013299",
+    "options": {"invoice_currency": "USD", "fx_markup": "0.0125"},
+    "expected": {"gross_inr": "629532.23", "net_inr": "629532.23", "total_cost_inr": "7968.77"}
+  },
+  {
+    "name": "exactly half a paisa after the invoice fee",
+    "invoice_amount": "325",
+    "reference_rate": "85.00125",
+    "options": {
+      "invoice_currency": "USD",
+      "fx_markup": "0.0125",
+      "fee_rules": [
+        {"kind": "fixed", "currency": "USD", "value": "5"},
+        {"kind": "fixed", "currency": "INR", "value": "10"}
+      ],
+      "tax_inr": "15"
+    },
+    "expected": {"gross_inr": "26860.40", "net_inr": "26835.40", "total_cost_inr": "790.01"}
+  },
+  {
+    "name": "just above half a paisa",
+    "invoice_amount": "7500",
+    "reference_rate": "85.000133",
+    "options": {"invoice_currency": "USD", "fx_markup": "0.0125"},
+    "expected": {"gross_inr": "629532.24", "net_inr": "629532.24", "total_cost_inr": "7968.76"}
+  }
+]

@@ -137,9 +137,11 @@
       };
     });
     const adjusted = amount - foreignFees > ZERO ? amount - foreignFees : ZERO;
-    const appliedRate = multiply(rate, SCALE - markup);
+    // Keep both scale factors until conversion. Truncating the marked-up
+    // rate first can push gross INR below a half-paisa boundary.
+    const rateProduct = rate * (SCALE - markup);
     const referenceGross = roundPaise(multiply(amount, rate));
-    const gross = roundPaise(multiply(adjusted, appliedRate));
+    const gross = roundPaise((adjusted * rateProduct) / (SCALE * SCALE));
     const taxAmount = roundPaise(tax);
     const inrDeduction = roundPaise(inrFees);
     const netBeforeFloor = gross - taxAmount - inrDeduction;
@@ -151,7 +153,7 @@
       invoice_amount: format(amount),
       reference_rate: format(rate),
       fx_markup: format(markup),
-      applied_rate: format(appliedRate),
+      applied_rate: format(rateProduct / SCALE),
       reference_gross_inr: format(referenceGross),
       invoice_currency_fees: format(roundPaise(foreignFees)),
       fee_adjusted_invoice_amount: format(roundPaise(adjusted)),
